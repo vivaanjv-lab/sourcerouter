@@ -5,3 +5,5 @@
 - 04:36 social reader (X/LinkedIn/IG-saved) via Playwright + user's saved session; DM URL guard, daily cap, challenge stop. Off by default.
 - 04:37 real X search run on his logged-in session (read-only, 1 page load): selectors verified, 4 posts extracted. Found+fixed bug: post URL picked /analytics link.
 Decisions: LinkedIn not tested live (not signed in on the saved browser; no sign-in attempted). Instagram saved-items reader implemented but not run live yet.
+- 04:49 Reddit keyless fallback (web search restricted to reddit threads, Bing fallback); read_source tool; live eval 8/8.
+- 04:44 Published v0.2 to GitHub (public). Token created via his signed-in session, used once, deleted.

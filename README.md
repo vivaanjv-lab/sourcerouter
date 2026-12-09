@@ -49,6 +49,7 @@ Copy `SKILL.md` into the agent's skills folder as `sourcerouter/SKILL.md` and in
 
 ## Tools exposed
 - `research(question, sources?)` -> markdown evidence report
+- `read_source(url)` -> the actual content behind a result (HN thread + top comments, GitHub README/issue thread, Stack Overflow question + best answers, or page text). Refuses private/local addresses; output is untrusted text.
 - `route_question(question)` -> which sources and why, no network
 - `test_repo(repo_url, command, timeout?)` -> sandboxed run (needs Docker)
 
@@ -68,6 +69,9 @@ Set your own key: `SOURCEROUTER_LLM_KEY` (+ `SOURCEROUTER_LLM_PROVIDER=gemini|op
 - Search quality depends on keyword extraction; very short or ambiguous questions can return noise.
 - Web fallback (DuckDuckGo HTML) can be rate-limited; use Tavily for reliability.
 - The sandbox needs Docker. Without it `test_repo` refuses unless you pass `allow_unsafe_fallback`, which runs on the host with no isolation.
+
+## Live smoke eval
+`python demos/eval.py` runs 8 fixed questions against the live sources (output in `demos/eval_output.txt`: 8/8 returned 3+ results from 2+ source types at time of writing).
 
 ## Tests
 ```bash

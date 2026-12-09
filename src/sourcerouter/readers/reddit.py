@@ -38,11 +38,20 @@ THREAD = re.compile(r"^https?://(www\.|old\.)?reddit\.com/r/[^/]+/comments/", re
 
 def _via_web(query: str, limit: int) -> ReaderResult:
     from . import web
-    res = web.read(f"site:reddit.com/r {query} reddit", limit * 3)
-    if res.error:
+    items, res = [], None
+    for q in (f"site:reddit.com/r {query}", f"{query} reddit discussion", f"site:reddit.com {query}"):
+        res = web.read(q, limit * 3)
+        if res.error:
+            continue
+        for it in res.items:
+            if THREAD.match(it.url) and it.url not in [i.url for i in items]:
+                items.append(it)
+        if len(items) >= 3:
+            break
+    if res is not None and res.error and not items:
         return ReaderResult("reddit", [], error="Reddit via web search failed: " + res.error)
-    items = []
-    for it in res.items:
+    raw, items = items, []
+    for it in raw:
         if not THREAD.match(it.url):
             continue
         sub = it.url.split("/r/")[1].split("/")[0]

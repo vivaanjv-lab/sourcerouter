@@ -56,3 +56,10 @@ def test_reddit_falls_back_to_web(monkeypatch):
     monkeypatch.setattr(web, "read", lambda q, n=8: fake)
     r = reddit.read("anything")
     assert [i.source for i in r.items] == ["reddit"] and r.items[0].extra["subreddit"] == "learnpython"
+
+
+def test_fetch_refuses_private_and_bad_urls():
+    from sourcerouter import fetch
+    for u in ["http://127.0.0.1:8000/x", "http://localhost/", "file:///etc/passwd", "http://169.254.169.254/latest/meta-data/"]:
+        r = fetch.read_source(u)
+        assert not r["ok"] and "refused" in r["error"]

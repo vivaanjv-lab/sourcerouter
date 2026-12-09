@@ -17,12 +17,17 @@ def main(argv=None):
     s.add_argument("repo_url"); s.add_argument("command")
     s.add_argument("--timeout", type=int, default=120)
     s.add_argument("--allow-unsafe-fallback", action="store_true")
+    rd = sub.add_parser("read", help="read the content behind a result URL")
+    rd.add_argument("url")
     lg = sub.add_parser("login", help="save a browser session for x / linkedin / instagram (you sign in yourself)")
     lg.add_argument("site", choices=["x", "linkedin", "instagram"])
     args = p.parse_args(argv)
     if args.cmd == "route":
         qt, plan = router.route(args.question)
         print(json.dumps({"type": qt, "sources": [{"source": a, "why": b} for a, b in plan]}, indent=2))
+    elif args.cmd == "read":
+        from . import fetch
+        print(json.dumps(fetch.read_source(args.url), indent=2))
     elif args.cmd == "login":
         from .readers import social
         from playwright.sync_api import sync_playwright

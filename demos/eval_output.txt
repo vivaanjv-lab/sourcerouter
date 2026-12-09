@@ -1,0 +1,135 @@
+[
+ {
+  "q": "Is Playwright better than Selenium for scraping?",
+  "type": "opinion",
+  "sources": [
+   "hn",
+   "reddit",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "Selenium Web Scraping Python: Selenium vs Playwright and Scrapy for ..",
+   "Ask HN: Have you ever used anti detect browsers for web scraping?",
+   "Playwright vs Selenium for Scraping 2026 | ProxyHorizon"
+  ],
+  "unread": [],
+  "secs": 5.5
+ },
+ {
+  "q": "How do I parse tables out of PDFs in Python?",
+  "type": "code",
+  "sources": [
+   "github",
+   "hn",
+   "stackoverflow"
+  ],
+  "n": 8,
+  "top": [
+   "parse tables from a PDF document",
+   "Python PDF Parsing with Camelot and Extract the Table Title",
+   "How to parse a pdf file and extract tables with their titles using pyt"
+  ],
+  "unread": [],
+  "secs": 1.5
+ },
+ {
+  "q": "docker permission denied while trying to connect to the docker daemon socket",
+  "type": "troubleshoot",
+  "sources": [
+   "github",
+   "stackoverflow"
+  ],
+  "n": 8,
+  "top": [
+   "Docker: Got permission denied while trying to connect to the Docker da",
+   "How to fix Docker: Permission denied",
+   "`permission denied while trying to connect to the docker API at unix:/"
+  ],
+  "unread": [],
+  "secs": 7.0
+ },
+ {
+  "q": "Is Cursor worth it vs Claude Code?",
+  "type": "opinion",
+  "sources": [
+   "hn",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "Show HN: Browser MCP \u2013 Automate your browser using Cursor, Claude, VS ",
+   "Notes on rolling out Cursor and Claude Code",
+   "Ask HN: Anyone using Cursor/Claude Code for non-coding workflows?"
+  ],
+  "unread": [],
+  "secs": 2.6
+ },
+ {
+  "q": "best open source alternative to Notion",
+  "type": "opinion",
+  "sources": [
+   "hn",
+   "reddit"
+  ],
+  "n": 8,
+  "top": [
+   "Docs \u2013 Open source alternative to Notion or Outline",
+   "Show HN: AppFlowy \u2013 An Open-Source Notion Alternative Built with Flutt",
+   "Appflowy \u2013 open-source Notion Alternative"
+  ],
+  "unread": [],
+  "secs": 5.4
+ },
+ {
+  "q": "rust vs go for backend services",
+  "type": "opinion",
+  "sources": [
+   "hn",
+   "reddit",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "Rust vs Go vs Zig for Backend Services: A Decision Guide for 2026",
+   "Show HN: Diom \u2013 Backend primitives (queue, rate limit, etc.) in one Ru",
+   "Rust vs Go vs Node for Backend Services: A 2026 Decision Framework"
+  ],
+  "unread": [],
+  "secs": 2.6
+ },
+ {
+  "q": "pandas SettingWithCopyWarning how to fix",
+  "type": "code",
+  "sources": [
+   "github",
+   "stackoverflow"
+  ],
+  "n": 8,
+  "top": [
+   "SettingWithCopyWarning in pandas dataframe",
+   "SettingWithCopyWarning when implementing column comparison",
+   "Ingest - fix pandas copy warning"
+  ],
+  "unread": [],
+  "secs": 0.8
+ },
+ {
+  "q": "SQLite vs Postgres for a small side project",
+  "type": "opinion",
+  "sources": [
+   "hn",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "SQLite for Side Projects: Why You Don't Always Need Postgres",
+   "Show HN: Vaultbase \u2013 a self-hosted back end in a single binary",
+   "SQLite vs Postgres for a Side Project That Might Grow"
+  ],
+  "unread": [],
+  "secs": 5.3
+ }
+]
+
+8/8 questions returned >=3 results from >=2 source types
