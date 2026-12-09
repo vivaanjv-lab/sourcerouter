@@ -1,0 +1,23 @@
+[project]
+name = "sourcerouter"
+version = "0.1.0"
+description = "Picks where the best evidence lives for a question, reads it, scores trust, shows disagreements. MCP server + CLI + skill."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["httpx>=0.27", "mcp>=1.2,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+social = ["playwright>=1.40"]
+
+[project.scripts]
+sourcerouter = "sourcerouter.cli:main"
+sourcerouter-mcp = "sourcerouter.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

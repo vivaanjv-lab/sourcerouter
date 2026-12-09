@@ -1,0 +1,52 @@
+"""Rule-based question classifier + source router. No LLM needed."""
+from __future__ import annotations
+import re
+
+QTYPES = {
+    "code": r"\b(how (do|to|can)|implement|library|package|repo|github|sdk|api|install|error|exception|bug|stack ?trace|snippet|example code|open[- ]source|framework|tool for)\b",
+    "opinion": r"\b(worth it|any good|is it good|recommend|opinion|experience|review|thoughts|should i|better|best|vs\.?|versus|compare|comparison|alternatives?|pros and cons|legit|scam)\b",
+    "news": r"\b(news|announce|announced|released?|launch(ed)?|latest|new|today|this week|update|rumou?r|breaking|funding|raised)\b",
+    "research": r"\b(paper|study|research|benchmark|survey|arxiv|evaluation|state of the art|sota)\b",
+    "troubleshoot": r"\b(not working|fails?|failing|crash\w*|can'?t|cannot|won'?t|issue|problem|fix|broken|timeout|denied|refused|permission|errno|segfault|exception)\b",
+}
+
+# per question type: ordered list of (source, why)
+ROUTES = {
+    "code": [("github", "working code, issues and releases are the primary evidence"),
+             ("stackoverflow", "accepted answers show what actually works"),
+             ("hn", "builders discuss tradeoffs and alternatives")],
+    "troubleshoot": [("github", "open/closed issues often hold the exact fix"),
+                     ("stackoverflow", "accepted answers for the same error"),
+                     ("reddit", "people who hit the same problem report workarounds")],
+    "opinion": [("reddit", "real usage experience and disagreement"),
+                ("hn", "technical users argue with specifics"),
+                ("web", "reviews and write-ups for context")],
+    "news": [("hn", "fast, upvoted news with discussion"),
+             ("web", "primary announcements"),
+             ("social", "builders post first on X/LinkedIn (opt-in, logged in)")],
+    "research": [("web", "papers and primary sources"),
+                 ("hn", "expert critique of the claims"),
+                 ("github", "reference implementations")],
+    "general": [("web", "broad coverage"), ("reddit", "experience"), ("hn", "technical discussion")],
+}
+
+
+def classify(question: str) -> str:
+    q = question.lower()
+    scores = {t: len(re.findall(p, q)) for t, p in QTYPES.items()}
+    # troubleshoot beats code when an error is described
+    best = max(scores, key=lambda t: scores[t])
+    if scores[best] == 0:
+        return "general"
+    return best
+
+
+def route(question: str, memory_boost: dict | None = None, max_sources: int = 3):
+    """Return (qtype, [(source, why)]). memory_boost: {source: weight} learned from past runs."""
+    qtype = classify(question)
+    base = list(ROUTES[qtype])
+    if memory_boost:
+        n = len(base)
+        ranked = sorted(enumerate(base), key=lambda p: -(n - p[0]) - 6.0 * memory_boost.get(p[1][0], 0.0))
+        base = [b for _, b in ranked]
+    return qtype, base[:max_sources]
