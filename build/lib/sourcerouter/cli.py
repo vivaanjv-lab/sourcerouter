@@ -1,0 +1,49 @@
+from __future__ import annotations
+import argparse, json, sys
+from . import engine, router, sandbox
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="sourcerouter", description="Route a question to the right sources, read them, score trust, show disagreements.")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("ask", help="research a question")
+    a.add_argument("question")
+    a.add_argument("--sources", help="comma list to override routing: hn,github,stackoverflow,reddit,web,social")
+    a.add_argument("--json", action="store_true")
+    a.add_argument("--no-memory", action="store_true")
+    r = sub.add_parser("route", help="show the routing decision only (no network)")
+    r.add_argument("question")
+    s = sub.add_parser("sandbox", help="clone a repo and run a command in Docker with no network")
+    s.add_argument("repo_url"); s.add_argument("command")
+    s.add_argument("--timeout", type=int, default=120)
+    s.add_argument("--allow-unsafe-fallback", action="store_true")
+    rd = sub.add_parser("read", help="read the content behind a result URL")
+    rd.add_argument("url")
+    lg = sub.add_parser("login", help="save a browser session for x / linkedin / instagram (you sign in yourself)")
+    lg.add_argument("site", choices=["x", "linkedin", "instagram"])
+    args = p.parse_args(argv)
+    if args.cmd == "route":
+        qt, plan = router.route(args.question)
+        print(json.dumps({"type": qt, "sources": [{"source": a, "why": b} for a, b in plan]}, indent=2))
+    elif args.cmd == "read":
+        from . import fetch
+        print(json.dumps(fetch.read_source(args.url), indent=2))
+    elif args.cmd == "login":
+        from .readers import social
+        from playwright.sync_api import sync_playwright
+        urls = {"x": "https://x.com/login", "linkedin": "https://www.linkedin.com/login", "instagram": "https://www.instagram.com/accounts/login/"}
+        with sync_playwright() as pw:
+            br = pw.chromium.launch(headless=False); ctx = br.new_context(); pg = ctx.new_page(); pg.goto(urls[args.site])
+            input("Sign in in the opened browser, then press Enter here...")
+            import pathlib; pathlib.Path(social.state_path(args.site)).parent.mkdir(parents=True, exist_ok=True)
+            ctx.storage_state(path=social.state_path(args.site)); br.close()
+        print("saved", social.state_path(args.site))
+    elif args.cmd == "ask":
+        res = engine.research(args.question, args.sources.split(",") if args.sources else None, use_memory=not args.no_memory)
+        print(json.dumps(res, indent=2) if args.json else engine.render_markdown(res))
+    else:
+        print(json.dumps(sandbox.run_repo(args.repo_url, args.command, args.timeout, args.allow_unsafe_fallback), indent=2))
+
+
+if __name__ == "__main__":
+    main()
