@@ -114,15 +114,36 @@ def _reveal_saved_grid(page):
         pass
 
 
+X_JS = r"""() => {
+  const tagged = [...document.querySelectorAll('article[data-testid="tweet"]')];
+  const list = tagged.length ? tagged : [...document.querySelectorAll('article')];
+  return list.slice(0, 10).map(e => {
+    const t = e.querySelector('time');
+    const href = [...e.querySelectorAll('a[href*="/status/"]')]
+      .map(a => a.getAttribute('href'))
+      .find(h => h && !/\/(analytics|photo)/.test(h)) || '';
+    const author = [...e.querySelectorAll('a[href^="/"]')]
+      .map(a => a.getAttribute('href'))
+      .find(h => /^\/[A-Za-z0-9_]+$/.test(h)) || '';
+    const like = e.querySelector('[data-testid="like"], [data-testid="unlike"]');
+    const text = (e.innerText || '').split('\n').map(s => s.trim())
+      .filter(s => s && !/^[\d.,]+[KMB]?$/.test(s) && !/^[·•]$/.test(s)).join('\n');
+    return {
+      text: text,
+      url: href ? 'https://x.com' + href : '',
+      time_iso: t ? t.getAttribute('datetime') : '',
+      author: author,
+      likes: like ? parseInt((like.innerText || '0').replace(/[^0-9]/g, ''), 10) || 0 : 0
+    };
+  });
+}"""
+
+
 def _extract_x(page):
-    return page.eval_on_selector_all('article[data-testid="tweet"]', """els => els.slice(0,10).map(e => {
-      const t = e.querySelector('div[data-testid="tweetText"]');
-      const tm = e.querySelector('time');
-      const a = (tm && tm.closest('a')) || e.querySelector('a[href*="/status/"]');
-      const u = e.querySelector('div[data-testid="User-Name"] a');
-      const like = e.querySelector('[data-testid="like"], [data-testid="unlike"]');
-      return {text: t ? t.innerText : '', url: a ? a.href : '', time_iso: tm ? tm.getAttribute('datetime') : '', author: u ? u.getAttribute('href') : '', likes: like ? parseInt((like.innerText||'0').replace(/[^0-9]/g,''))||0 : 0};
-    })""")
+    """X removed data-testid="tweet" from timeline articles (verified live 2026-12-10: 7 <article>
+    elements, none carrying a data-testid). Read plain <article> and keep the tagged selector as the
+    first choice in case the change rolls out unevenly."""
+    return page.evaluate(X_JS)
 
 
 LINKEDIN_JS = r"""() => {
