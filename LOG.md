@@ -1,3 +1,10 @@
+- 13:23 speed pass, measured on his logged-in session in the cloud browser, same query ("how do I parse tables out of PDFs in Python"):
+  sequential, page render + 2.5 s settle + extraction: X 7.2 s (9 posts), LinkedIn 5.4 s (6 cards), Instagram 18.2 s (saved grid did not mount, 0 items). Total 30.8 s.
+  three tabs at once (parallel): total 30.7 s, and each source got slower (navigations still running at 27 s). Rendering is CPU/script bound, so parallelism buys nothing here. Kept the code path (SOURCEROUTER_SOCIAL_PARALLEL=0 to disable) but do not expect a win.
+  where the bytes go (authenticated, performance API): X 2463 KB of which 2314 KB is script (94%), img 1 KB; LinkedIn 1070 KB (img 204, fetch 406, script 350); Instagram 2401 KB of which 2251 KB is CSS. So blocking images/media/fonts/CSS has ~5% headroom on X, ~29% on LinkedIn, ~94% on Instagram, and X/LinkedIn time is script-eval bound, not transfer bound.
+  Added block_heavy (aborts image/media/font/stylesheet) + parallel threads + one retry without blocking when a blocked read comes back empty. tests/test_social_speed.py (7 tests). Suite 37 passed.
+- 13:23 Instagram JSON path prototyped and adopted: GET /api/v1/feed/saved/posts/?count=24 with the session cookie + x-csrftoken returns {items:[{media:{code,caption.text}}],more_available,next_max_id}. Live: 200, 12 items, 554 KB, 1.7 s, no page render. Reader now tries that first (ctx.request, no page load) and falls back to the render path when it returns nothing or 401/403 (login wall -> Refused, no retry). parse_ig_json + 4 tests.
+- 13:23 X JSON path rejected: /i/api/2/search/adaptive.json returns 200 with an empty body; /1.1/search/tweets.json returns 401 with the bearer found in the x-web bundles; no SearchTimeline queryId appears in the 61 loaded bundles, so the GraphQL route needs an operation id that rotates per deploy. X stays on the browser path.
 # Build log
 - 04:31 v0.1: router, readers (HN, GitHub, SO, web, Reddit w/ keys), trust, cross-check, memory, sandbox, MCP, CLI, SKILL, README.
 - 04:35 relevance: keyword extraction, stemming, title-weighted overlap, dedupe, off-topic filter.

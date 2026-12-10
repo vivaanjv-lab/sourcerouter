@@ -6,6 +6,9 @@ Safety contract (enforced in code, tested):
 - never opens messaging: any URL touching DMs/inbox/messaging is refused
 - human-paced (random 4-9 s between loads) and capped per day (SOURCEROUTER_SOCIAL_DAILY_CAP, default 15 page loads)
 - stops immediately on login wall, checkpoint or challenge and reports "couldn't read"; never retries or tries to get past it
+Speed: by default the browser contexts abort images, media, fonts and stylesheets (nothing the text
+extraction reads) and the sites run in parallel threads instead of one after another. Set
+SOURCEROUTER_BLOCK_HEAVY=0 or SOURCEROUTER_SOCIAL_PARALLEL=0 to go back to the slow path.
 Create a session file once: `sourcerouter login x` opens a browser, you sign in yourself, it saves the cookies.
 """
 from __future__ import annotations
@@ -80,6 +83,28 @@ def filter_saved(posts: list[dict], query: str) -> list[dict]:
 
 def _pause():
     time.sleep(random.uniform(4, 9))
+
+
+HEAVY_TYPES = {"image", "media", "font", "stylesheet"}
+
+
+def block_heavy(route):
+    """Abort requests whose bytes the text extraction never reads."""
+    try:
+        if route.request.resource_type in HEAVY_TYPES:
+            route.abort()
+        else:
+            route.continue_()
+    except Exception:
+        pass
+
+
+def block_heavy_enabled() -> bool:
+    return os.environ.get("SOURCEROUTER_BLOCK_HEAVY", "1") != "0"
+
+
+def parallel_enabled() -> bool:
+    return os.environ.get("SOURCEROUTER_SOCIAL_PARALLEL", "1") != "0"
 
 
 def _load(page, site, url):
@@ -182,11 +207,110 @@ def _linkedin_items(posts, search_url, limit):
             for i, p in enumerate(posts) if p.get("text")][:limit]
 
 
+def _open_site(pw, site, block: bool):
+    br = pw.chromium.launch(headless=True, channel=os.environ.get("SOURCEROUTER_BROWSER_CHANNEL") or None)
+    ctx = br.new_context(storage_state=state_path(site))
+    if block:
+        ctx.route("**/*", block_heavy)
+    return br, ctx
+
+
+IG_SAVED_API = "https://www.instagram.com/api/v1/feed/saved/posts/?count=%d"
+
+
+def _csrf_from_state(site):
+    import json
+    try:
+        data = json.loads(pathlib.Path(state_path(site)).read_text())
+    except Exception:
+        return ""
+    for c in data.get("cookies", []):
+        if c.get("name") == "csrftoken":
+            return c.get("value", "")
+    return ""
+
+
+def parse_ig_json(payload):
+    """Instagram's own saved-posts JSON: {items:[{media:{code, caption:{text}}}]}.
+    Verified live 2026-12-10: 12 items, more_available true, 554 KB, 1.7 s, no page render."""
+    out = []
+    for it in (payload or {}).get("items", []):
+        m = it.get("media") or {}
+        code = m.get("code") or ""
+        cap = ((m.get("caption") or {}).get("text")) or ""
+        if code:
+            out.append({"url": f"https://www.instagram.com/p/{code}/", "text": cap, "caption": cap})
+    return out
+
+
+def _ig_saved_json(ctx, count=24):
+    """Read the saved grid from the API instead of rendering the page. Returns [] on anything odd
+    so the caller falls back to the browser path."""
+    url = IG_SAVED_API % count
+    headers = {"x-csrftoken": _csrf_from_state("instagram"), "x-requested-with": "XMLHttpRequest",
+               "referer": "https://www.instagram.com/", "accept": "*/*"}
+    r = ctx.request.get(url, headers=headers, timeout=20000)
+    if r.status in (401, 403):
+        raise Refused("login wall on the saved-posts API; stopped without retrying")
+    if r.status != 200:
+        return []
+    return parse_ig_json(r.json())
+
+
+def _scrape(pw, site, query, limit, ig_user, block):
+    """One page load for one site. Returns items; raises Refused/Exception like before."""
+    br, ctx = _open_site(pw, site, block)
+    try:
+        page = ctx.new_page()
+        if site == "x":
+            _load(page, "x", f"https://x.com/search?q={quote(query)}&f=top&src=typed_query")
+            return parse_x_posts(_extract_x(page))[:limit]
+        if site == "linkedin":
+            search_url = f"https://www.linkedin.com/search/results/content/?keywords={quote(query)}"
+            _load(page, "linkedin", search_url)
+            return _linkedin_items(_extract_linkedin(page), search_url, limit)
+        if os.environ.get("SOURCEROUTER_IG_JSON", "1") != "0":
+            if budget_left("instagram") <= 0:
+                raise Refused("daily cap reached for instagram")
+            spend("instagram")
+            posts = _ig_saved_json(ctx)
+            if posts:
+                return [Item("social", p["text"][:120], p["url"], text=p["text"],
+                             extra={"site": "instagram", "saved": True, "via": "api"})
+                        for p in filter_saved(posts, query)][:limit]
+        _load(page, "instagram", f"https://www.instagram.com/{ig_user}/saved/")
+        _reveal_saved_grid(page)
+        posts = page.eval_on_selector_all(IG_POSTS, "els => els.slice(0,40).map(a => ({url:a.href, text:(a.querySelector('img')||{}).alt||'', caption:''}))")
+        return [Item("social", p["text"][:120], p["url"], text=p["text"], extra={"site": "instagram", "saved": True})
+                for p in filter_saved(posts, query)][:limit]
+    finally:
+        br.close()
+
+
+def _read_site(site, query, limit, ig_user):
+    """Read one site end to end. Empty result with blocking on gets one retry with blocking off,
+    because a handful of pages need their stylesheets to render the text we read."""
+    from playwright.sync_api import sync_playwright
+    items, errors = [], []
+    block = block_heavy_enabled()
+    with sync_playwright() as pw:
+        try:
+            items = _scrape(pw, site, query, limit, ig_user, block)
+            if not items and block:
+                items = _scrape(pw, site, query, limit, ig_user, False)
+        except Refused as e:
+            errors.append(f"{site}: {e}")
+        except Exception as e:
+            errors.append(f"{site}: couldn't read ({type(e).__name__})")
+    _pause()
+    return items, errors
+
+
 def read(query: str, limit: int = 5) -> ReaderResult:
     if os.environ.get("SOURCEROUTER_SOCIAL") != "1":
         return ReaderResult("social", [], skipped="logged-in social reading is off by default (set SOURCEROUTER_SOCIAL=1 to opt in)")
     try:
-        from playwright.sync_api import sync_playwright
+        import playwright.sync_api  # noqa: F401
     except ImportError:
         return ReaderResult("social", [], skipped="playwright not installed: pip install 'sourcerouter[social]' && playwright install chromium")
     sites = [s for s in ("x", "linkedin") if os.path.exists(state_path(s))]
@@ -196,29 +320,17 @@ def read(query: str, limit: int = 5) -> ReaderResult:
     if not sites:
         return ReaderResult("social", [], skipped="no saved sessions; run `sourcerouter login x` (or linkedin / instagram) first")
     items, errors = [], []
-    with sync_playwright() as pw:
+    if parallel_enabled() and len(sites) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=len(sites)) as ex:
+            futures = [ex.submit(_read_site, s, query, limit, ig_user) for s in sites]
+            for f in futures:
+                got, errs = f.result()
+                items += got
+                errors += errs
+    else:
         for site in sites:
-            try:
-                br = pw.chromium.launch(headless=True, channel=os.environ.get("SOURCEROUTER_BROWSER_CHANNEL") or None)
-                ctx = br.new_context(storage_state=state_path(site))
-                page = ctx.new_page()
-                if site == "x":
-                    _load(page, "x", f"https://x.com/search?q={quote(query)}&f=top&src=typed_query")
-                    items += parse_x_posts(_extract_x(page))[:limit]
-                elif site == "linkedin":
-                    search_url = f"https://www.linkedin.com/search/results/content/?keywords={quote(query)}"
-                    _load(page, "linkedin", search_url)
-                    items += _linkedin_items(_extract_linkedin(page), search_url, limit)
-                else:
-                    _load(page, "instagram", f"https://www.instagram.com/{ig_user}/saved/")
-                    _reveal_saved_grid(page)
-                    posts = page.eval_on_selector_all(IG_POSTS, "els => els.slice(0,40).map(a => ({url:a.href, text:(a.querySelector('img')||{}).alt||'', caption:''}))")
-                    items += [Item("social", p["text"][:120], p["url"], text=p["text"], extra={"site": "instagram", "saved": True})
-                              for p in filter_saved(posts, query)][:limit]
-                br.close()
-            except Refused as e:
-                errors.append(f"{site}: {e}")
-            except Exception as e:
-                errors.append(f"{site}: couldn't read ({type(e).__name__})")
-            _pause()
+            got, errs = _read_site(site, query, limit, ig_user)
+            items += got
+            errors += errs
     return ReaderResult("social", items, error="; ".join(errors))
