@@ -94,6 +94,26 @@ def _load(page, site, url):
         raise Refused("login wall or challenge detected; stopped without retrying")
 
 
+IG_POSTS = 'a[href*="/p/"], a[href*="/reel/"]'
+
+
+def _reveal_saved_grid(page):
+    """The saved page mounts its post grid only after the 'All posts' tab is selected.
+    Verified live 2026-12-10: 0 post links before the click, 21 after it."""
+    if page.locator(IG_POSTS).count():
+        return
+    for sel in ("[role=tab]:has-text('All posts')", "a:has-text('All posts')", "button:has-text('All posts')"):
+        try:
+            page.locator(sel).first.click(timeout=3000)
+            break
+        except Exception:
+            continue
+    try:
+        page.wait_for_selector(IG_POSTS, timeout=8000)
+    except Exception:
+        pass
+
+
 def _extract_x(page):
     return page.eval_on_selector_all('article[data-testid="tweet"]', """els => els.slice(0,10).map(e => {
       const t = e.querySelector('div[data-testid="tweetText"]');
@@ -105,11 +125,40 @@ def _extract_x(page):
     })""")
 
 
-def _extract_linkedin(page):
-    return page.eval_on_selector_all('div.feed-shared-update-v2, li.reusable-search__result-container', """els => els.slice(0,8).map(e => {
+LINKEDIN_JS = r"""() => {
+  const nodes = [...document.querySelectorAll('main div')].filter(d => (d.innerText || '').trim().startsWith('Feed post'));
+  const byKey = new Map();
+  for (const d of nodes) {
+    const t = d.innerText || '';
+    const k = t.slice(0, 120);
+    const p = byKey.get(k);
+    if (!p || t.length < p.innerText.length) byKey.set(k, d);
+  }
+  const clean = t => (t || '').replace(/^Feed post\s*/i, '').split(/\n\s*…\s*more\s*\n/)[0].replace(/\s+/g, ' ').trim();
+  return [...byKey.values()]
+    .filter(d => { const l = (d.innerText || '').length; return l > 200 && l < 4000; })
+    .slice(0, 12)
+    .map(e => {
       const a = e.querySelector('a[href*="/posts/"], a[href*="/feed/update/"]');
-      return {text: e.innerText.slice(0,800), url: a ? a.href : '', time_iso:'', author:'', likes:0};
-    })""")
+      const au = e.querySelector('a[href*="/in/"]');
+      const body = [...e.querySelectorAll('a[href]')].map(x => x.href).find(h => /\/(pulse|posts)\/|feed\/update/.test(h)) || '';
+      return {text: clean(e.innerText).slice(0, 800), url: (a && a.href) || body || '', author: au ? au.href : ''};
+    });
+}"""
+
+
+def _extract_linkedin(page):
+    """LinkedIn's search results are server-driven now: no feed-shared-update-v2, no activity URNs.
+    Verified live 2026-12-10 on /search/results/content/: post cards are `main div` blocks whose text
+    starts with "Feed post"; the smallest block per distinct text is the card. Most cards carry no
+    permalink, so a card with no post/article link falls back to the search page with a fragment."""
+    return page.evaluate(LINKEDIN_JS)
+
+
+def _linkedin_items(posts, search_url, limit):
+    return [Item("social", p["text"][:120], p["url"] or f"{search_url}#post-{i + 1}", text=p["text"],
+                 extra={"site": "linkedin", "author": p.get("author", "")})
+            for i, p in enumerate(posts) if p.get("text")][:limit]
 
 
 def read(query: str, limit: int = 5) -> ReaderResult:
@@ -136,12 +185,13 @@ def read(query: str, limit: int = 5) -> ReaderResult:
                     _load(page, "x", f"https://x.com/search?q={quote(query)}&f=top&src=typed_query")
                     items += parse_x_posts(_extract_x(page))[:limit]
                 elif site == "linkedin":
-                    _load(page, "linkedin", f"https://www.linkedin.com/search/results/content/?keywords={quote(query)}")
-                    items += [Item("social", p["text"][:120].replace("\n", " "), p["url"], text=p["text"], extra={"site": "linkedin"})
-                              for p in _extract_linkedin(page) if p["url"]][:limit]
+                    search_url = f"https://www.linkedin.com/search/results/content/?keywords={quote(query)}"
+                    _load(page, "linkedin", search_url)
+                    items += _linkedin_items(_extract_linkedin(page), search_url, limit)
                 else:
                     _load(page, "instagram", f"https://www.instagram.com/{ig_user}/saved/")
-                    posts = page.eval_on_selector_all('a[href*="/p/"], a[href*="/reel/"]', "els => els.slice(0,40).map(a => ({url:a.href, text:(a.querySelector('img')||{}).alt||'', caption:''}))")
+                    _reveal_saved_grid(page)
+                    posts = page.eval_on_selector_all(IG_POSTS, "els => els.slice(0,40).map(a => ({url:a.href, text:(a.querySelector('img')||{}).alt||'', caption:''}))")
                     items += [Item("social", p["text"][:120], p["url"], text=p["text"], extra={"site": "instagram", "saved": True})
                               for p in filter_saved(posts, query)][:limit]
                 br.close()

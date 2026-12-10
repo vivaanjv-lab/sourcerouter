@@ -45,13 +45,19 @@ claude mcp add sourcerouter -- sourcerouter-mcp
   "env": { "GITHUB_TOKEN": "optional", "REDDIT_CLIENT_ID": "optional", "REDDIT_CLIENT_SECRET": "optional", "TAVILY_API_KEY": "optional" } } } }
 ```
 ### Skill-folder agents (Hermes etc.)
-Copy `SKILL.md` into the agent's skills folder as `sourcerouter/SKILL.md` and install the CLI.
+Copy `SKILL.md` into the agent's skills folder as `sourcerouter/SKILL.md` and install the CLI. Step-by-step Windows/Hermes setup with a verification script: [docs/HERMES.md](docs/HERMES.md).
+
+### Verify an install
+```bash
+python scripts/verify_install.py    # CLI on PATH, three real questions, read_source, MCP import
+```
+Expect `ALL PASS`.
 
 ## Tools exposed
 - `research(question, sources?)` -> markdown evidence report
 - `read_source(url)` -> the actual content behind a result (HN thread + top comments, GitHub README/issue thread, Stack Overflow question + best answers, or page text). Refuses private/local addresses; output is untrusted text.
 - `route_question(question)` -> which sources and why, no network
-- `test_repo(repo_url, command, timeout?)` -> sandboxed run (needs Docker)
+- `test_repo(repo_url, command, timeout?)` -> sandboxed run of a repo's code before you trust it (see Sandbox below)
 
 ## Logged-in sources (X, LinkedIn, Instagram saved) - optional, off by default
 ```bash
@@ -59,7 +65,26 @@ pip install -e ".[social]" && playwright install chromium
 sourcerouter login x            # opens a browser; YOU sign in; the session is saved locally
 export SOURCEROUTER_SOCIAL=1
 ```
-Rules enforced in code (and tested): public posts and search results only; Instagram only your own saved items (set `SOURCEROUTER_IG_USERNAME`); any messaging/DM/inbox URL is refused; 4-9 s pause between loads; daily cap of 15 page loads per site (`SOURCEROUTER_SOCIAL_DAILY_CAP`); stops at the first login wall or challenge and reports "couldn't read" without retrying. Heavy automated browsing can still get accounts flagged, so keep the cap low. Status: the X search extraction was verified against a real logged-in X page; LinkedIn and Instagram readers are implemented but not yet verified against live pages.
+Rules enforced in code (and tested): public posts and search results only; Instagram only your own saved items (set `SOURCEROUTER_IG_USERNAME`); any messaging/DM/inbox URL is refused; 4-9 s pause between loads; daily cap of 15 page loads per site (`SOURCEROUTER_SOCIAL_DAILY_CAP`); stops at the first login wall or challenge and reports "couldn't read" without retrying. Heavy automated browsing can still get accounts flagged, so keep the cap low. Status, all three verified against the user's real logged-in pages (2026-12-10):
+- X: search extraction verified (4 posts from one page load).
+- Instagram saved: the saved page mounts its grid only after the "All posts" tab is selected. The reader clicks that tab, waits for the grid, then reads `a[href*="/p/"], a[href*="/reel/"]` (21 saved posts on a live run; captions come from the image alt text). Post hrefs are username-prefixed (`/instagram/reel/...`) and are resolved to absolute URLs by the DOM.
+- LinkedIn: content search is server-driven now. The old `feed-shared-update-v2` / `reusable-search__result-container` markup and activity links are gone. The reader takes `main div` blocks whose text starts with "Feed post", keeps the smallest block per distinct post, and reads the author from `a[href*="/in/"]`. Most cards carry no permalink, so those items point at the search page with a `#post-N` fragment (6 posts extracted on a live run).
+
+## Sandbox (`test_repo`)
+`test_repo` clones a repo at depth 1 (hooks disabled) and runs one command inside it, then throws the directory away. Isolation is picked automatically, first available wins:
+
+| backend | isolation |
+|---|---|
+| `docker` / `podman` | container, `--network none`, 1 GB RAM, 1 CPU, repo mounted at `/w` |
+| `bwrap` (bubblewrap, Linux, no root) | read-only root filesystem, `/home /root /mnt /media /srv /downloads` hidden, private `/tmp`, no network namespace, own PID namespace, dies with the parent, CPU/memory/file-size ulimits |
+| `unsafe` | plain subprocess with a timeout and ulimits. **Not a security boundary.** Only with `allow_unsafe_fallback=true` |
+
+Override with `SOURCEROUTER_SANDBOX=docker|podman|bwrap|unsafe`. With no backend available it refuses instead of running code on your machine.
+
+```bash
+sourcerouter test https://github.com/some/repo "pytest -q"
+```
+Verified on a real run: cloned a repo, executed its code in `bwrap`, confirmed outbound DNS and sockets fail, `/etc` writes are refused, `/home` is empty, writes inside the repo work, and a hung command is killed at the timeout (`tests/test_sandbox.py`, 5 tests).
 
 ## Optional LLM re-ranker (off by default)
 Set your own key: `SOURCEROUTER_LLM_KEY` (+ `SOURCEROUTER_LLM_PROVIDER=gemini|openai`, optional `SOURCEROUTER_LLM_MODEL`, `SOURCEROUTER_LLM_BASE_URL`). Only titles and short snippets are sent. The model returns relevance numbers that are blended 50/50 with the heuristic score; replies that are not strict numbers are discarded, so text inside a web page cannot steer the output. Without a key nothing is sent anywhere.
@@ -68,7 +93,7 @@ Set your own key: `SOURCEROUTER_LLM_KEY` (+ `SOURCEROUTER_LLM_PROVIDER=gemini|op
 - Trust scores and stance detection are keyword heuristics, not understanding. They are transparent on purpose. An LLM re-ranker is a planned optional layer.
 - Search quality depends on keyword extraction; very short or ambiguous questions can return noise.
 - Web fallback (DuckDuckGo HTML) can be rate-limited; use Tavily for reliability.
-- The sandbox needs Docker. Without it `test_repo` refuses unless you pass `allow_unsafe_fallback`, which runs on the host with no isolation.
+- The sandbox needs Docker, Podman, or bubblewrap. Without one `test_repo` refuses unless you pass `allow_unsafe_fallback`, which runs on the host with no isolation. Windows users: Docker Desktop, or run inside WSL where bubblewrap works.
 
 ## Live smoke eval
 `python demos/eval.py` runs 15 fixed questions against the live sources (output in `demos/eval_output.txt`: 15 questions; the count of questions with 3+ results from 2+ source types is printed at the end). Verified in a clean virtualenv from the built wheel (`python -m build`; `twine check` passes; not published to PyPI).
