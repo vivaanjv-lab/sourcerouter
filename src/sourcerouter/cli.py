@@ -13,7 +13,7 @@ def main(argv=None):
     a.add_argument("--no-memory", action="store_true")
     r = sub.add_parser("route", help="show the routing decision only (no network)")
     r.add_argument("question")
-    s = sub.add_parser("sandbox", help="clone a repo and run a command in Docker with no network")
+    s = sub.add_parser("sandbox", help="clone a repo and run a command in an isolated sandbox (docker, podman or bubblewrap; no network)")
     s.add_argument("repo_url"); s.add_argument("command")
     s.add_argument("--timeout", type=int, default=120)
     s.add_argument("--allow-unsafe-fallback", action="store_true")

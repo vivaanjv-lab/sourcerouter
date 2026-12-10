@@ -82,7 +82,7 @@ Rules enforced in code (and tested): public posts and search results only; Insta
 Override with `SOURCEROUTER_SANDBOX=docker|podman|bwrap|unsafe`. With no backend available it refuses instead of running code on your machine.
 
 ```bash
-sourcerouter test https://github.com/some/repo "pytest -q"
+sourcerouter sandbox https://github.com/some/repo "pytest -q"
 ```
 Verified on a real run: cloned a repo, executed its code in `bwrap`, confirmed outbound DNS and sockets fail, `/etc` writes are refused, `/home` is empty, writes inside the repo work, and a hung command is killed at the timeout (`tests/test_sandbox.py`, 5 tests).
 
