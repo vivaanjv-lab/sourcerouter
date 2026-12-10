@@ -14,7 +14,7 @@ def read(query: str, limit: int = 6) -> ReaderResult:
             items = []
             for h in r.json().get("items", []):
                 body = re.sub(r"<[^>]+>", " ", h.get("body", ""))[:600]
-                items.append(Item("stackoverflow", re.sub("&#39;", "'", h["title"]).replace("&quot;", '"'), h["link"], text=body,
+                items.append(Item("stackoverflow", __import__("html").unescape(h["title"]), h["link"], text=body,
                                   author=(h.get("owner") or {}).get("display_name", ""), created_ts=h.get("creation_date"),
                                   score=h.get("score", 0), comments=h.get("answer_count", 0),
                                   extra={"accepted": bool(h.get("accepted_answer_id")), "tags": h.get("tags")}))

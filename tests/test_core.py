@@ -63,3 +63,13 @@ def test_fetch_refuses_private_and_bad_urls():
     for u in ["http://127.0.0.1:8000/x", "http://localhost/", "file:///etc/passwd", "http://169.254.169.254/latest/meta-data/"]:
         r = fetch.read_source(u)
         assert not r["ok"] and "refused" in r["error"]
+
+
+def test_comparison_and_show_hn():
+    import time
+    both = trust.score_item(Item("web", "Playwright vs Selenium compared", "u", text="selenium and playwright differences"), "Is Playwright better than Selenium for scraping?")
+    one = trust.score_item(Item("web", "Selenium tutorial", "u", text="selenium basics"), "Is Playwright better than Selenium for scraping?")
+    assert both.trust > one.trust
+    show = trust.score_item(Item("hn", "Show HN: my tool", "u", text="a tool"), "is tool good")
+    plain = trust.score_item(Item("hn", "Ask HN: my tool", "u", text="a tool"), "is tool good")
+    assert show.trust < plain.trust

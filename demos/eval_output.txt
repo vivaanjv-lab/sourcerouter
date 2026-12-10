@@ -9,12 +9,12 @@
   ],
   "n": 8,
   "top": [
-   "Selenium Web Scraping Python: Selenium vs Playwright and Scrapy for ..",
    "Ask HN: Have you ever used anti detect browsers for web scraping?",
-   "Playwright vs Selenium for Scraping 2026 | ProxyHorizon"
+   "Alternative to Selenium? : r/learnpython",
+   "Playwright vs Selenium | Comparison | 2026 - webscrapinghq.com"
   ],
   "unread": [],
-  "secs": 5.5
+  "secs": 2.6
  },
  {
   "q": "How do I parse tables out of PDFs in Python?",
@@ -31,7 +31,7 @@
    "How to parse a pdf file and extract tables with their titles using pyt"
   ],
   "unread": [],
-  "secs": 1.5
+  "secs": 0.7
  },
  {
   "q": "docker permission denied while trying to connect to the docker daemon socket",
@@ -47,7 +47,7 @@
    "`permission denied while trying to connect to the docker API at unix:/"
   ],
   "unread": [],
-  "secs": 7.0
+  "secs": 7.1
  },
  {
   "q": "Is Cursor worth it vs Claude Code?",
@@ -58,8 +58,8 @@
   ],
   "n": 8,
   "top": [
-   "Show HN: Browser MCP \u2013 Automate your browser using Cursor, Claude, VS ",
    "Notes on rolling out Cursor and Claude Code",
+   "Show HN: Browser MCP \u2013 Automate your browser using Cursor, Claude, VS ",
    "Ask HN: Anyone using Cursor/Claude Code for non-coding workflows?"
   ],
   "unread": [],
@@ -75,8 +75,8 @@
   "n": 8,
   "top": [
    "Docs \u2013 Open source alternative to Notion or Outline",
-   "Show HN: AppFlowy \u2013 An Open-Source Notion Alternative Built with Flutt",
-   "Appflowy \u2013 open-source Notion Alternative"
+   "Appflowy \u2013 open-source Notion Alternative",
+   "AppFlowy: an open-source alternative to Notion"
   ],
   "unread": [],
   "secs": 5.4
@@ -92,7 +92,7 @@
   "n": 8,
   "top": [
    "Rust vs Go vs Zig for Backend Services: A Decision Guide for 2026",
-   "Show HN: Diom \u2013 Backend primitives (queue, rate limit, etc.) in one Ru",
+   "Rust vs Go for Backend Services: Performance and Use Case Comparison .",
    "Rust vs Go vs Node for Backend Services: A 2026 Decision Framework"
   ],
   "unread": [],
@@ -119,17 +119,134 @@
   "type": "opinion",
   "sources": [
    "hn",
+   "reddit",
    "web"
   ],
   "n": 8,
   "top": [
    "SQLite for Side Projects: Why You Don't Always Need Postgres",
-   "Show HN: Vaultbase \u2013 a self-hosted back end in a single binary",
-   "SQLite vs Postgres for a Side Project That Might Grow"
+   "SQLite vs Postgres for a Side Project That Might Grow",
+   "PostgreSQL vs SQLite for Side Projects \u2014 Here's My Honest Take"
   ],
   "unread": [],
   "secs": 5.3
+ },
+ {
+  "q": "OpenAI announced new model this week",
+  "type": "news",
+  "sources": [
+   "hn",
+   "web"
+  ],
+  "n": 6,
+  "top": [
+   "OpenAI, Anthropic reveal new AI models, products in week 45 of 2026",
+   "AI Model Releases Timeline: Latest Launches, Updated Daily",
+   "GPT\u20116 Astra: The next generation in intelligence for work - OpenAI"
+  ],
+  "unread": [],
+  "secs": 0.7
+ },
+ {
+  "q": "Is Bun ready for production?",
+  "type": "general",
+  "sources": [
+   "hn",
+   "reddit",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "Bun in production: where it is ready and where it is not",
+   "Vibecoding an LLVM TypeScript Compiler",
+   "Velvet-auth \u2013 Production-ready auth plugin for Elysia and Bun"
+  ],
+  "unread": [],
+  "secs": 0.8
+ },
+ {
+  "q": "how to reduce Docker image size for Python apps",
+  "type": "code",
+  "sources": [
+   "github",
+   "stackoverflow"
+  ],
+  "n": 8,
+  "top": [
+   "Docker Image > 1GB in size from python:3.8.3-alpine",
+   "How to reduce my Tensorflow docker image?",
+   "Reducing docker image size: multistage build or other suggestions"
+  ],
+  "unread": [],
+  "secs": 0.7
+ },
+ {
+  "q": "benchmark of vector databases for RAG",
+  "type": "research",
+  "sources": [
+   "github",
+   "hn",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "Launch HN: Chonkie (YC X25) \u2013 Open-Source Library for Advanced Chunkin",
+   "Show HN: AnythingLLM \u2013 Open-Source, All-in-One Desktop AI Assistant",
+   "I looked at 1000s of RAG queries to figure out the problem with semant"
+  ],
+  "unread": [],
+  "secs": 0.8
+ },
+ {
+  "q": "Next.js app router vs pages router",
+  "type": "opinion",
+  "sources": [
+   "hn",
+   "reddit",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "App Router vs Pages Router in Next.js \u2014 a deep, practical guide",
+   "What is different between App Router and Pages Router in Next.js?",
+   "Next.js App Router vs Pages Router: When to Migrate (2026 Guide ... - "
+  ],
+  "unread": [],
+  "secs": 2.6
+ },
+ {
+  "q": "ModuleNotFoundError No module named torch after pip install",
+  "type": "code",
+  "sources": [
+   "github",
+   "stackoverflow"
+  ],
+  "n": 5,
+  "top": [
+   "[Bug]: Clean install cannot import audio_separator \u2014 ModuleNotFoundErr",
+   "prepare_rescaled_cifar.py fails on a fresh install: torchmetrics and t",
+   "Documented cloud test install omits the research extra required for py"
+  ],
+  "unread": [],
+  "secs": 0.7
+ },
+ {
+  "q": "best note taking app for students",
+  "type": "opinion",
+  "sources": [
+   "hn",
+   "reddit",
+   "web"
+  ],
+  "n": 8,
+  "top": [
+   "8 Best Note-Taking Apps for Students 2026 - savemyexams.com",
+   "The 15 best free note-taking apps for students in 2026",
+   "8 Best Note Taking Apps for Students - EducationalAppStore"
+  ],
+  "unread": [],
+  "secs": 2.9
  }
 ]
 
-8/8 questions returned >=3 results from >=2 source types
+15/15 questions returned >=3 results from >=2 source types

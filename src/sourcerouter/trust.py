@@ -22,6 +22,9 @@ def _words(s: str):
 FILLER = set("out up into from get make way ways between best good better worth any is are does should would could can what which who why when where how do i you my me we it its the a an and or of to in for on with that this these those vs versus compare comparison library libraries tool tools recommend recommendation recommendations thoughts opinion use using there some".split())
 
 
+FILLER_SET = FILLER
+
+
 def keywords(q: str) -> str:
     """Strip question filler so search APIs get terms, not sentences."""
     ws = [w for w in re.findall(r"[A-Za-z0-9\+#\.\-]+", q) if w.lower() not in FILLER]
@@ -72,6 +75,17 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
         r = 0.3 * overlap - 0.15
         it.extra['overlap'] = round(overlap, 2)
         s += r; notes.append(f"{r:+.2f} relevance (matches {overlap:.0%} of question terms)")
+    # comparison questions: reward items that mention both sides
+    m = re.split(r"\s+(?:vs\.?|versus|or)\s+", re.sub(r"^(is|are|should i use|which is better[:,]?)\s+", "", question.lower()), maxsplit=1)
+    if len(m) == 2 and re.search(r"\b(vs\.?|versus)\b", question.lower()):
+        left, right = _words(m[0]) - FILLER_SET, _words(m[1]) - FILLER_SET
+        tw = _words(text)
+        if left & tw and right & tw:
+            s += 0.1; notes.append("+0.10 mentions both sides of the comparison")
+        else:
+            s -= 0.06; notes.append("-0.06 only covers one side of the comparison")
+    if it.source == "hn" and it.title.lower().startswith("show hn") and not re.search(r"\b(show hn)\b", question.lower()):
+        s -= 0.08; notes.append("-0.08 Show HN is a self-promotion post, not independent evidence")
     it.trust = max(0.0, min(1.0, round(s, 3)))
     it.trust_notes = notes
     return it

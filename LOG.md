@@ -7,3 +7,4 @@
 Decisions: LinkedIn not tested live (not signed in on the saved browser; no sign-in attempted). Instagram saved-items reader implemented but not run live yet.
 - 04:49 Reddit keyless fallback (web search restricted to reddit threads, Bing fallback); read_source tool; live eval 8/8.
 - 04:44 Published v0.2 to GitHub (public). Token created via his signed-in session, used once, deleted.
+- 06:47 packaging: wheel+sdist build, twine check ok, clean-venv install ok; version 0.2.0. Relevance: comparison-both-sides bonus, Show HN penalty, entity unescape. Eval 15 questions.

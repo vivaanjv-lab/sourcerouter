@@ -31,7 +31,7 @@ Everyone brings their own keys. Nothing is bundled.
 ## Install
 
 ```bash
-pip install -e .            # from this folder (publish to PyPI later)
+pip install git+https://github.com/vivaanjv-lab/sourcerouter.git   # or: pip install -e . from a clone
 sourcerouter ask "Is Playwright better than Selenium for scraping?"
 ```
 
@@ -71,7 +71,7 @@ Set your own key: `SOURCEROUTER_LLM_KEY` (+ `SOURCEROUTER_LLM_PROVIDER=gemini|op
 - The sandbox needs Docker. Without it `test_repo` refuses unless you pass `allow_unsafe_fallback`, which runs on the host with no isolation.
 
 ## Live smoke eval
-`python demos/eval.py` runs 8 fixed questions against the live sources (output in `demos/eval_output.txt`: 8/8 returned 3+ results from 2+ source types at time of writing).
+`python demos/eval.py` runs 15 fixed questions against the live sources (output in `demos/eval_output.txt`: 15 questions; the count of questions with 3+ results from 2+ source types is printed at the end). Verified in a clean virtualenv from the built wheel (`python -m build`; `twine check` passes; not published to PyPI).
 
 ## Tests
 ```bash

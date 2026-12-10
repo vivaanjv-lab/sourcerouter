@@ -1,10 +1,15 @@
 [project]
 name = "sourcerouter"
-version = "0.1.0"
+version = "0.2.0"
 description = "Picks where the best evidence lives for a question, reads it, scores trust, shows disagreements. MCP server + CLI + skill."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+keywords = ["mcp", "research", "agents", "search", "trust"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+
+[project.urls]
+Homepage = "https://github.com/vivaanjv-lab/sourcerouter"
 dependencies = ["httpx>=0.27", "mcp>=1.2,<2"]
 
 [project.optional-dependencies]

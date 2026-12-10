@@ -10,6 +10,13 @@ QS = [
  "rust vs go for backend services",
  "pandas SettingWithCopyWarning how to fix",
  "SQLite vs Postgres for a small side project",
+ "OpenAI announced new model this week",
+ "Is Bun ready for production?",
+ "how to reduce Docker image size for Python apps",
+ "benchmark of vector databases for RAG",
+ "Next.js app router vs pages router",
+ "ModuleNotFoundError No module named torch after pip install",
+ "best note taking app for students",
 ]
 rows = []
 for q in QS:

@@ -4,3 +4,4 @@ __pycache__/
 *.db
 *_state.json
 .env
+dist/
