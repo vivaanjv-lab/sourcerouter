@@ -1,6 +1,6 @@
 [project]
 name = "sourcerouter"
-version = "0.2.0"
+version = "0.3.0"
 description = "Picks where the best evidence lives for a question, reads it, scores trust, shows disagreements. MCP server + CLI + skill."
 readme = "README.md"
 requires-python = ">=3.10"
