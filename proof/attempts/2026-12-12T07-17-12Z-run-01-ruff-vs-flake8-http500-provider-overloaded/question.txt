@@ -1,0 +1,1 @@
+Which is the better Python linter for a new project in 2026, Ruff or Flake8? Use the sourcerouter research tool and tell me where the sources disagree.
