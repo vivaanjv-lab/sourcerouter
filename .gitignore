@@ -5,3 +5,4 @@ __pycache__/
 *_state.json
 .env
 dist/
+.venv/

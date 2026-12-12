@@ -8,7 +8,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("ask", help="research a question")
     a.add_argument("question")
-    a.add_argument("--sources", help="comma list to override routing: hn,github,stackoverflow,reddit,web,social")
+    a.add_argument("--sources", help="comma list to override routing: hn,github,stackoverflow,reddit,youtube,web,social")
     a.add_argument("--json", action="store_true")
     a.add_argument("--no-memory", action="store_true")
     r = sub.add_parser("route", help="show the routing decision only (no network)")
