@@ -7,11 +7,18 @@
 3. JSON blocked (Reddit answers datacenter IPs with 403/429; verified 2026-12-10 from this
    machine, where www and old both refused): web search restricted to reddit.com threads
    (`site:reddit.com/r`), which gives titles, links and snippets but no vote counts.
+
+A script-app client id and secret, stored at ~/.config/sourcerouter/reddit.json (mode 600), add a
+fourth path that runs before the JSON one: the official OAuth API with the app-only
+`client_credentials` grant, which needs no user password and can only read. That is the path that
+returns real vote counts and comment counts. Nothing here can post, vote or comment: the app asks
+for no write scope and the code never calls a write endpoint.
 Old docstring: Reddit via official OAuth (free tier). Needs REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET
 (script/app credentials from reddit.com/prefs/apps). Without them the reader is skipped
 and the router says so, rather than scraping."""
 from __future__ import annotations
-import os, re
+import json, os, pathlib, re, time
+from urllib.parse import urlparse
 from ..http import client
 from ..models import Item, ReaderResult
 
@@ -19,13 +26,27 @@ from ..models import Item, ReaderResult
 def read(query: str, limit: int = 8) -> ReaderResult:
     cid, sec = os.environ.get("REDDIT_CLIENT_ID"), os.environ.get("REDDIT_CLIENT_SECRET")
     if not (cid and sec):
-        res = _via_json(query, limit)
+        if creds():
+            oauth = _via_oauth(query, limit)
+            if oauth.items:
+                return oauth
+            res = _via_json(query, limit)
+            if res.items:
+                res.note = f"reddit oauth failed ({oauth.error}); used public JSON instead"
+                return res
+        else:
+            oauth = ReaderResult("reddit", [], skipped="no app credentials")
+            res = _via_json(query, limit)
         if res.items:
             res.note = "reddit's public JSON (no key, no login)"
             return res
         web = _via_web(query, limit)
         if web.items:
-            web.note = f"reddit JSON refused ({res.error}); web search restricted to reddit.com instead, so titles and links but no vote counts"
+            hint = ("" if creds() else
+                    "; no Reddit app credentials at ~/.config/sourcerouter/reddit.json, so no vote "
+                    "counts or comments (README: Reddit app setup)")
+            web.note = (f"reddit JSON refused ({res.error}); web search restricted to reddit.com "
+                        f"instead, so titles and links but no vote counts{hint}")
             return web
         from . import monid
         if monid.enabled():
@@ -84,6 +105,71 @@ def _via_web(query: str, limit: int) -> ReaderResult:
 
 
 JSON_HOSTS = ("https://www.reddit.com", "https://old.reddit.com")
+OAUTH_HOST = "https://oauth.reddit.com"
+TOKEN_URL = "https://www.reddit.com/api/v1/access_token"
+CREDS = pathlib.Path(os.environ.get("SOURCEROUTER_REDDIT_CREDS")
+                     or (pathlib.Path.home() / ".config" / "sourcerouter" / "reddit.json"))
+_TOKEN = {"value": "", "exp": 0.0}
+
+
+def creds() -> dict:
+    """App credentials from ~/.config/sourcerouter/reddit.json, or {} when there are none."""
+    try:
+        d = json.loads(CREDS.read_text())
+    except Exception:
+        return {}
+    cid = d.get("client_id") or d.get("id") or ""
+    sec = d.get("client_secret") or d.get("secret") or ""
+    if not (cid and sec):
+        return {}
+    return {"client_id": cid, "client_secret": sec,
+            "user_agent": d.get("user_agent") or "sourcerouter/0.3 (read-only research reader)"}
+
+
+def _token() -> str:
+    """App-only OAuth token (client_credentials). Cached until shortly before it expires."""
+    if _TOKEN["value"] and time.time() < _TOKEN["exp"] - 60:
+        return _TOKEN["value"]
+    c = creds()
+    if not c:
+        return ""
+    with client(timeout=20.0) as cl:
+        r = cl.post(TOKEN_URL, data={"grant_type": "client_credentials"},
+                    auth=(c["client_id"], c["client_secret"]),
+                    headers={"User-Agent": c["user_agent"]})
+        r.raise_for_status()
+        d = r.json()
+    tok = d.get("access_token") or ""
+    _TOKEN["value"] = tok
+    _TOKEN["exp"] = time.time() + float(d.get("expires_in") or 3600)
+    return tok
+
+
+def _oauth_get(path: str, params: dict | None = None):
+    tok = _token()
+    if not tok:
+        return None, "no reddit app credentials"
+    c = creds()
+    try:
+        with client(timeout=20.0) as cl:
+            r = cl.get(OAUTH_HOST + path, params=params,
+                       headers={"Authorization": f"bearer {tok}", "User-Agent": c["user_agent"]})
+            if r.status_code == 200:
+                return r.json(), ""
+            return None, f"oauth.reddit.com answered {r.status_code}"
+    except Exception as e:
+        return None, f"oauth.reddit.com failed ({type(e).__name__})"
+
+
+def _via_oauth(query: str, limit: int) -> ReaderResult:
+    payload, why = _oauth_get("/search", {"q": query, "limit": limit, "sort": "relevance",
+                                          "type": "link", "raw_json": 1})
+    if payload is None:
+        return ReaderResult("reddit", [], error=why)
+    items = parse_search_json(payload, limit)
+    if not items:
+        return ReaderResult("reddit", [], error="reddit oauth returned no posts")
+    return ReaderResult("reddit", items, note="reddit oauth api with app credentials (read-only)")
 
 
 def parse_search_json(payload, limit: int = 8) -> list[Item]:
@@ -163,9 +249,12 @@ def thread(url: str) -> dict:
     if not THREAD.match(u):
         return {}
     payload, _ = _json_get(u + ".json", {"raw_json": 1, "limit": 50})
-    if not isinstance(payload, list):
-        return {}
-    return parse_thread_json(payload)
+    if isinstance(payload, list):
+        return parse_thread_json(payload)
+    payload, _ = _oauth_get(urlparse(u).path, {"raw_json": 1, "limit": 50})
+    if isinstance(payload, list):
+        return parse_thread_json(payload)
+    return {}
 
 
 # Credit: the idea of reading Reddit and YouTube without any key or login comes from
