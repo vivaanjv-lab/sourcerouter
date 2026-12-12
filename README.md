@@ -23,7 +23,7 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 | GitHub (repos + issues) | free | optional `GITHUB_TOKEN` for higher limits |
 | Stack Overflow | free | nothing (rate-limited) |
 | Web | free | nothing (DuckDuckGo HTML, best effort); `TAVILY_API_KEY` for reliable results (free tier) |
-| Reddit | free | No key, no login: reads Reddit's own public JSON (`/search.json`, thread `.json`) for posts and top comments. When Reddit refuses that endpoint (it answers datacenter IPs with 403/429), it falls back to web search restricted to reddit.com threads: titles and links, no vote counts. With `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` it uses the official API instead. |
+| Reddit | free | No key, no login: reads Reddit's own public JSON (`/search.json`, thread `.json`). When Reddit refuses that endpoint (it answers datacenter IPs with 403/429), it falls back to web search restricted to reddit.com threads: titles and links, no vote counts. Add a free Reddit script app for real vote counts and comments: see "Reddit app setup". |
 | YouTube | free | No key, no login, no browser: reads the search page and the watch page's own JSON for title, channel, date, views and description. Captions only if `yt-dlp` is already installed (`pip install yt-dlp`), otherwise reported as skipped. |
 | X / LinkedIn / Instagram saved | free | your own saved session, opt-in. See below. |
 | Monid (Reddit/YouTube fallback) | free tier | optional and off by default: your own `MONID_API_KEY`, 300 calls/day on their free endpoints. See "Optional extras". |
@@ -97,6 +97,44 @@ Override with `SOURCEROUTER_SANDBOX=docker|podman|bwrap|unsafe`. With no backend
 sourcerouter sandbox https://github.com/some/repo "pytest -q"
 ```
 Verified on a real run: cloned a repo, executed its code in `bwrap`, confirmed outbound DNS and sockets fail, `/etc` writes are refused, `/home` is empty, writes inside the repo work, and a hung command is killed at the timeout (`tests/test_sandbox.py`, 5 tests).
+
+## Reddit app setup (optional: real vote counts and comments)
+
+Without credentials the Reddit reader gives titles, links and snippets, no votes and no comments.
+A free Reddit script app changes that: the reader then uses Reddit's official API with the app-only
+`client_credentials` grant, which needs no password and can only read. Nothing in it can post, vote
+or comment, and the reader never calls a write endpoint.
+
+1. Sign in to Reddit and open <https://www.reddit.com/prefs/apps>.
+2. At the bottom, under "are you a developer? create an app...", fill in:
+   - **name**: `sourcerouter`
+   - **type**: **script**
+   - **description** and **about url**: leave empty
+   - **redirect uri**: `http://localhost:8080` (required by the form even though app-only reads
+     never redirect)
+   - complete the "I'm not a robot" check and click **create app**.
+3. The app appears under "developed applications". In its box, the **client id** is the short string
+   printed directly under the app name (just above the `edit` / `delete` links), and the line that
+   starts with **secret** holds the **client secret**. Copy both.
+4. Save them where the reader looks, with the file readable only by you:
+
+```bash
+mkdir -p ~/.config/sourcerouter
+cat > ~/.config/sourcerouter/reddit.json <<'JSON'
+{"client_id": "PASTE_ID_HERE", "client_secret": "PASTE_SECRET_HERE"}
+JSON
+chmod 600 ~/.config/sourcerouter/reddit.json
+```
+
+Point `SOURCEROUTER_REDDIT_CREDS` at another path if you keep it elsewhere, or set
+`REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` in the environment instead. The reader tries the API
+first when credentials exist, falls back to the public JSON and then to web search, and says in its
+output which path it used. If the file is missing, the run still works and the note says so.
+
+Two limits worth knowing. Reddit caps how many apps one account can create: if the form answers
+"Max clients have been reached", an existing app has to be deleted first. And `reddit.com` returns
+403 to this project's test sandbox, so live Reddit data has to be verified on your own machine:
+here, only the fallback paths are observable.
 
 ## Optional extras (both off by default)
 
