@@ -1,6 +1,12 @@
-"""Reddit. With REDDIT_CLIENT_ID/SECRET: official OAuth API. Without keys (the default; Reddit
-sometimes refuses new API apps): falls back to web search restricted to reddit.com threads
-(`site:reddit.com/r`), so you get thread titles, links and search snippets, not full comment trees.
+"""Reddit, read three ways, none of which needs a paid service.
+
+1. REDDIT_CLIENT_ID/SECRET set: the official OAuth API (free tier), full posts and vote counts.
+2. No keys (the default): Reddit's own public JSON (`/search.json`, `/<thread>.json`), the same
+   payload its web front end uses. This is the path Agent-Reach's Reddit channel leans on too
+   (see the credit note at the bottom of this file).
+3. JSON blocked (Reddit answers datacenter IPs with 403/429; verified 2026-12-10 from this
+   machine, where www and old both refused): web search restricted to reddit.com threads
+   (`site:reddit.com/r`), which gives titles, links and snippets but no vote counts.
 Old docstring: Reddit via official OAuth (free tier). Needs REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET
 (script/app credentials from reddit.com/prefs/apps). Without them the reader is skipped
 and the router says so, rather than scraping."""
@@ -13,7 +19,21 @@ from ..models import Item, ReaderResult
 def read(query: str, limit: int = 8) -> ReaderResult:
     cid, sec = os.environ.get("REDDIT_CLIENT_ID"), os.environ.get("REDDIT_CLIENT_SECRET")
     if not (cid and sec):
-        return _via_web(query, limit)
+        res = _via_json(query, limit)
+        if res.items:
+            res.note = "reddit's public JSON (no key, no login)"
+            return res
+        web = _via_web(query, limit)
+        if web.items:
+            web.note = f"reddit JSON refused ({res.error}); web search restricted to reddit.com instead, so titles and links but no vote counts"
+            return web
+        from . import monid
+        if monid.enabled():
+            hosted = monid.search(query, "reddit", limit)
+            if hosted.items:
+                return hosted
+            web.skipped = hosted.skipped or hosted.error
+        return web
     try:
         with client() as c:
             tr = c.post("https://www.reddit.com/api/v1/access_token", auth=(cid, sec), data={"grant_type": "client_credentials"})
@@ -61,3 +81,94 @@ def _via_web(query: str, limit: int) -> ReaderResult:
         if len(items) >= limit:
             break
     return ReaderResult("reddit", items, skipped="" if items else "no Reddit threads found via web search")
+
+
+JSON_HOSTS = ("https://www.reddit.com", "https://old.reddit.com")
+
+
+def parse_search_json(payload, limit: int = 8) -> list[Item]:
+    """Search payload shape: {"data": {"children": [{"data": {...post fields...}}]}}."""
+    items = []
+    for ch in ((payload or {}).get("data") or {}).get("children") or []:
+        d = ch.get("data") or {}
+        if d.get("stickied") or not d.get("title") or not d.get("permalink"):
+            continue
+        items.append(Item("reddit", d["title"], "https://www.reddit.com" + d["permalink"],
+                          text=(d.get("selftext") or "")[:1500], author=d.get("author", ""),
+                          created_ts=d.get("created_utc"), score=int(d.get("score") or 0),
+                          comments=int(d.get("num_comments") or 0),
+                          extra={"subreddit": d.get("subreddit"), "via": "reddit json"}))
+        if len(items) >= limit:
+            break
+    return items
+
+
+def parse_thread_json(payload, max_comments: int = 8) -> dict:
+    """Thread payload is a two-element list: [post listing, comment listing]."""
+    out = {"title": "", "text": "", "comments": []}
+    try:
+        post = payload[0]["data"]["children"][0]["data"]
+        out["title"] = post.get("title", "")
+        out["text"] = (post.get("selftext") or "")[:3000]
+        out["author"] = post.get("author", "")
+        out["score"] = post.get("score", 0)
+    except Exception:
+        return out
+
+    def walk(children, depth=0):
+        for ch in children or []:
+            d = ch.get("data") or {}
+            if d.get("body") and len(out["comments"]) < max_comments:
+                out["comments"].append({"author": d.get("author", ""), "score": d.get("score", 0),
+                                        "body": d["body"][:600]})
+            if depth < 1 and d.get("replies"):
+                walk((d["replies"].get("data") or {}).get("children"), depth + 1)
+
+    try:
+        walk(payload[1]["data"]["children"])
+    except Exception:
+        pass
+    return out
+
+
+def _json_get(path: str, params: dict | None = None):
+    """First host that answers 200 with JSON. Reddit refuses some networks outright, so a
+    non-200 is a normal outcome here, not an error to raise."""
+    last = ""
+    for host in JSON_HOSTS:
+        try:
+            with client(timeout=15.0) as c:
+                r = c.get(host + path, params=params)
+                if r.status_code == 200:
+                    return r.json(), ""
+                last = f"{host} answered {r.status_code}"
+        except Exception as e:
+            last = f"{host} failed ({type(e).__name__})"
+    return None, last
+
+
+def _via_json(query: str, limit: int) -> ReaderResult:
+    payload, why = _json_get("/search.json", {"q": query, "limit": limit, "sort": "relevance", "raw_json": 1})
+    if payload is None:
+        return ReaderResult("reddit", [], error=why)
+    items = parse_search_json(payload, limit)
+    if not items:
+        return ReaderResult("reddit", [], error="reddit json returned no posts")
+    return ReaderResult("reddit", items)
+
+
+def thread(url: str) -> dict:
+    """A post plus its top comments through the public JSON. {} when Reddit refuses."""
+    u = url.split("?")[0].rstrip("/")
+    if not THREAD.match(u):
+        return {}
+    payload, _ = _json_get(u + ".json", {"raw_json": 1, "limit": 50})
+    if not isinstance(payload, list):
+        return {}
+    return parse_thread_json(payload)
+
+
+# Credit: the idea of reading Reddit and YouTube without any key or login comes from
+# Panniantong/Agent-Reach (MIT licensed, https://github.com/Panniantong/Agent-Reach), whose
+# reddit and youtube channels do the same job through a browser/yt-dlp. No code is copied
+# here; the parsing and fallbacks above are written against the payloads themselves.

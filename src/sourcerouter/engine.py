@@ -23,6 +23,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         results = list(ex.map(lambda n: READERS[n](keywords(question), per_source), names))
     skipped = {r.source: r.skipped for r in results if r.skipped}
     errors = {r.source: r.error for r in results if r.error}
+    notes = {r.source: r.note for r in results if r.note}
     used_fallback = []
     if not sources:
         for fb in fallback:
@@ -34,6 +35,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
             names.append(fb); used_fallback.append(fb); results.append(r)
             if r.skipped: skipped[r.source] = r.skipped
             if r.error: errors[r.source] = r.error
+            if r.note: notes[r.source] = r.note
     items = []
     for r in results:
         for it in r.items:
@@ -62,6 +64,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "cross_check": trust.cross_check(items),
         "could_not_read": errors,
         "skipped": skipped,
+        "notes": notes,
         "rerank": rerank_note or "off (no SOURCEROUTER_LLM_KEY)",
         "note": "Trust scores are heuristics (0-1) with reasons in trust_notes. Verify before acting on anything important.",
     }
@@ -84,6 +87,8 @@ def render_markdown(res: dict) -> str:
             L.append(f"  - {k}: {x['title']} ({x['source']}) {x['url']}")
     if res["could_not_read"]:
         L += ["", "## Couldn't read"] + [f"- {k}: {v}" for k, v in res["could_not_read"].items()]
+    if res.get("notes"):
+        L += ["", "## How a source was read"] + [f"- {k}: {v}" for k, v in res["notes"].items()]
     if res["skipped"]:
         L += ["", "## Skipped"] + [f"- {k}: {v}" for k, v in res["skipped"].items()]
     L += ["", f"LLM re-rank: {res['rerank']}", f"_{res['note']}_"]

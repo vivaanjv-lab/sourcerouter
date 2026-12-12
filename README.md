@@ -23,10 +23,18 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 | GitHub (repos + issues) | free | optional `GITHUB_TOKEN` for higher limits |
 | Stack Overflow | free | nothing (rate-limited) |
 | Web | free | nothing (DuckDuckGo HTML, best effort); `TAVILY_API_KEY` for reliable results (free tier) |
-| Reddit | free | Works without keys via web search restricted to reddit.com threads (titles, links, snippets; no vote counts or comment text). With `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` it uses the official API for full detail (Reddit sometimes refuses new API apps). |
+| Reddit | free | No key, no login: reads Reddit's own public JSON (`/search.json`, thread `.json`) for posts and top comments. When Reddit refuses that endpoint (it answers datacenter IPs with 403/429), it falls back to web search restricted to reddit.com threads: titles and links, no vote counts. With `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` it uses the official API instead. |
+| YouTube | free | No key, no login, no browser: reads the search page and the watch page's own JSON for title, channel, date, views and description. Captions only if `yt-dlp` is already installed (`pip install yt-dlp`), otherwise reported as skipped. |
 | X / LinkedIn / Instagram saved | free | your own saved session, opt-in. See below. |
+| Monid (Reddit/YouTube fallback) | free tier | optional and off by default: your own `MONID_API_KEY`, 300 calls/day on their free endpoints. See "Optional extras". |
+| Scrapling (hard pages) | free | optional and off by default: `pip install 'scrapling[fetchers]'`, then `SOURCEROUTER_SCRAPLING=1`. See "Optional extras". |
 
 Everyone brings their own keys. Nothing is bundled.
+
+The Reddit and YouTube readers follow the approach in
+[Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) (MIT): read the site's own
+payloads instead of paying for an API. No code is copied from it; the parsers here are written
+against the payloads themselves.
 
 ## Install
 
@@ -44,6 +52,8 @@ claude mcp add sourcerouter -- sourcerouter-mcp
 { "mcpServers": { "sourcerouter": { "command": "sourcerouter-mcp",
   "env": { "GITHUB_TOKEN": "optional", "REDDIT_CLIENT_ID": "optional", "REDDIT_CLIENT_SECRET": "optional", "TAVILY_API_KEY": "optional" } } } }
 ```
+Copy-paste setup for each client, with the exact file, block, a check that it connected and the doc link: **[docs/MCP-CLIENTS.md](docs/MCP-CLIENTS.md)** (Claude Code, Claude Desktop, Codex CLI, Gemini CLI, Cursor, Cline, Windsurf, VS Code).
+
 ### Skill-folder agents (Hermes etc.)
 Copy `SKILL.md` into the agent's skills folder as `sourcerouter/SKILL.md` and install the CLI. Step-by-step Windows/Hermes setup with a verification script: [docs/HERMES.md](docs/HERMES.md).
 
@@ -87,6 +97,40 @@ Override with `SOURCEROUTER_SANDBOX=docker|podman|bwrap|unsafe`. With no backend
 sourcerouter sandbox https://github.com/some/repo "pytest -q"
 ```
 Verified on a real run: cloned a repo, executed its code in `bwrap`, confirmed outbound DNS and sockets fail, `/etc` writes are refused, `/home` is empty, writes inside the repo work, and a hung command is killed at the timeout (`tests/test_sandbox.py`, 5 tests).
+
+## Optional extras (both off by default)
+
+Two additions are wired in but stay switched off, so a default install behaves exactly as before.
+
+**Scrapling as the hard-page fetcher.** When a plain fetch of a page comes back blocked or nearly
+empty, and `SOURCEROUTER_SCRAPLING=1` and the package is installed, the page is retried once
+through [Scrapling](https://github.com/D4Vinci/Scrapling) (BSD-3), whose fetcher impersonates a
+real browser's TLS fingerprint. The plain fetch stays the default and the cheap path; the retry
+only happens after it fails, and the result says which path served (`"fetcher": "plain"` or
+`"scrapling"`). A blocked body is reported as a failure, not returned as content.
+
+```bash
+pip install 'scrapling[fetchers]'
+export SOURCEROUTER_SCRAPLING=1
+sourcerouter read https://nowsecure.nl/     # plain 403 -> scrapling 200
+```
+
+Measured from this machine 2026-12-11: nowsecure.nl plain 403 -> Scrapling 200 (Cloudflare
+challenge page passed), zillow.com fine on both, glassdoor.com and g2.com 403 on both.
+
+**Monid as a hosted Reddit/YouTube fallback.** Reddit refuses this network outright, so vote
+counts and comment text are only reachable through a hosted reader. With `SOURCEROUTER_MONID=1`
+and your own `MONID_API_KEY`, the Reddit and YouTube readers fall back to
+[Monid](https://monid.ai)'s free endpoints when their own read comes back empty. It is never the
+default path, it only calls `/free/...` endpoints at `maxCost: 0` (a paid endpoint id is refused
+before the request goes out), and it keeps a local counter under their 300/day
+(`SOURCEROUTER_MONID_DAILY_CAP`, default 50) in `~/.sourcerouter/monid_calls.json`.
+
+```bash
+export SOURCEROUTER_MONID=1
+export MONID_API_KEY=monid_live_...
+sourcerouter ask "pdfplumber vs camelot"   # local readers first, Monid only if they come back empty
+```
 
 ## Optional LLM re-ranker (off by default)
 Set your own key: `SOURCEROUTER_LLM_KEY` (+ `SOURCEROUTER_LLM_PROVIDER=gemini|openai`, optional `SOURCEROUTER_LLM_MODEL`, `SOURCEROUTER_LLM_BASE_URL`). Only titles and short snippets are sent. The model returns relevance numbers that are blended 50/50 with the heuristic score; replies that are not strict numbers are discarded, so text inside a web page cannot steer the output. Without a key nothing is sent anywhere.
