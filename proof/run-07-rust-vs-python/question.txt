@@ -1,0 +1,1 @@
+Is Rust worth it for a small CLI tool instead of Python?

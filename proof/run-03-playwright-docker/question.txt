@@ -1,0 +1,1 @@
+Why does Playwright fail to launch Chromium inside Docker with a sandbox error, and what do people actually do to fix it? Use the sourcerouter research tool and report what the sources say.

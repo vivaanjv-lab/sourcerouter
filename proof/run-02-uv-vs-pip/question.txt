@@ -1,0 +1,1 @@
+Is uv actually faster than pip for installing Python packages in 2026, or is that benchmark outdated? Use the sourcerouter research tool and tell me where the sources disagree.
