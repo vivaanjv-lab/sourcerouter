@@ -25,10 +25,42 @@ FILLER = set("out up into from get make way ways between best good better worth 
 FILLER_SET = FILLER
 
 
+# Question scaffolding: words that carry no search signal in any phrasing.
+SCAFFOLD = set("""latest recent recently news about than then into someone somebody anyone anybody
+please thanks curious wonder difference differences happened""".split())
+
+# Weak verbs and light verbs. Search APIs match these literally, so a sentence like
+# "what happened with the Postgres 18 release" searched as-is returns nothing, while the same
+# question reduced to "Postgres 18" returns real hits (measured on HN's API 2026-12-12).
+WEAK = set("""happen release launch get got give gave give take took tell told say said know knew think
+thought want wanted need needed look looking see saw seen find found try tried work works worked use
+used using make made go went gone come came keep kept put run ran help allow let seem become mean
+show showed show handle handles handled support supports feature features""".split())
+
+SUFFIXES = ("ing", "ed", "es", "s", "d")
+
+
+def _weak(w: str) -> bool:
+    """True for scaffolding and weak verbs, in any inflection. Never for a token with a digit,
+    so version numbers ("18", "3.12", "v2") always survive."""
+    if any(ch.isdigit() for ch in w):
+        return False
+    lw = w.lower()
+    if lw in SCAFFOLD or lw in WEAK:
+        return True
+    for suf in SUFFIXES:
+        if lw.endswith(suf) and len(lw) - len(suf) >= 3 and lw[: -len(suf)] in WEAK:
+            return True
+    return False
+
+
 def keywords(q: str) -> str:
-    """Strip question filler so search APIs get terms, not sentences."""
-    ws = [w for w in re.findall(r"[A-Za-z0-9\+#\.\-]+", q) if w.lower() not in FILLER]
-    return " ".join(ws) or q
+    """Strip question filler, scaffolding and weak verbs so search APIs get terms, not sentences.
+    Nouns, proper nouns and version numbers stay. Falls back to the original sentence if that
+    would leave nothing, so a reader never gets an empty query."""
+    tokens = re.findall(r"[A-Za-z0-9\+#\.\-]+", q)
+    ws = [w for w in tokens if w.lower() not in FILLER and not _weak(w)]
+    return " ".join(ws) or " ".join(tokens) or q
 
 
 def score_item(it: Item, question: str, now: float | None = None) -> Item:
