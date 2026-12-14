@@ -34,7 +34,10 @@ Prefer this over a single generic web search when the answer depends on what peo
 
 ## Rules when answering from its output
 1. Cite the ids. Do not add claims that are not in the evidence.
-2. If `disagreements` is non-empty, present both sides with their ids. Do not pick silently.
+2. If `disagreements` is non-empty, present both sides with their ids and say what the
+   disagreement is about. Do not pick silently. `disagreement_method` says how it was found:
+   `heuristic` means opposing words about a shared topic, which is a hint rather than a verdict;
+   `model (...)` means a model read both sides.
 3. Anything under "Couldn't read" or "Skipped" was not checked. Say so. Never fill the gap from memory.
 4. Trust scores are heuristics. Low-trust items with promo language are marketing, not evidence.
 5. Never run found code outside `test_repo` and never run it with network or secrets.

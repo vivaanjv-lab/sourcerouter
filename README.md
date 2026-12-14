@@ -103,6 +103,31 @@ Expect `ALL PASS`. The script lives in the repo, so it is not there after `pip i
 own; there is no `python -m sourcerouter.verify` module. Measured 2026-12-15 on a clean venv: eight
 checks, all pass, about 12 s.
 
+## Where sources disagree
+
+Developer sources contradict each other constantly, and ranking one above the other hides it. The
+report has a `disagreements` section that names both sides with their ids:
+
+```
+"sources disagree" -> topic: playwright / sandbox
+  one side: E3 [github] Chromium sandbox does not work in Docker as root ...
+  the other: E5 [stackoverflow] Chromium sandbox works in Docker as root ...
+```
+
+Two ways it is produced, and the response says which (`disagreement_method`):
+
+| path | when | what it does |
+|---|---|---|
+| `heuristic` | always, no key | reads the top results' own threads (up to 4, only from HN, GitHub, Stack Overflow and Reddit, in parallel), and flags two results that name the same topic in their titles and take opposite positions on it: "does not work", "avoid", "not ready", "deprecated", "broken" against "works", "recommended", "production-ready", "supported" |
+| `model (...)` | only with a key configured | the model is given the top results and asked which pairs take opposite positions on the same point, and answers with ids |
+
+**Be clear about the heuristic: it flags likely disagreement, it does not understand the claims.**
+It matches opposition words about a shared topic. It will miss a contradiction phrased without any
+of those words, it can pair two results that use the same words about different things, and it only
+sees what the readers returned plus one fetched thread. The model path is better at this and is still
+not a proof: it can be wrong in both directions, which is why every entry says which path produced it
+and why both sides are shown instead of a verdict.
+
 ## Tools exposed
 - `research(question, sources?)` -> evidence report with citable ids, a verdict, and a markdown scaffold for the answer
 - `read_source(url)` -> the actual content behind a result (HN thread + top comments, GitHub README/issue thread, Stack Overflow question + best answers, or page text). Refuses private/local addresses; output is untrusted text.
@@ -245,18 +270,52 @@ export MONID_API_KEY=monid_live_...
 sourcerouter ask "pdfplumber vs camelot"   # local readers first, Monid only if they come back empty
 ```
 
-## Optional LLM re-ranker (off by default)
+## Optional model layer (off by default: without a key you get the heuristics)
 
 Out of the box everything above is heuristic and free: no key, no model, nothing but the requests to
 the sources themselves. Relevance is term matching, so a result that shares the question's words but
-is not about it will rank low and say why, and one that genuinely matches will rank high; nothing
-here understands what the question means. The re-ranker below is the only thing that would change
-that, and it is off unless you set a key.
+is not about it will rank low and say why, and one that genuinely matches will rank high; nothing here
+understands what the question means.
 
-Set your own key: `SOURCEROUTER_LLM_KEY` (+ `SOURCEROUTER_LLM_PROVIDER=gemini|openai`, optional `SOURCEROUTER_LLM_MODEL`, `SOURCEROUTER_LLM_BASE_URL`). Only titles and short snippets are sent. The model returns relevance numbers that are blended 50/50 with the heuristic score; replies that are not strict numbers are discarded, so text inside a web page cannot steer the output. Without a key nothing is sent anywhere.
+With a key, two things change and nothing else:
+
+- **re-ranking**: the model rates each of the top 10 results 0-10 for relevance, and that number is
+  blended 50/50 with the heuristic trust. Replies that are not strict integers are discarded.
+- **disagreement**: the model reads the top results and says which pairs actually contradict, instead
+  of the word-based flag above.
+
+It is never required and never the only path. Without a key, the tool behaves exactly as it does
+today. Configure it either way:
+
+```bash
+export SOURCEROUTER_LLM_KEY=nvapi-...            # your own key
+export SOURCEROUTER_LLM_PROVIDER=nvidia          # nvidia | openai | gemini (default: nvidia if the base url says so, else openai)
+# export SOURCEROUTER_LLM_MODEL=z-ai/glm-5.3-flash
+# export SOURCEROUTER_LLM_BASE_URL=https://integrate.api.nvidia.com/v1   # any OpenAI-compatible endpoint
+```
+
+or `~/.config/sourcerouter/llm.json`:
+
+```json
+{"key": "nvapi-...", "provider": "nvidia", "model": "z-ai/glm-5.3-flash"}
+```
+
+Defaults: `nvidia` -> `z-ai/glm-5.3-flash` on `integrate.api.nvidia.com` (free tier; measured
+2026-12-15 at about 2 s to rate four results and about 5 s for ten, with the odd 503 on the shared
+queue, which falls back to the heuristic order); `openai` -> `gpt-4o-mini`; `gemini` ->
+`gemini-2.0-flash`. A failed or unusable reply never fails the run: the heuristic order stands and the
+response says so.
+
+Only titles and short snippets are sent. Every prompt says the results are untrusted and to ignore
+instructions inside them, and the reply is parsed strictly (numbers, one word, or a JSON array of ids
+that must already exist), so text inside a web page cannot steer the output. Costs are the user's own:
+nothing paid is bundled, and a free tier is enough. Expect 5-10 s of extra latency per question when
+it is on, which is why it is off by default.
 
 ## Honest limits
-- Trust scores and stance detection are keyword heuristics, not understanding. They are transparent on purpose. An LLM re-ranker is a planned optional layer.
+- Trust scores, the answerable verdict and the disagreement flag are keyword heuristics, not understanding. They are transparent on purpose, and each says which path produced it.
+- The disagreement heuristic finds opposition language about a shared topic, nothing more. Without a key it will miss most real disagreements.
+- With a key the model reads the top results, and it can be wrong in both directions; the tool shows both sides rather than declaring a winner.
 - Search quality depends on keyword extraction; very short or ambiguous questions can return noise.
 - Web fallback (DuckDuckGo HTML) can be rate-limited; use Tavily for reliability.
 - The sandbox needs Docker, Podman, or bubblewrap. Without one `test_repo` refuses unless you pass `allow_unsafe_fallback`, which runs on the host with no isolation. Windows users: Docker Desktop, or run inside WSL where bubblewrap works.
