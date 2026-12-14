@@ -36,9 +36,20 @@ def test_disagreement_shown():
 
 
 def test_social_off_by_default(monkeypatch):
+    """No logged-in reading unless asked for. Without a session the reader falls back to a thin web
+    search on x.com and says so; with SOURCEROUTER_X_WEB=0 it does not even do that."""
     monkeypatch.delenv("SOURCEROUTER_SOCIAL", raising=False)
-    from sourcerouter.readers import social
+    from sourcerouter.readers import social, web
+    from sourcerouter.models import Item, ReaderResult
+    monkeypatch.setenv("SOURCEROUTER_X_WEB", "0")
     assert "off by default" in social.read("x").skipped
+    monkeypatch.setenv("SOURCEROUTER_X_WEB", "1")
+    monkeypatch.setattr(web, "read", lambda q, n=8: ReaderResult("web", [
+        Item("web", "a post about playwright", "https://x.com/someone/status/1", text="sandbox notes"),
+        Item("web", "a blog", "https://example.com/x")]))
+    res = social.read("playwright sandbox")
+    assert [i.url for i in res.items] == ["https://x.com/someone/status/1"]
+    assert "thin" in res.items[0].extra["via"] and "web search" in res.note
 
 
 def test_sandbox_rejects_bad_url():

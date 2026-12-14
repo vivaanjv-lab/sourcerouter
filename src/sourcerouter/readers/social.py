@@ -306,9 +306,39 @@ def _read_site(site, query, limit, ig_user):
     return items, errors
 
 
+def x_via_web(query: str, limit: int = 5) -> ReaderResult:
+    """Thin X coverage with no session: web search restricted to x.com.
+
+    There is no free unauthenticated X search. Pretending otherwise would be worse than saying so, so
+    this returns what a web index has about the site - usually the post text as a snippet, no author,
+    no replies, no guarantee the post still exists - and every item says it came that way. Real X
+    coverage needs the user's own session (`sourcerouter login x`)."""
+    from . import web
+    res = web.read(f"site:x.com {query}", limit * 3)
+    if res.error:
+        return ReaderResult("social", [], error=f"x.com web search failed: {res.error}")
+    items = []
+    for it in res.items:
+        if "x.com/" not in it.url and "twitter.com/" not in it.url:
+            continue
+        items.append(Item("social", it.title, it.url, text=it.text,
+                          extra={"site": "x", "via": "web search on x.com (thin coverage: no author, "
+                                                       "no replies, and the post may be gone)"}))
+        if len(items) >= limit:
+            break
+    if not items:
+        return ReaderResult("social", [], skipped="no x.com pages came back from web search for this "
+                                                   "question; X search needs a logged-in session "
+                                                   "(`sourcerouter login x`)")
+    return ReaderResult("social", items, note="thin X coverage from web search on x.com, not from X "
+                                              "itself; real coverage needs a saved session")
+
+
 def read(query: str, limit: int = 5) -> ReaderResult:
     if os.environ.get("SOURCEROUTER_SOCIAL") != "1":
-        return ReaderResult("social", [], skipped="logged-in social reading is off by default (set SOURCEROUTER_SOCIAL=1 to opt in)")
+        if os.environ.get("SOURCEROUTER_X_WEB", "1") != "0":
+            return x_via_web(query, limit)
+        return ReaderResult("social", [], skipped="logged-in social reading is off by default (set SOURCEROUTER_SOCIAL=1 to opt in); the x.com web fallback is off too (SOURCEROUTER_X_WEB=0)")
     try:
         import playwright.sync_api  # noqa: F401
     except ImportError:

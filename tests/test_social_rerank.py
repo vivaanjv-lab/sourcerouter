@@ -27,6 +27,7 @@ def test_parse_x_and_saved_filter():
 
 def test_social_default_off(monkeypatch):
     monkeypatch.delenv("SOURCEROUTER_SOCIAL", raising=False)
+    monkeypatch.setenv("SOURCEROUTER_X_WEB", "0")
     assert "off by default" in social.read("x").skipped
 
 

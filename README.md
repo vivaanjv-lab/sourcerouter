@@ -31,7 +31,8 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 | Web | free | nothing (DuckDuckGo HTML, best effort); `TAVILY_API_KEY` for reliable results (free tier) |
 | Reddit | free | No key, no account. Four routes in order: the official API (if you add a free app), Reddit's own public JSON, the public archives (PullPush, then Arctic Shift - both free, no account, real posts with score and comments), then web search restricted to reddit.com, which gives titles and links only. Measured 2026-12-15 from a datacenter IP: Reddit's JSON 403, PullPush 403 (Cloudflare), Arctic Shift reachable but 422/429, so that box got the web route and said so in its output. A home connection is not blocked the way this is. |
 | YouTube | free | No key, no login, no browser: reads the search page and the watch page's own JSON for title, channel, date, views and description. Captions only if `yt-dlp` is already installed (`pip install yt-dlp`), otherwise reported as skipped. |
-| X / LinkedIn / Instagram saved | free | your own saved session, opt-in. See below. |
+| X | free, thin | **No free unauthenticated X search exists.** By default the reader runs a web search restricted to x.com and labels every result as thin coverage from a web index (no author, no replies, the post may be gone). Real X coverage needs your own saved session. |
+| LinkedIn / Instagram saved | free | your own saved session, opt-in. Not a focus: see "Frozen sources". |
 | Monid (Reddit/YouTube fallback) | free tier | optional and off by default: your own `MONID_API_KEY`, 300 calls/day on their free endpoints. See "Optional extras". |
 | Scrapling (hard pages) | free | optional and off by default: `pip install 'scrapling[fetchers]'`, then `SOURCEROUTER_SCRAPLING=1`. See "Optional extras". |
 
@@ -227,18 +228,28 @@ The verdict is a heuristic on the same term coverage that gates the trust score.
 answer from a plausible one, which is why `confidence` is reported rather than a yes/no alone.
 
 
-## Logged-in sources (X, LinkedIn, Instagram saved) - optional, off by default
+## Frozen sources (X, LinkedIn, Instagram saved)
+
+These readers work and are tested, and they are no longer being developed. What they cost is a saved
+browser session on your own machine, and what they return is thinner than the rest: X search has no
+usable JSON path, LinkedIn has no server-side content search, Instagram has no search at all (only your
+own saved items). The value in this project is GitHub, Stack Overflow, Hacker News, Reddit, YouTube and
+the web, and that is where the work goes. They stay here because removing working code helps nobody.
+
+Without a session, X gets the thin web fallback described above (`SOURCEROUTER_X_WEB=0` turns even that
+off). With a session:
+
 ```bash
 pip install -e ".[social]" && playwright install chromium
 sourcerouter login x            # opens a browser; YOU sign in; the session is saved locally
 export SOURCEROUTER_SOCIAL=1
 ```
-Speed: the browser contexts abort images, media, fonts and stylesheets (nothing the text extraction reads) and the three sites run in parallel threads (`SOURCEROUTER_BLOCK_HEAVY=0`, `SOURCEROUTER_SOCIAL_PARALLEL=0` to go back to the slow path). Measured on a real logged-in session: blocking has almost no headroom on X or LinkedIn (94% of X's bytes are scripts; X takes 7 s and LinkedIn 5 s either way) but Instagram is 94% CSS. Instagram saved items skip the page render entirely: the reader calls Instagram's own saved-posts JSON (`/api/v1/feed/saved/posts/`) with the session cookie, which returned 12 items in 1.7 s against 18 s for the rendered grid, and falls back to the render if that call returns nothing. X has no usable JSON path (its search endpoints need a GraphQL operation id that rotates), so it stays on the browser.
 
-Rules enforced in code (and tested): public posts and search results only; Instagram only your own saved items (set `SOURCEROUTER_IG_USERNAME`); any messaging/DM/inbox URL is refused; 4-9 s pause between loads; daily cap of 15 page loads per site (`SOURCEROUTER_SOCIAL_DAILY_CAP`); stops at the first login wall or challenge and reports "couldn't read" without retrying. Heavy automated browsing can still get accounts flagged, so keep the cap low. Status, all three verified against the user's real logged-in pages (2026-12-10):
-- X: search extraction verified (4 posts from one page load).
-- Instagram saved: the saved page mounts its grid only after the "All posts" tab is selected. The reader clicks that tab, waits for the grid, then reads `a[href*="/p/"], a[href*="/reel/"]` (21 saved posts on a live run; captions come from the image alt text). Post hrefs are username-prefixed (`/instagram/reel/...`) and are resolved to absolute URLs by the DOM.
-- LinkedIn: content search is server-driven now. The old `feed-shared-update-v2` / `reusable-search__result-container` markup and activity links are gone. The reader takes `main div` blocks whose text starts with "Feed post", keeps the smallest block per distinct post, and reads the author from `a[href*="/in/"]`. Most cards carry no permalink, so those items point at the search page with a `#post-N` fragment (6 posts extracted on a live run).
+Rules enforced in code (and tested): public posts and search results only; Instagram only your own saved
+items (`SOURCEROUTER_IG_USERNAME`); any messaging/DM/inbox URL is refused; a pause between page loads; a
+daily cap of 15 page loads per site (`SOURCEROUTER_SOCIAL_DAILY_CAP`); stop at the first login wall or
+challenge and report "couldn't read" without retrying. Heavy automated browsing can still get accounts
+flagged, so keep the cap low.
 
 ## Sandbox (`test_repo`)
 `test_repo` clones a repo at depth 1 (hooks disabled) and runs one command inside it, then throws the directory away. Isolation is picked automatically, first available wins:
