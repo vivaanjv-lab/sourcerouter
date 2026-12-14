@@ -27,6 +27,10 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
+try:                                   # a bare clone, not an install: grade the checkout's own code
+    import sourcerouter  # noqa: F401
+except ModuleNotFoundError:
+    sys.path.insert(0, str(HERE.parent / "src"))
 CASES = HERE / "questions.jsonl"
 TOP_N = 5
 
@@ -138,6 +142,9 @@ def main(argv=None) -> int:
         lines.append(f"| {r['id']} | {r['status'].upper()} | {r['checks'][0]['detail'].split(' ')[0]} "
                      f"| {r['evidence']} | {failed} |")
     (out / f"{args.tag}.md").write_text("\n".join(lines) + "\n")
+    if skipped:
+        print("\nskipped = a source the case needs was unavailable (quota, challenge or a refused route), "
+              "not a pass and not a failure; the report says which.")
     print(f"\n{passed}/{len(graded)} graded passed ({summary['pass_rate']:.0%}), {len(skipped)} skipped | "
           + ", ".join(f"{k} {v}" for k, v in summary["per_check"].items()))
     print(f"report: {out / (args.tag + '.md')}")

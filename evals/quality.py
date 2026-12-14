@@ -31,6 +31,10 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
+try:                                   # a bare clone, not an install: grade the checkout's own code
+    import sourcerouter  # noqa: F401
+except ModuleNotFoundError:
+    sys.path.insert(0, str(HERE.parent / "src"))
 sys.path.insert(0, str(HERE))
 
 import run as evalrun  # noqa: E402

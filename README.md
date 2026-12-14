@@ -434,7 +434,7 @@ answered from Stack Overflow or GitHub"), never a sentence the tool is supposed 
 does not reward the tool for agreeing with itself and does not decay as pages are edited.
 
 ```bash
-make eval                     # heuristic only, no key needed
+make eval                     # heuristic only, no key needed, works from a bare clone (no install)
 make eval-rerank              # the same cases with your key configured
 SRC=/path/to/old/src make eval-baseline   # score another checkout
 ```
