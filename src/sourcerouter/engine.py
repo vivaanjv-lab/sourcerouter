@@ -5,7 +5,11 @@ from .trust import keywords
 from .readers import READERS
 
 
-def research(question: str, sources: list[str] | None = None, per_source: int = 6, use_memory: bool = True, top: int = 8, deep: bool = True) -> dict:
+def research(question: str, sources: list[str] | None = None, per_source: int = 6, use_memory: bool = True,
+             top: int = 8, deep: bool = True, routed: bool = False) -> dict:
+    """Research a question. `sources` restricts the readers; `routed=True` also stops the fallback to
+    the next planned sources, so a caller that knows which sources suit the question pays only for
+    those. The default stays broad on purpose: a stranger should get evidence, not an empty page."""
     boost = {}
     if use_memory:
         try:
@@ -25,7 +29,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
     errors = {r.source: r.error for r in results if r.error}
     notes = {r.source: r.note for r in results if r.note}
     used_fallback = []
-    if not sources:
+    if not sources and not routed:
         for fb in fallback:
             if len([r for r in results if r.items]) >= 2:
                 break
@@ -84,6 +88,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "question": question,
         "question_type": qtype,
         "routing": [{"source": s, "why": w} for s, w in plan],
+        "routing_mode": "restricted by caller" if sources else ("routed, no fallback" if routed else "routed with fallback"),
         "fallback_sources_added": used_fallback,
         "verdict": evidence.verdict(shown, errors, skipped),
         "citation_instructions": evidence.HOW_TO_ANSWER,

@@ -6,11 +6,17 @@ mcp = FastMCP("sourcerouter")
 
 
 @mcp.tool()
-def research(question: str, sources: list[str] | None = None) -> str:
+def research(question: str, sources: list[str] | None = None, routed: bool = False) -> str:
     """Research a question: picks the best source types (GitHub, Hacker News, Stack Overflow, Reddit, web),
-    reads them, scores trust with reasons, and shows disagreements. Returns markdown with links.
-    Use for opinions, comparisons, 'how do I', troubleshooting, and news. Sources that could not be read are listed, never guessed."""
-    return engine.render_markdown(engine.research(question, sources))
+    reads them, scores trust with reasons, flags stale or wrong-version results, shows where sources
+    disagree, and says whether the evidence answers the question at all. Returns markdown with ids you
+    can cite (E1, E2, ...).
+
+    `sources` restricts the readers (e.g. ["github","stackoverflow"] for a version or API question).
+    `routed=True` uses only the routed sources and skips the fallback: faster and quieter, at the risk
+    of missing evidence. The default stays broad on purpose.
+    Sources that could not be read are listed, never guessed."""
+    return engine.render_markdown(engine.research(question, sources, routed=routed))
 
 
 @mcp.tool()

@@ -4,10 +4,10 @@ import re
 
 QTYPES = {
     "code": r"\b(how (do|to|can)|implement|library|package|repo|github|sdk|api|install|error|exception|bug|stack ?trace|snippet|example code|open[- ]source|framework|tool for)\b",
-    "opinion": r"\b(worth it|any good|is it good|recommend|opinion|experience|review|thoughts|should i|better|best|vs\.?|versus|compare|comparison|alternatives?|pros and cons|legit|scam)\b",
+    "opinion": r"\b(worth it|any good|is it good|recommend|opinion|experience|review|thoughts|should i|better|best|vs\.?|versus|compare|comparison|alternatives?|pros and cons|legit|scam|faster than|slower than|cheaper than|which (one )?should)\b",
     "news": r"\b(news|announce|announced|released?|launch(ed)?|latest|new|today|this week|update|rumou?r|breaking|funding|raised)\b",
     "research": r"\b(paper|study|research|benchmark|survey|arxiv|evaluation|state of the art|sota)\b",
-    "troubleshoot": r"\b(not working|fails?|failing|crash\w*|can'?t|cannot|won'?t|issue|problem|fix|broken|timeout|denied|refused|permission|errno|segfault|exception)\b",
+    "troubleshoot": r"\b(not working|fails?|failing|crash\w*|can'?t|cannot|won'?t|issue|problem|fix|broken|timeout|denied|refused|permission|errno|segfault|exception|not using|isn'?t using|not being used|ignored|not picked up|no effect|hangs?)\b",
 }
 
 # per question type: ordered list of (source, why)

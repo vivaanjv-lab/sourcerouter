@@ -13,6 +13,8 @@ def main(argv=None):
     a.add_argument("--md", action="store_true", help="the model-facing markdown instead of the terminal view")
     a.add_argument("--color", choices=["auto", "always", "never"], default="auto", help="colour in the terminal view (auto: only when stdout is a terminal)")
     a.add_argument("--no-memory", action="store_true")
+    a.add_argument("--routed", action="store_true", help="use only the routed sources, no fallback")
+    a.add_argument("--no-deep", action="store_true", help="skip reading result threads for the disagreement check")
     r = sub.add_parser("route", help="show the routing decision only (no network)")
     r.add_argument("question")
     s = sub.add_parser("sandbox", help="clone a repo and run a command in an isolated sandbox (docker, podman or bubblewrap; no network)")
@@ -41,7 +43,8 @@ def main(argv=None):
             ctx.storage_state(path=social.state_path(args.site)); br.close()
         print("saved", social.state_path(args.site))
     elif args.cmd == "ask":
-        res = engine.research(args.question, args.sources.split(",") if args.sources else None, use_memory=not args.no_memory)
+        res = engine.research(args.question, args.sources.split(",") if args.sources else None,
+                              use_memory=not args.no_memory, routed=args.routed, deep=not args.no_deep)
         import os as _os
         _os.environ["SOURCEROUTER_COLOR"] = args.color
         from . import __version__

@@ -146,6 +146,24 @@ sees what the readers returned plus one fetched thread. The model path is better
 not a proof: it can be wrong in both directions, which is why every entry says which path produced it
 and why both sides are shown instead of a verdict.
 
+## Choosing the sources (opt-in)
+
+By default the tool routes to two or three sources per question type and falls back to the next planned
+ones when a reader comes back empty, so a caller who does not care still gets evidence. A caller who
+does know can say where the answer lives and pay for fewer readers:
+
+```python
+research(q, sources=["github", "web"])      # a version or API question: repo and docs
+research(q, sources=["stackoverflow", "github"], routed=True)   # an error: answers and the issue, nothing else
+```
+
+`routed=True` uses exactly the routed sources with no fallback. The response says which mode ran
+(`routing_mode`) and what each source was asked (`routing`), and anything unread is still listed.
+`SKILL.md` carries the judgement table a calling model should apply: version and API questions to docs
+and GitHub, "why does this break" to Stack Overflow and GitHub issues, opinion and comparisons to HN
+and Reddit. The default is deliberately unchanged, because routing that is clever by default is routing
+that silently misses evidence.
+
 ## Version and date awareness
 
 An old answer about a fast-moving tool is worse than no answer: a flag that was removed, an API that
