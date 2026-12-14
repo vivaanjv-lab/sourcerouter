@@ -39,9 +39,44 @@ against the payloads themselves.
 ## Install
 
 ```bash
+python -m venv .venv && . .venv/bin/activate    # optional, but it is what puts the commands on PATH
 pip install git+https://github.com/vivaanjv-lab/sourcerouter.git   # or: pip install -e . from a clone
 sourcerouter ask "Is Playwright better than Selenium for scraping?"
 ```
+Installed outside a venv, pip puts `sourcerouter` and `sourcerouter-mcp` in `~/.local/bin`, which is not
+on `PATH` everywhere (pip warns when it is not). Activate a venv or add that directory to `PATH` before
+you conclude the install failed.
+
+### Before your first real question
+
+Three things bite a new user in the first minute. None of them is a bug in the router, and all three are
+visible in the output rather than silent.
+
+**1. Unauthenticated GitHub search is capped at 10 requests a minute.** One `ask` spends two of them (repo
+search and issue search), so a few questions in a row start returning 403 and the GitHub evidence thins
+out. Set a token:
+
+```bash
+export GITHUB_TOKEN=ghp_...    # a classic token with no scopes is enough: search is read-only
+```
+
+Without it you get the other sources and an explicit "GitHub issue search rate-limited" note, never a
+silent empty result.
+
+**2. The Reddit reader is refused (403/429) from datacenter and cloud IPs.** Reddit answers its own JSON
+endpoints that way for cloud ranges. From a laptop or home connection it usually reads fine; from a VPS,
+a CI runner or a container host it falls back to web search, which gives titles and links but no vote
+counts. If you need vote counts and comments from a cloud IP, register a free Reddit script app and set
+`REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` (see "Reddit app setup" below).
+
+**3. OpenFang 0.6.9 with NVIDIA NIM returns `400 duplicate field reasoning_content` on the second turn.**
+OpenFang sends both `reasoning` and `reasoning_content` on assistant turns and NVIDIA's gateway treats them
+as one field, so it rejects the request. This is OpenFang's request body, not the MCP calls: sourcerouter
+answers normally. Two ways out, both verified in [`proof/`](proof/): put a small local shim in the model
+path that strips the duplicate field (that is how the OpenFang runs in `proof/` were captured), or skip
+OpenFang and use Claude Code, Cursor, Codex or Claude Desktop directly, which needs no shim. Models that
+loop on tool calls (`minimax-m3.1-flash` did) never answer either way; `mistral-large` calls the tool once
+and answers.
 
 ### MCP (Claude Code)
 ```bash
