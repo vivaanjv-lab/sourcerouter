@@ -59,3 +59,13 @@ def test_a_full_match_keeps_its_popularity_credit():
                 score=40000, comments=10, created_ts=NOW - 86400)
     it = score_item(full, UV_Q, NOW)
     assert it.trust > 0.30 and not any("capped" in n for n in it.trust_notes)
+
+
+def test_the_reported_reasons_never_drop_the_cap():
+    from sourcerouter.engine import _why
+    notes = ["+0.20 community score 900", "+0.06 discussion", "+0.08 recent (<6 months)",
+             "+0.04 cites evidence", "-0.02 relevance (43% of the question's terms)",
+             "capped at 0.30: it covers 43% of the question's terms"]
+    shown = _why(notes)
+    assert len(shown) <= 4
+    assert any("capped" in n for n in shown) and any("relevance" in n for n in shown)

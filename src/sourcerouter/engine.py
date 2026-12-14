@@ -70,6 +70,14 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
     }
 
 
+def _why(notes: list, limit: int = 4) -> list:
+    """The reasons shown for one result. The relevance line and any cap are never dropped: they are
+    what explains the number, and a popularity note is not worth the space instead."""
+    key = [n for n in notes if "relevance" in n or "capped" in n][:2]
+    rest = [n for n in notes if n not in key][: max(0, limit - len(key))]
+    return rest + key
+
+
 def render_markdown(res: dict) -> str:
     L = [f"# {res['question']}", f"Type: **{res['question_type']}**", "", "## Routing"]
     for r in res["routing"]:
@@ -78,7 +86,8 @@ def render_markdown(res: dict) -> str:
         L.append(f"- fallback added: {', '.join(res['fallback_sources_added'])}")
     L += ["", "## Evidence (highest trust first)"]
     for i, e in enumerate(res["evidence"], 1):
-        L.append(f"{i}. [{e['source']}] {e['title']} (trust {e['trust']:.2f})\n   {e['url']}\n   why: {'; '.join(e['trust_notes'][:4])}")
+        L.append(f"{i}. [{e['source']}] {e['title']} (trust {e['trust']:.2f})\n   {e['url']}\n"
+                 f"   why: {'; '.join(_why(e['trust_notes']))}")
     cc = res["cross_check"]
     L += ["", "## Cross-check", f"Sources: {', '.join(cc['sources_used']) or 'none'}"]
     L += [f"- {n}" for n in cc["notes"]]
