@@ -125,6 +125,8 @@
   .card.after .card-tag{color:var(--accent)}
   .card.after .card-tag i{background:var(--accent);box-shadow:0 0 0 4px rgba(143,214,180,.14)}
   .card p.body{margin-top:15px;font-size:15px;line-height:1.72;color:#cfcfdb}
+  .missing{margin-top:16px;display:grid;gap:7px;font-family:var(--mono);font-size:11.8px;color:var(--dim-2)}
+  .missing span::before{content:"x  ";color:#5a5a6c}
   .card .foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim-2);
               font-family:var(--mono);line-height:1.55}
   .verdict{margin-top:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -328,6 +330,12 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
           support, but most teams starting today pick Playwright. Run it headless inside Docker, and
           keep in mind that some sites block automated browsers.
         </p>
+        <div class="missing">
+          <span>no source you can open</span>
+          <span>no date, so no way to tell if it is still true</span>
+          <span>no confidence, so a guess reads like a fact</span>
+          <span>no terms it matched, so you cannot see what it missed</span>
+        </div>
         <div class="foot">
           No source, no date, no version. Nothing here can be checked, and the advice may have
           expired before the model finished training.
