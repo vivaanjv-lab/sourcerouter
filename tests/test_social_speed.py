@@ -103,6 +103,10 @@ def test_parallel_read_merges_sites(monkeypatch):
     monkeypatch.setenv("SOURCEROUTER_SOCIAL", "1")
     monkeypatch.delenv("SOURCEROUTER_SOCIAL_PARALLEL", raising=False)
     monkeypatch.delenv("SOURCEROUTER_IG_USERNAME", raising=False)
+    # read() gates on playwright being importable, which is the optional [social] extra. This test
+    # is about the merge, not about that gate, so stand playwright in like the tests above do:
+    # otherwise the suite fails on a plain `pip install -e ".[dev]"` where the extra is absent.
+    _fake_playwright(monkeypatch)
     monkeypatch.setattr(social, "state_path", lambda site: __file__)
     seen = []
 
