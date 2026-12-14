@@ -5,8 +5,18 @@
    payload its web front end uses. This is the path Agent-Reach's Reddit channel leans on too
    (see the credit note at the bottom of this file).
 3. JSON blocked (Reddit answers datacenter IPs with 403/429; verified 2026-12-10 from this
-   machine, where www and old both refused): web search restricted to reddit.com threads
-   (`site:reddit.com/r`), which gives titles, links and snippets but no vote counts.
+   machine, where www and old both refused): the public Reddit archives, neither of which needs an
+   account or a key - PullPush (api.pullpush.io, Pushshift's successor) and Arctic Shift
+   (arctic-shift.photon-reddit.com). Both return real posts with subreddit, score and comment counts,
+   which is what the web-search fallback cannot give.
+4. Everything blocked: web search restricted to reddit.com threads (`site:reddit.com/r`), which gives
+   titles, links and snippets but no vote counts.
+
+Measured 2026-12-15 from this machine (a datacenter IP): Reddit's own JSON 403, PullPush 403 (a
+Cloudflare challenge), Arctic Shift reachable but answering 422 "Timeout. Maybe slow down a bit",
+Reddit's RSS search endpoints 404/429. So on this box only path 4 answers, and it is the one that runs.
+The archive routes are here because a laptop or home connection is not blocked the way this is, and the
+response always says which route served.
 
 A script-app client id and secret, stored at ~/.config/sourcerouter/reddit.json (mode 600), add a
 fourth path that runs before the JSON one: the official OAuth API with the app-only
@@ -41,13 +51,18 @@ def _read(query: str, limit: int = 8) -> ReaderResult:
         if res.items:
             res.note = "reddit's public JSON (no key, no login)"
             return res
+        arch = _via_archive(query, limit)
+        if arch.items:
+            arch.note += f" (reddit's own JSON refused: {res.error})"
+            return arch
         web = _via_web(query, limit)
         if web.items:
             hint = ("" if creds() else
                     "; no Reddit app credentials at ~/.config/sourcerouter/reddit.json, so no vote "
                     "counts or comments (README: Reddit app setup)")
-            web.note = (f"reddit JSON refused ({res.error}); web search restricted to reddit.com "
-                        f"instead, so titles and links but no vote counts{hint}")
+            web.note = (f"reddit JSON refused ({res.error}) and the archives did not answer "
+                        f"({arch.error}); web search restricted to reddit.com instead, so titles and "
+                        f"links but no vote counts{hint}")
             return web
         from . import monid
         if monid.enabled():
@@ -73,6 +88,87 @@ def _read(query: str, limit: int = 8) -> ReaderResult:
             return ReaderResult("reddit", items)
     except Exception as e:
         return ReaderResult("reddit", [], error=f"couldn't read Reddit: {type(e).__name__}: {e}")
+
+
+ARCHIVES = {
+    "pullpush": "https://api.pullpush.io/reddit/search/submission",
+    "arctic": "https://arctic-shift.photon-reddit.com/api/posts/search",
+}
+ARCHIVE_TIMEOUT = 8.0     # a blocked archive must not stall the whole reader
+
+
+def _archive_json(host: str, params: dict, timeout: float = ARCHIVE_TIMEOUT):
+    """One archive call. Returns (payload, why-not) and never raises."""
+    try:
+        with client(timeout=timeout) as c:
+            r = c.get(ARCHIVES[host], params=params)
+            if r.status_code != 200:
+                return None, f"{host} answered {r.status_code}"
+            return r.json(), ""
+    except Exception as e:
+        return None, f"{host} failed ({type(e).__name__})"
+
+
+def parse_archive_json(payload, limit: int = 8, via: str = "archive") -> list[Item]:
+    """PullPush and Arctic Shift both mirror the Pushshift shape: {"data": [{post}, ...]}."""
+    rows = (payload or {}).get("data")
+    if isinstance(rows, dict):
+        rows = rows.get("data") or rows.get("posts") or []
+    items = []
+    for d in rows or []:
+        if not isinstance(d, dict) or d.get("stickied") or not d.get("title"):
+            continue
+        perm = d.get("permalink") or ""
+        if perm:
+            url = "https://www.reddit.com" + perm if perm.startswith("/") else perm
+        elif d.get("id"):
+            sub = d.get("subreddit") or "all"
+            url = f"https://www.reddit.com/r/{sub}/comments/{d['id']}/"
+        else:
+            continue
+        items.append(Item("reddit", d["title"], url, text=(d.get("selftext") or "")[:1500],
+                          author=d.get("author") or "", created_ts=d.get("created_utc"),
+                          score=int(d.get("score") or 0), comments=int(d.get("num_comments") or 0),
+                          extra={"subreddit": d.get("subreddit") or "", "via": via}))
+        if len(items) >= limit:
+            break
+    return items
+
+
+def _via_pullpush(query: str, limit: int) -> ReaderResult:
+    payload, why = _archive_json("pullpush", {"q": query, "size": min(limit * 3, 50),
+                                              "sort": "desc", "sort_type": "score"})
+    if payload is None:
+        return ReaderResult("reddit", [], error=why)
+    items = keep_relevant(parse_archive_json(payload, limit, "PullPush archive"), query)
+    if not items:
+        return ReaderResult("reddit", [], skipped="PullPush returned nothing for " + note(query, query))
+    return ReaderResult("reddit", items, note="PullPush archive (no account, no key; vote counts are the archive's snapshot)")
+
+
+def _via_arctic(query: str, limit: int) -> ReaderResult:
+    # Arctic Shift requires a subreddit or an author with a text query; "all" is the widest it takes.
+    payload, why = _archive_json("arctic", {"subreddit": "all", "query": query,
+                                            "limit": min(limit * 3, 50), "sort": "desc"})
+    if payload is None:
+        return ReaderResult("reddit", [], error=why)
+    items = keep_relevant(parse_archive_json(payload, limit, "Arctic Shift archive"), query)
+    if not items:
+        return ReaderResult("reddit", [], skipped="Arctic Shift returned nothing for " + note(query, query))
+    return ReaderResult("reddit", items, note="Arctic Shift archive (no account, no key)")
+
+
+def _via_archive(query: str, limit: int) -> ReaderResult:
+    """Try the archives in order and return the first that answers with threads."""
+    reasons = []
+    for fn in (_via_pullpush, _via_arctic):
+        res = fn(query, limit)
+        if res.items:
+            if reasons:
+                res.note += f" (tried first: {'; '.join(reasons)})"
+            return res
+        reasons.append(res.error or res.skipped)
+    return ReaderResult("reddit", [], error="; ".join(r for r in reasons if r))
 
 
 THREAD = re.compile(r"^https?://(www\.|old\.)?reddit\.com/r/[^/]+/comments/", re.I)

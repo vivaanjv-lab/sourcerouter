@@ -29,7 +29,7 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 | GitHub (repos + issues) | free | optional `GITHUB_TOKEN` for higher limits |
 | Stack Overflow | free | nothing (rate-limited) |
 | Web | free | nothing (DuckDuckGo HTML, best effort); `TAVILY_API_KEY` for reliable results (free tier) |
-| Reddit | free | No key, no login: reads Reddit's own public JSON (`/search.json`, thread `.json`). When Reddit refuses that endpoint (it answers datacenter IPs with 403/429), it falls back to web search restricted to reddit.com threads: titles and links, no vote counts. Add a free Reddit script app for real vote counts and comments: see "Reddit app setup". |
+| Reddit | free | No key, no account. Four routes in order: the official API (if you add a free app), Reddit's own public JSON, the public archives (PullPush, then Arctic Shift - both free, no account, real posts with score and comments), then web search restricted to reddit.com, which gives titles and links only. Measured 2026-12-15 from a datacenter IP: Reddit's JSON 403, PullPush 403 (Cloudflare), Arctic Shift reachable but 422/429, so that box got the web route and said so in its output. A home connection is not blocked the way this is. |
 | YouTube | free | No key, no login, no browser: reads the search page and the watch page's own JSON for title, channel, date, views and description. Captions only if `yt-dlp` is already installed (`pip install yt-dlp`), otherwise reported as skipped. |
 | X / LinkedIn / Instagram saved | free | your own saved session, opt-in. See below. |
 | Monid (Reddit/YouTube fallback) | free tier | optional and off by default: your own `MONID_API_KEY`, 300 calls/day on their free endpoints. See "Optional extras". |
@@ -83,10 +83,12 @@ Without it you get the other sources and an explicit "GitHub issue search rate-l
 silent empty result.
 
 **2. The Reddit reader is refused (403/429) from datacenter and cloud IPs.** Reddit answers its own JSON
-endpoints that way for cloud ranges. From a laptop or home connection it usually reads fine; from a VPS,
-a CI runner or a container host it falls back to web search, which gives titles and links but no vote
-counts. If you need vote counts and comments from a cloud IP, register a free Reddit script app and set
-`REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` (see "Reddit app setup" below).
+endpoints that way for cloud ranges. The reader then tries the public archives (PullPush, Arctic Shift),
+which need no account, and only then web search, which gives titles and links but no vote counts. From
+this project's own machine on 2026-12-15 all three were refused (Reddit 403, PullPush 403 Cloudflare,
+Arctic Shift 422/429), so the reader said exactly that and used the web route: the output names the route
+that served, never a silent empty list. If you need vote counts and comments from a cloud IP, register a
+free Reddit script app and set `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` (see "Reddit app setup" below).
 
 **3. OpenFang 0.6.9 with NVIDIA NIM returns `400 duplicate field reasoning_content` on the second turn.**
 OpenFang sends both `reasoning` and `reasoning_content` on assistant turns and NVIDIA's gateway treats them
