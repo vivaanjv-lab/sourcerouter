@@ -41,15 +41,16 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
             if r.skipped: skipped[r.source] = r.skipped
             if r.error: errors[r.source] = r.error
             if r.note: notes[r.source] = r.note
-    items = []
-    for r in results:
-        for it in r.items:
-            items.append(trust.score_item(it, question))
-        if use_memory and (r.items):
-            try:
-                memory.record(qtype, r.source, len(r.items), sum(i.trust for i in r.items) / len(r.items))
-            except Exception:
-                pass
+    items = [it for r in results for it in r.items]
+    for it in items:
+        trust.score_item(it, question)
+    if use_memory:
+        for r in results:
+            if r.items:
+                try:
+                    memory.record(qtype, r.source, len(r.items), sum(i.trust for i in r.items) / len(r.items))
+                except Exception:
+                    pass
     items = [i for i in items if i.trust >= 0.3 and i.extra.get('overlap', 1) >= 0.34]
     seen, uniq = set(), []
     for i in sorted(items, key=lambda i: -i.trust):

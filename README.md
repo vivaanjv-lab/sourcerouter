@@ -381,6 +381,35 @@ that must already exist), so text inside a web page cannot steer the output. Cos
 nothing paid is bundled, and a free tier is enough. Expect 5-10 s of extra latency per question when
 it is on, which is why it is off by default.
 
+## What this does not do
+
+Written 15 December 2026, by the tool's own author, about the version at this commit.
+
+- **It does not understand the question.** Relevance is term matching against the words the question
+  keeps. A result that shares those words and is not about the question will rank too high, and one that
+  answers it in different words will rank low. I tried BM25 over title and body, with phrase and
+  proximity bonuses and a penalty for titles that repeat the question, on the same instruments the same
+  night: on six graded questions it changed one for the better and one for the worse, mean score 1.67
+  either way, so it is not in the code.
+- **The eval number is the weakest claim here.** It is twenty questions I wrote myself, graded on
+  routing, answerability, source type and terms - not on whether the answer is right - and it is measured
+  against live sources whose availability changes hourly (Stack Overflow's anonymous quota is 300 a day;
+  DuckDuckGo throttles). It will decay. The number to trust is the before/after on the same day, not the
+  absolute figure.
+- **The disagreement flag is a hint, not a verdict.** The heuristic matches opposition words about a
+  shared topic and fires rarely; the model path is better and can still be wrong in both directions. The
+  report says which path produced each flag for exactly that reason.
+- **Nothing here is a substitute for reading the source.** Every item is a title, a url and a snippet
+  with a score. The tool will not tell you a library is safe, a version is compatible, or an answer is
+  correct; it tells you where to look and why that result scored what it did.
+- **The optional model layer has not been shown to help.** Two instruments now agree: it changes no
+  pass/fail result, and it changed no quality score on nine questions, at five times the latency. It is
+  off by default and the code paths are honest about falling back, but "it helps" is not a claim this
+  project can make yet.
+- **Coverage is thin where the sources are hostile.** Reddit, X and Stack Overflow all refuse this
+  project's own datacenter IP in one way or another; the readers fall back and say so rather than
+  pretending, which means a cloud-hosted run sees less than a laptop does.
+
 ## Honest limits
 - Trust scores, the answerable verdict and the disagreement flag are keyword heuristics, not understanding. They are transparent on purpose, and each says which path produced it.
 - The disagreement heuristic finds opposition language about a shared topic, nothing more. Without a key it will miss most real disagreements.

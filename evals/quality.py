@@ -115,12 +115,15 @@ def main(argv=None) -> int:
     ap.add_argument("--judge-model", default=JUDGE_DEFAULT)
     ap.add_argument("--cases", default=str(HERE / "questions.jsonl"))
     ap.add_argument("--out", default=str(HERE / "reports"))
+    ap.add_argument("--conditions", default="heuristic,model",
+                    help="comma list: heuristic, model (default both)")
     args = ap.parse_args(argv)
 
     from sourcerouter import engine, rerank
     if not rerank.enabled():
         print("no model configured: set SOURCEROUTER_LLM_KEY (and provider) to compare the two paths")
         return 2
+    wanted = {c.strip() for c in args.conditions.split(",") if c.strip()}
     cases = evalrun.load_cases(pathlib.Path(args.cases))[: args.limit]
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -136,7 +139,9 @@ def main(argv=None) -> int:
 
     with path.open("a") as fh:
         for case in cases:
-            for condition, use_model in (("heuristic", False), ("model", True)):
+            for condition, use_model in [("heuristic", False), ("model", True)]:
+                if condition not in wanted:
+                    continue
                 if (case["id"], condition) in done:
                     continue
                 got = run_condition(engine, case["question"], use_model)
