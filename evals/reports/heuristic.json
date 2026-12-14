@@ -2,20 +2,20 @@
  "summary": {
   "tag": "heuristic",
   "cases": 20,
-  "passed": 17,
+  "passed": 16,
   "skipped": 3,
-  "pass_rate": 1.0,
+  "pass_rate": 0.941,
   "per_check": {
    "type": "20/20",
    "answerable": "17/18",
-   "source": "17/18",
+   "source": "16/18",
    "terms": "17/18",
    "refuses": "2/2",
    "says_why": "2/2"
   },
   "model": "off (heuristic only)",
-  "mean_secs": 2.4,
-  "note": "second run of the same 20 cases, after Stack Overflow's anonymous quota ran out (429): 3 cases skipped, not failed"
+  "mean_secs": 3.5,
+  "note": "run after the duplicate collapse and version anchoring; the one failure is q12, where only web returned (Stack Overflow quota spent)"
  },
  "rows": [
   {
@@ -46,14 +46,14 @@
      "detail": "docker+permission"
     }
    ],
-   "evidence": 8,
+   "evidence": 7,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from github, reddit). Not checked: stackoverflow",
+    "reason": "5 of 7 results cover the question (from github, reddit). Not checked: stackoverflow",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 7,
+    "evidence_count": 7,
+    "citeable": 5,
     "sources": [
      "github",
      "reddit"
@@ -62,7 +62,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 3.9,
+   "secs": 4.2,
    "error": ""
   },
   {
@@ -108,7 +108,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 1.3,
+   "secs": 2.9,
    "error": ""
   },
   {
@@ -154,7 +154,7 @@
     ],
     "unread": []
    },
-   "secs": 2.3,
+   "secs": 2.7,
    "error": ""
   },
   {
@@ -202,7 +202,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 0.4,
+   "secs": 2.5,
    "error": ""
   },
   {
@@ -250,7 +250,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 1.0,
+   "secs": 2.4,
    "error": ""
   },
   {
@@ -296,7 +296,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 1.2,
+   "secs": 2.7,
    "error": ""
   },
   {
@@ -345,7 +345,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 1.0,
+   "secs": 2.6,
    "error": ""
   },
   {
@@ -368,7 +368,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "reddit,web (wanted one of hn,reddit,web)"
+     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
     },
     {
      "check": "terms",
@@ -380,10 +380,10 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 7,
     "sources": [
      "hn",
      "reddit",
@@ -391,7 +391,7 @@
     ],
     "unread": []
    },
-   "secs": 4.0,
+   "secs": 2.4,
    "error": ""
   },
   {
@@ -414,7 +414,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
+     "detail": "hn,web (wanted one of hn,reddit,web)"
     },
     {
      "check": "terms",
@@ -437,7 +437,7 @@
     ],
     "unread": []
    },
-   "secs": 4.5,
+   "secs": 3.9,
    "error": ""
   },
   {
@@ -483,7 +483,7 @@
     ],
     "unread": []
    },
-   "secs": 3.3,
+   "secs": 3.8,
    "error": ""
   },
   {
@@ -529,15 +529,15 @@
      "stackoverflow"
     ]
    },
-   "secs": 0.9,
+   "secs": 2.5,
    "error": ""
   },
   {
    "id": "q12",
    "question": "FastAPI background tasks vs Celery for background jobs",
-   "status": "pass",
+   "status": "fail",
    "skipped_because": [],
-   "passed": true,
+   "passed": false,
    "checks": [
     {
      "check": "type",
@@ -551,8 +551,8 @@
     },
     {
      "check": "source",
-     "ok": true,
-     "detail": "reddit,web (wanted one of stackoverflow,github,hn,reddit)"
+     "ok": false,
+     "detail": "web (wanted one of stackoverflow,github,hn,reddit)"
     },
     {
      "check": "terms",
@@ -574,7 +574,7 @@
     ],
     "unread": []
    },
-   "secs": 6.0,
+   "secs": 2.0,
    "error": ""
   },
   {
@@ -605,23 +605,22 @@
      "detail": "eslint+config"
     }
    ],
-   "evidence": 8,
+   "evidence": 3,
    "verdict": {
     "answerable": true,
     "confidence": "moderate",
-    "reason": "6 of 8 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: hn, stackoverflow",
+    "reason": "3 of 3 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 6,
+    "evidence_count": 3,
+    "citeable": 3,
     "sources": [
      "github"
     ],
     "unread": [
-     "hn",
      "stackoverflow"
     ]
    },
-   "secs": 1.6,
+   "secs": 2.4,
    "error": ""
   },
   {
@@ -667,7 +666,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 2.0,
+   "secs": 9.1,
    "error": ""
   },
   {
@@ -690,7 +689,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit (wanted one of stackoverflow,hn,web)"
+     "detail": "hn,reddit,web (wanted one of stackoverflow,hn,web)"
     },
     {
      "check": "terms",
@@ -702,17 +701,18 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit)",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "hn",
-     "reddit"
+     "reddit",
+     "web"
     ],
     "unread": []
    },
-   "secs": 4.4,
+   "secs": 5.1,
    "error": ""
   },
   {
@@ -735,7 +735,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,hn (wanted one of stackoverflow,github)"
+     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -743,22 +743,21 @@
      "detail": "crashloopbackoff"
     }
    ],
-   "evidence": 5,
+   "evidence": 6,
    "verdict": {
     "answerable": true,
-    "confidence": "moderate",
-    "reason": "3 of 5 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
+    "confidence": "high",
+    "reason": "3 of 6 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
-    "evidence_count": 5,
+    "evidence_count": 6,
     "citeable": 3,
     "sources": [
-     "github"
-    ],
-    "unread": [
+     "github",
      "stackoverflow"
-    ]
+    ],
+    "unread": []
    },
-   "secs": 1.1,
+   "secs": 2.5,
    "error": ""
   },
   {
@@ -781,7 +780,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,hn (wanted one of web,stackoverflow,github)"
+     "detail": "hn,web (wanted one of web,stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -793,19 +792,20 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, hn). Not checked: stackoverflow",
+    "reason": "8 of 8 results cover the question (from hn, web). Not checked: github, stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
-     "github",
-     "hn"
+     "hn",
+     "web"
     ],
     "unread": [
+     "github",
      "stackoverflow"
     ]
    },
-   "secs": 1.5,
+   "secs": 3.4,
    "error": ""
   },
   {
@@ -828,7 +828,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,hn (wanted one of stackoverflow,web,hn,github)"
+     "detail": "hn (wanted one of stackoverflow,web,hn,github)"
     },
     {
      "check": "terms",
@@ -839,20 +839,20 @@
    "evidence": 8,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, hn). Not checked: stackoverflow",
+    "confidence": "moderate",
+    "reason": "8 of 8 results cover the question (from hn); one source type only, so treat agreement as weak. Not checked: github, stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
-     "github",
      "hn"
     ],
     "unread": [
+     "github",
      "stackoverflow"
     ]
    },
-   "secs": 1.3,
+   "secs": 3.9,
    "error": ""
   },
   {
@@ -892,7 +892,7 @@
     ],
     "unread": []
    },
-   "secs": 1.9,
+   "secs": 6.1,
    "error": ""
   },
   {
@@ -933,7 +933,7 @@
      "hn"
     ]
    },
-   "secs": 3.8,
+   "secs": 3.7,
    "error": ""
   }
  ]
