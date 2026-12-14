@@ -209,7 +209,7 @@ def human(res: dict, version: str = "") -> str:
              + (f"  {ink.dim('·')}  best {ink.accent(best)}" if best else ""))
     if v.get("reason"):
         L += ["  " + ln for ln in _wrap(v["reason"], body - 2, "  ")]
-    if v.get("unread"):
+    if v.get("unread") and "not checked" not in str(v.get("reason", "")).lower():
         L.append("  " + ink.dim("not checked: " + ", ".join(v["unread"])))
     L.append("")
 
@@ -229,7 +229,7 @@ def human(res: dict, version: str = "") -> str:
         lo = min(e["trust"] for e in items)
         hi = max(e["trust"] for e in items)
         L.append(ink.bold("Evidence by source") + ink.dim(
-            f"   {len(items)} results · trust {lo:.2f}–{hi:.2f}"))
+            f"   {len(items)} result{'s' if len(items) != 1 else ''} · trust {lo:.2f}–{hi:.2f}"))
     else:
         L.append(ink.bold("Evidence by source") + ink.dim("   nothing came back"))
     L.append("")
@@ -268,6 +268,31 @@ def human(res: dict, version: str = "") -> str:
             why = (res.get("could_not_read", {}).get(s) or res.get("skipped", {}).get(s)
                    or res.get("notes", {}).get(s) or "returned nothing")
             L.append(f"  {ink.accent(s)}  " + _wrap(why, body - 4, " " * (len(s) + 4))[0].lstrip())
+        L.append("")
+
+    # ---- where the sources contradict each other ----------------------------------------
+    disagreements = res.get("disagreements") or []
+    if disagreements:
+        method = res.get("disagreement_method") or "heuristic"
+        n = len(disagreements)
+        L.append(ink.bold("Sources disagree") + ink.dim(
+            f"   {n} topic{'s' if n != 1 else ''} · {method}"))
+        L.append("  " + ink.rule(body))
+        for d in disagreements:
+            L.append("  " + ink.accent(d.get("topic", "")))
+            why = d.get("why") or d.get("note") or ""
+            if why:
+                L += ["    " + ink.dim(ln) for ln in _wrap(why, W - 5, "    ")]
+            for side in d.get("sides") or []:
+                claim = side.get("claim", "")
+                label = {"negative": "against", "positive": "for"}.get(claim, claim)
+                sig = f"  ({', '.join(side['signals'])})" if side.get("signals") else ""
+                paint = ink.bad if claim == "negative" else ink.good
+                L.append(f"    {paint(label)}{ink.dim(sig)}")
+                for x in side.get("items") or []:
+                    L.append(f"      {ink.accent(x['id'])}  {x['trust']:.2f}  "
+                             + _wrap(x["title"], W - 1, " " * 13)[0][13:])
+                    L.append(" " * 13 + x["url"])
         L.append("")
 
     # ---- cross-check --------------------------------------------------------------------
