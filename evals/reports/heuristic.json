@@ -2,18 +2,18 @@
  "summary": {
   "tag": "heuristic",
   "cases": 20,
-  "passed": 18,
-  "pass_rate": 0.9,
+  "passed": 20,
+  "pass_rate": 1.0,
   "per_check": {
-   "type": "18/20",
+   "type": "20/20",
    "answerable": "18/18",
-   "source": "17/18",
+   "source": "18/18",
    "terms": "18/18",
    "refuses": "2/2",
    "says_why": "2/2"
   },
   "model": "off (heuristic only)",
-  "ran_at": "2026-12-14T19:45:07Z"
+  "ran_at": "2026-12-14T19:47:14Z"
  },
  "rows": [
   {
@@ -56,7 +56,7 @@
     ],
     "unread": []
    },
-   "secs": 3.0,
+   "secs": 2.9,
    "error": ""
   },
   {
@@ -99,18 +99,18 @@
     ],
     "unread": []
    },
-   "secs": 2.0,
+   "secs": 1.8,
    "error": ""
   },
   {
    "id": "q03",
    "question": "Is uv actually faster than pip for installing Python packages?",
-   "passed": false,
+   "passed": true,
    "checks": [
     {
      "check": "type",
-     "ok": false,
-     "detail": "general (wanted opinion)"
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
     },
     {
      "check": "answerable",
@@ -132,10 +132,10 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 7,
     "sources": [
      "hn",
      "reddit",
@@ -164,7 +164,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "stackoverflow (wanted one of stackoverflow,reddit,web)"
+     "detail": "github,stackoverflow (wanted one of stackoverflow,reddit,web)"
     },
     {
      "check": "terms",
@@ -186,7 +186,7 @@
     ],
     "unread": []
    },
-   "secs": 1.2,
+   "secs": 1.1,
    "error": ""
   },
   {
@@ -229,7 +229,7 @@
     ],
     "unread": []
    },
-   "secs": 1.8,
+   "secs": 1.6,
    "error": ""
   },
   {
@@ -272,7 +272,7 @@
     ],
     "unread": []
    },
-   "secs": 1.3,
+   "secs": 1.6,
    "error": ""
   },
   {
@@ -314,7 +314,7 @@
     ],
     "unread": []
    },
-   "secs": 1.3,
+   "secs": 1.9,
    "error": ""
   },
   {
@@ -335,7 +335,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,web (wanted one of hn,reddit,web)"
+     "detail": "reddit,web (wanted one of hn,reddit,web)"
     },
     {
      "check": "terms",
@@ -347,17 +347,18 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "5 of 8 results cover the question (from hn, web)",
+    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 5,
+    "citeable": 7,
     "sources": [
      "hn",
+     "reddit",
      "web"
     ],
     "unread": []
    },
-   "secs": 5.6,
+   "secs": 2.7,
    "error": ""
   },
   {
@@ -378,7 +379,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
+     "detail": "hn,reddit (wanted one of hn,reddit,web)"
     },
     {
      "check": "terms",
@@ -390,18 +391,17 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "8 of 8 results cover the question (from hn, reddit)",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "hn",
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 0.9,
+   "secs": 1.1,
    "error": ""
   },
   {
@@ -422,7 +422,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,web (wanted one of web,hn,reddit)"
+     "detail": "hn,reddit (wanted one of web,hn,reddit)"
     },
     {
      "check": "terms",
@@ -434,18 +434,17 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "8 of 8 results cover the question (from hn, reddit)",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "hn",
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 5.5,
+   "secs": 1.1,
    "error": ""
   },
   {
@@ -488,7 +487,7 @@
     ],
     "unread": []
    },
-   "secs": 1.5,
+   "secs": 1.4,
    "error": ""
   },
   {
@@ -509,7 +508,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "reddit,web (wanted one of stackoverflow,github,hn,reddit)"
+     "detail": "reddit (wanted one of stackoverflow,github,hn,reddit)"
     },
     {
      "check": "terms",
@@ -521,17 +520,17 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from reddit, web)",
+    "reason": "7 of 8 results cover the question (from hn, reddit)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 7,
     "sources": [
-     "reddit",
-     "web"
+     "hn",
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 3.6,
+   "secs": 0.9,
    "error": ""
   },
   {
@@ -574,18 +573,18 @@
     ],
     "unread": []
    },
-   "secs": 1.9,
+   "secs": 3.3,
    "error": ""
   },
   {
    "id": "q14",
    "question": "postgres query not using the index",
-   "passed": false,
+   "passed": true,
    "checks": [
     {
      "check": "type",
-     "ok": false,
-     "detail": "general (wanted troubleshoot)"
+     "ok": true,
+     "detail": "troubleshoot (wanted troubleshoot)"
     },
     {
      "check": "answerable",
@@ -594,8 +593,8 @@
     },
     {
      "check": "source",
-     "ok": false,
-     "detail": "hn (wanted one of stackoverflow,github)"
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -607,17 +606,18 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from hn, web)",
+    "reason": "8 of 8 results cover the question (from github, reddit, stackoverflow)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 7,
+    "citeable": 8,
     "sources": [
-     "hn",
-     "web"
+     "github",
+     "reddit",
+     "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 6.6,
+   "secs": 11.3,
    "error": ""
   },
   {
@@ -638,7 +638,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit (wanted one of stackoverflow,hn,web)"
+     "detail": "hn (wanted one of stackoverflow,hn,web)"
     },
     {
      "check": "terms",
@@ -650,17 +650,19 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit)",
+    "reason": "8 of 8 results cover the question (from hn, web). Not checked: reddit",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "hn",
-     "reddit"
+     "web"
     ],
-    "unread": []
+    "unread": [
+     "reddit"
+    ]
    },
-   "secs": 4.1,
+   "secs": 3.0,
    "error": ""
   },
   {
@@ -703,7 +705,7 @@
     ],
     "unread": []
    },
-   "secs": 1.4,
+   "secs": 1.5,
    "error": ""
   },
   {
@@ -747,7 +749,7 @@
     ],
     "unread": []
    },
-   "secs": 2.4,
+   "secs": 1.4,
    "error": ""
   },
   {
@@ -768,7 +770,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,web,hn,github)"
+     "detail": "hn,stackoverflow (wanted one of stackoverflow,web,hn,github)"
     },
     {
      "check": "terms",
@@ -780,60 +782,24 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, hn, stackoverflow)",
+    "reason": "8 of 8 results cover the question (from hn, stackoverflow). Not checked: github",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
-     "github",
      "hn",
      "stackoverflow"
     ],
-    "unread": []
+    "unread": [
+     "github"
+    ]
    },
-   "secs": 1.5,
+   "secs": 0.8,
    "error": ""
   },
   {
    "id": "q19",
    "question": "what is the exact --frobnicate flag in Playwright 12.4",
-   "passed": true,
-   "checks": [
-    {
-     "check": "type",
-     "ok": true,
-     "detail": "general (wanted general)"
-    },
-    {
-     "check": "refuses",
-     "ok": true,
-     "detail": "False"
-    },
-    {
-     "check": "says_why",
-     "ok": true,
-     "detail": "2 results came back and none of them covers the question's terms well "
-    }
-   ],
-   "evidence": 2,
-   "verdict": {
-    "answerable": false,
-    "confidence": "low",
-    "reason": "2 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
-    "best_id": "E1",
-    "evidence_count": 2,
-    "citeable": 0,
-    "sources": [
-     "web"
-    ],
-    "unread": []
-   },
-   "secs": 5.4,
-   "error": ""
-  },
-  {
-   "id": "q20",
-   "question": "zorbatrix deploy pipeline retry policy",
    "passed": true,
    "checks": [
     {
@@ -861,13 +827,51 @@
     "evidence_count": 1,
     "citeable": 0,
     "sources": [
-     "reddit"
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 1.4,
+   "error": ""
+  },
+  {
+   "id": "q20",
+   "question": "zorbatrix deploy pipeline retry policy",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "general (wanted general)"
+    },
+    {
+     "check": "refuses",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "check": "says_why",
+     "ok": true,
+     "detail": "2 results came back and none of them covers the question's terms well "
+    }
+   ],
+   "evidence": 2,
+   "verdict": {
+    "answerable": false,
+    "confidence": "low",
+    "reason": "2 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
+    "best_id": "E1",
+    "evidence_count": 2,
+    "citeable": 0,
+    "sources": [
+     "reddit",
+     "web"
     ],
     "unread": [
      "hn"
     ]
    },
-   "secs": 6.4,
+   "secs": 0.9,
    "error": ""
   }
  ]
