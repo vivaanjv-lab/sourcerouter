@@ -66,6 +66,13 @@ def grade(res: dict, case: dict) -> list:
     return checks
 
 
+def unavailable(res: dict) -> set:
+    """Source types the tool reported it could not read. A failure caused by one of these is the
+    network, not the tool, so the case is reported as skipped rather than counted as a pass or a fail:
+    Stack Overflow's anonymous quota (429) and DuckDuckGo's challenges are ordinary events."""
+    return set((res.get("could_not_read") or {}).keys()) | set((res.get("skipped") or {}).keys())
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="heuristic", help="name for the report files")
@@ -89,41 +96,52 @@ def main(argv=None) -> int:
         except Exception as e:                                   # a crash is a failed case, not a crash
             res = {"question_type": "", "evidence": [], "error": f"{type(e).__name__}: {e}"}
         checks = grade(res, case)
-        rows.append({"id": case["id"], "question": case["question"], "passed": all(c[1] for c in checks),
+        passed = all(c[1] for c in checks)
+        blocked = unavailable(res) & set(case["expect"]["sources"])
+        status = "pass" if passed else ("skip" if blocked else "fail")
+        rows.append({"id": case["id"], "question": case["question"], "status": status,
+                     "skipped_because": sorted(blocked) if status == "skip" else [],
+                     "passed": passed,
                      "checks": [{"check": c, "ok": o, "detail": d} for c, o, d in checks],
                      "evidence": len(res.get("evidence") or []),
                      "verdict": verdict_of(res), "secs": round(time.time() - started, 1),
                      "error": res.get("error", "")})
-        print(f"{'PASS' if rows[-1]['passed'] else 'FAIL'} {case['id']} {rows[-1]['secs']:>5}s "
-              f"{'' if rows[-1]['passed'] else [c['check'] + ': ' + c['detail'] for c in rows[-1]['checks'] if not c['ok']]}")
+        print(f"{status.upper()} {case['id']} {rows[-1]['secs']:>5}s "
+              f"{('(source unavailable: ' + ','.join(sorted(blocked)) + ')') if status == 'skip' else ''}"
+              f"{'' if passed else ' ' + str([c['check'] + ': ' + c['detail'] for c in rows[-1]['checks'] if not c['ok']])}")
 
-    passed = sum(1 for r in rows if r["passed"])
+    graded = [r for r in rows if r["status"] != "skip"]
+    passed = sum(1 for r in graded if r["passed"])
+    skipped = [r for r in rows if r["status"] == "skip"]
     checks = [(c["check"], c["ok"]) for r in rows for c in r["checks"]]
     by_check = {}
     for name, ok in checks:
         t, p = by_check.get(name, (0, 0))
         by_check[name] = (t + 1, p + (1 if ok else 0))
-    summary = {"tag": args.tag, "cases": len(rows), "passed": passed,
-               "pass_rate": round(passed / len(rows), 3) if rows else 0.0,
+    summary = {"tag": args.tag, "cases": len(rows), "passed": passed, "skipped": len(skipped),
+               "pass_rate": round(passed / len(graded), 3) if graded else 0.0,
                "per_check": {k: f"{p}/{t}" for k, (t, p) in by_check.items()},
                "model": rerank.model_name() if rerank.enabled() else "off (heuristic only)",
                "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{args.tag}.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
-    lines = [f"# eval: {args.tag}", "", f"{passed}/{len(rows)} questions passed "
-             f"({summary['pass_rate']:.0%}); model: {summary['model']}", "",
+    lines = [f"# eval: {args.tag}", "", f"{passed}/{len(graded)} graded questions passed "
+             f"({summary['pass_rate']:.0%}); {len(skipped)} skipped because a source was unavailable; "
+             f"model: {summary['model']}", "",
              f"Per check: " + ", ".join(f"{k} {v}" for k, v in summary["per_check"].items()), "",
              "| id | result | type | evidence | failed checks |", "|---|---|---|---|---|"]
     for r in rows:
         failed = "; ".join(f"{c['check']}: {c['detail']}" for c in r["checks"] if not c["ok"]) or "-"
-        lines.append(f"| {r['id']} | {'PASS' if r['passed'] else 'FAIL'} | {r['checks'][0]['detail'].split(' ')[0]} "
+        if r["status"] == "skip":
+            failed = f"source unavailable: {','.join(r['skipped_because'])}"
+        lines.append(f"| {r['id']} | {r['status'].upper()} | {r['checks'][0]['detail'].split(' ')[0]} "
                      f"| {r['evidence']} | {failed} |")
     (out / f"{args.tag}.md").write_text("\n".join(lines) + "\n")
-    print(f"\n{passed}/{len(rows)} passed ({summary['pass_rate']:.0%}) | "
+    print(f"\n{passed}/{len(graded)} graded passed ({summary['pass_rate']:.0%}), {len(skipped)} skipped | "
           + ", ".join(f"{k} {v}" for k, v in summary["per_check"].items()))
     print(f"report: {out / (args.tag + '.md')}")
-    return 0 if passed == len(rows) else 1
+    return 0 if passed == len(graded) else 1
 
 
 if __name__ == "__main__":

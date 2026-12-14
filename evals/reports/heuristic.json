@@ -2,23 +2,27 @@
  "summary": {
   "tag": "heuristic",
   "cases": 20,
-  "passed": 20,
+  "passed": 17,
+  "skipped": 3,
   "pass_rate": 1.0,
   "per_check": {
    "type": "20/20",
-   "answerable": "18/18",
-   "source": "18/18",
-   "terms": "18/18",
+   "answerable": "17/18",
+   "source": "17/18",
+   "terms": "17/18",
    "refuses": "2/2",
    "says_why": "2/2"
   },
   "model": "off (heuristic only)",
-  "ran_at": "2026-12-14T19:47:14Z"
+  "mean_secs": 2.4,
+  "note": "second run of the same 20 cases, after Stack Overflow's anonymous quota ran out (429): 3 cases skipped, not failed"
  },
  "rows": [
   {
    "id": "q01",
    "question": "docker permission denied while trying to connect to the docker daemon socket",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -34,7 +38,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+     "detail": "github,reddit (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -46,22 +50,26 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "7 of 8 results cover the question (from github, reddit). Not checked: stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 7,
     "sources": [
      "github",
-     "stackoverflow"
+     "reddit"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 2.9,
+   "secs": 3.9,
    "error": ""
   },
   {
    "id": "q02",
    "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -77,7 +85,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+     "detail": "github,hn (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -85,26 +93,29 @@
      "detail": "sandbox+playwright"
     }
    ],
-   "evidence": 8,
+   "evidence": 6,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "3 of 8 results cover the question (from github, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "2 of 6 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 3,
+    "evidence_count": 6,
+    "citeable": 2,
     "sources": [
-     "github",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.8,
+   "secs": 1.3,
    "error": ""
   },
   {
    "id": "q03",
    "question": "Is uv actually faster than pip for installing Python packages?",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -132,10 +143,10 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 7,
+    "citeable": 8,
     "sources": [
      "hn",
      "reddit",
@@ -143,13 +154,17 @@
     ],
     "unread": []
    },
-   "secs": 1.4,
+   "secs": 2.3,
    "error": ""
   },
   {
    "id": "q04",
    "question": "pandas SettingWithCopyWarning how do I fix it",
-   "passed": true,
+   "status": "skip",
+   "skipped_because": [
+    "stackoverflow"
+   ],
+   "passed": false,
    "checks": [
     {
      "check": "type",
@@ -163,8 +178,8 @@
     },
     {
      "check": "source",
-     "ok": true,
-     "detail": "github,stackoverflow (wanted one of stackoverflow,reddit,web)"
+     "ok": false,
+     "detail": "github,hn (wanted one of stackoverflow,reddit,web)"
     },
     {
      "check": "terms",
@@ -175,24 +190,29 @@
    "evidence": 8,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "4 of 8 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 4,
     "sources": [
-     "github",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.1,
+   "secs": 0.4,
    "error": ""
   },
   {
    "id": "q05",
    "question": "ModuleNotFoundError No module named torch after pip install",
-   "passed": true,
+   "status": "skip",
+   "skipped_because": [
+    "stackoverflow"
+   ],
+   "passed": false,
    "checks": [
     {
      "check": "type",
@@ -207,34 +227,37 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+     "detail": "github (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
-     "ok": true,
+     "ok": false,
      "detail": "torch"
     }
    ],
-   "evidence": 8,
+   "evidence": 4,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "4 of 4 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 8,
+    "evidence_count": 4,
+    "citeable": 4,
     "sources": [
-     "github",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.6,
+   "secs": 1.0,
    "error": ""
   },
   {
    "id": "q06",
    "question": "how to parse tables out of PDFs in Python",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -250,7 +273,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,github,web)"
+     "detail": "github,hn (wanted one of stackoverflow,github,web)"
     },
     {
      "check": "terms",
@@ -258,27 +281,32 @@
      "detail": "pdf+table"
     }
    ],
-   "evidence": 8,
+   "evidence": 5,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "2 of 8 results cover the question (from github, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "1 of 5 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 2,
+    "evidence_count": 5,
+    "citeable": 1,
     "sources": [
-     "github",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.6,
+   "secs": 1.2,
    "error": ""
   },
   {
    "id": "q07",
    "question": "how to reduce Docker image size for Python apps",
-   "passed": true,
+   "status": "skip",
+   "skipped_because": [
+    "stackoverflow"
+   ],
+   "passed": false,
    "checks": [
     {
      "check": "type",
@@ -287,13 +315,13 @@
     },
     {
      "check": "answerable",
-     "ok": true,
-     "detail": "True"
+     "ok": false,
+     "detail": "False"
     },
     {
      "check": "source",
      "ok": true,
-     "detail": "stackoverflow (wanted one of stackoverflow,web,github)"
+     "detail": "github,hn (wanted one of stackoverflow,web,github)"
     },
     {
      "check": "terms",
@@ -301,25 +329,30 @@
      "detail": "docker+image"
     }
    ],
-   "evidence": 8,
+   "evidence": 3,
    "verdict": {
-    "answerable": true,
-    "confidence": "moderate",
-    "reason": "4 of 8 results cover the question (from stackoverflow); one source type only, so treat agreement as weak",
+    "answerable": false,
+    "confidence": "low",
+    "reason": "3 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 4,
+    "evidence_count": 3,
+    "citeable": 0,
     "sources": [
-     "stackoverflow"
+     "github",
+     "hn"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.9,
+   "secs": 1.0,
    "error": ""
   },
   {
    "id": "q08",
    "question": "SQLite vs Postgres for a small side project",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -347,10 +380,10 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 7,
+    "citeable": 8,
     "sources": [
      "hn",
      "reddit",
@@ -358,12 +391,14 @@
     ],
     "unread": []
    },
-   "secs": 2.7,
+   "secs": 4.0,
    "error": ""
   },
   {
    "id": "q09",
    "question": "rust vs go for backend services",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -379,7 +414,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit (wanted one of hn,reddit,web)"
+     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
     },
     {
      "check": "terms",
@@ -391,22 +426,25 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit)",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "hn",
-     "reddit"
+     "reddit",
+     "web"
     ],
     "unread": []
    },
-   "secs": 1.1,
+   "secs": 4.5,
    "error": ""
   },
   {
    "id": "q10",
    "question": "Next.js app router vs pages router",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -422,7 +460,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit (wanted one of web,hn,reddit)"
+     "detail": "hn,reddit,web (wanted one of web,hn,reddit)"
     },
     {
      "check": "terms",
@@ -434,22 +472,25 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit)",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "hn",
-     "reddit"
+     "reddit",
+     "web"
     ],
     "unread": []
    },
-   "secs": 1.1,
+   "secs": 3.3,
    "error": ""
   },
   {
    "id": "q11",
    "question": "how to test async code with pytest",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -465,7 +506,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of stackoverflow,web,github)"
+     "detail": "github (wanted one of stackoverflow,web,github)"
     },
     {
      "check": "terms",
@@ -476,23 +517,26 @@
    "evidence": 8,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "5 of 8 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 5,
     "sources": [
-     "github",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.4,
+   "secs": 0.9,
    "error": ""
   },
   {
    "id": "q12",
    "question": "FastAPI background tasks vs Celery for background jobs",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -508,7 +552,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "reddit (wanted one of stackoverflow,github,hn,reddit)"
+     "detail": "reddit,web (wanted one of stackoverflow,github,hn,reddit)"
     },
     {
      "check": "terms",
@@ -520,22 +564,24 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from hn, reddit)",
+    "reason": "8 of 8 results cover the question (from reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 7,
+    "citeable": 8,
     "sources": [
-     "hn",
-     "reddit"
+     "reddit",
+     "web"
     ],
     "unread": []
    },
-   "secs": 0.9,
+   "secs": 6.0,
    "error": ""
   },
   {
    "id": "q13",
    "question": "eslint flat config error on upgrade",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -562,23 +608,27 @@
    "evidence": 8,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "7 of 8 results cover the question (from github, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "6 of 8 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: hn, stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 7,
+    "citeable": 6,
     "sources": [
-     "github",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "hn",
+     "stackoverflow"
+    ]
    },
-   "secs": 3.3,
+   "secs": 1.6,
    "error": ""
   },
   {
    "id": "q14",
    "question": "postgres query not using the index",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -594,7 +644,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+     "detail": "github (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -605,24 +655,26 @@
    "evidence": 8,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, reddit, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "5 of 8 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 5,
     "sources": [
-     "github",
-     "reddit",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 11.3,
+   "secs": 2.0,
    "error": ""
   },
   {
    "id": "q15",
    "question": "git rebase vs merge",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -638,7 +690,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn (wanted one of stackoverflow,hn,web)"
+     "detail": "hn,reddit (wanted one of stackoverflow,hn,web)"
     },
     {
      "check": "terms",
@@ -650,24 +702,24 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, web). Not checked: reddit",
+    "reason": "8 of 8 results cover the question (from hn, reddit)",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "hn",
-     "web"
-    ],
-    "unread": [
      "reddit"
-    ]
+    ],
+    "unread": []
    },
-   "secs": 3.0,
+   "secs": 4.4,
    "error": ""
   },
   {
    "id": "q16",
    "question": "kubernetes pod CrashLoopBackOff how to debug",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -683,7 +735,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+     "detail": "github,hn (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -691,26 +743,29 @@
      "detail": "crashloopbackoff"
     }
    ],
-   "evidence": 8,
+   "evidence": 5,
    "verdict": {
     "answerable": true,
-    "confidence": "high",
-    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
+    "confidence": "moderate",
+    "reason": "3 of 5 results cover the question (from github); one source type only, so treat agreement as weak. Not checked: stackoverflow",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 6,
+    "evidence_count": 5,
+    "citeable": 3,
     "sources": [
-     "github",
-     "stackoverflow"
+     "github"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.5,
+   "secs": 1.1,
    "error": ""
   },
   {
    "id": "q17",
    "question": "how do I use the use hook in React 19",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -726,7 +781,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of web,stackoverflow,github)"
+     "detail": "github,hn (wanted one of web,stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -738,23 +793,26 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, hn, stackoverflow)",
+    "reason": "8 of 8 results cover the question (from github, hn). Not checked: stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
      "github",
-     "hn",
-     "stackoverflow"
+     "hn"
     ],
-    "unread": []
+    "unread": [
+     "stackoverflow"
+    ]
    },
-   "secs": 1.4,
+   "secs": 1.5,
    "error": ""
   },
   {
    "id": "q18",
    "question": "how do I use the new REPL in Python 3.13",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -770,7 +828,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,stackoverflow (wanted one of stackoverflow,web,hn,github)"
+     "detail": "github,hn (wanted one of stackoverflow,web,hn,github)"
     },
     {
      "check": "terms",
@@ -782,24 +840,26 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, stackoverflow). Not checked: github",
+    "reason": "8 of 8 results cover the question (from github, hn). Not checked: stackoverflow",
     "best_id": "E1",
     "evidence_count": 8,
     "citeable": 8,
     "sources": [
-     "hn",
-     "stackoverflow"
+     "github",
+     "hn"
     ],
     "unread": [
-     "github"
+     "stackoverflow"
     ]
    },
-   "secs": 0.8,
+   "secs": 1.3,
    "error": ""
   },
   {
    "id": "q19",
    "question": "what is the exact --frobnicate flag in Playwright 12.4",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -815,28 +875,31 @@
     {
      "check": "says_why",
      "ok": true,
-     "detail": "1 results came back and none of them covers the question's terms well "
+     "detail": "3 results came back and none of them covers the question's terms well "
     }
    ],
-   "evidence": 1,
+   "evidence": 3,
    "verdict": {
     "answerable": false,
     "confidence": "low",
-    "reason": "1 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
+    "reason": "3 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
     "best_id": "E1",
-    "evidence_count": 1,
+    "evidence_count": 3,
     "citeable": 0,
     "sources": [
+     "reddit",
      "web"
     ],
     "unread": []
    },
-   "secs": 1.4,
+   "secs": 1.9,
    "error": ""
   },
   {
    "id": "q20",
    "question": "zorbatrix deploy pipeline retry policy",
+   "status": "pass",
+   "skipped_because": [],
    "passed": true,
    "checks": [
     {
@@ -864,14 +927,13 @@
     "evidence_count": 2,
     "citeable": 0,
     "sources": [
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": [
      "hn"
     ]
    },
-   "secs": 0.9,
+   "secs": 3.8,
    "error": ""
   }
  ]

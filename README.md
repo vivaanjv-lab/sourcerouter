@@ -415,7 +415,8 @@ Reports land in `evals/reports/`. Measured 2026-12-15 on this machine:
 | build | pass rate | notes |
 |---|---|---|
 | `a63c40a` (before this work) | **13/20 (65%)** | answered both unanswerable questions, and missed the terms or source on four more |
-| this build, heuristic | **20/20 (100%)** | after the routing commit fixed the two classifier misses |
+| this build, heuristic | **20/20 (100%)** | after the routing commit fixed the two classifier misses (fresh source quotas) |
+| this build, heuristic, second run | **17/17 graded (100%), 3 skipped** | Stack Overflow answered 429 (its anonymous quota, spent by this project's own testing) and DuckDuckGo challenged the web reader; a case whose expected source is unavailable is reported as skipped, never counted as a pass |
 | this build, reranker on (8 of the 20 cases, same cases both ways) | **8/8** vs heuristic **8/8** | the model changed no pass/fail result, and cost 16.3 s per question against 2.4 s |
 
 That last row is the honest reading of the model layer so far: these checks are already satisfied by

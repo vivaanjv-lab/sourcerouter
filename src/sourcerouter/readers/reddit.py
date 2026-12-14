@@ -94,7 +94,7 @@ ARCHIVES = {
     "pullpush": "https://api.pullpush.io/reddit/search/submission",
     "arctic": "https://arctic-shift.photon-reddit.com/api/posts/search",
 }
-ARCHIVE_TIMEOUT = 8.0     # a blocked archive must not stall the whole reader
+ARCHIVE_TIMEOUT = 3.5     # a blocked archive must not stall the whole reader; measured: both refuse in under 2s
 
 
 def _archive_json(host: str, params: dict, timeout: float = ARCHIVE_TIMEOUT):
