@@ -1,6 +1,10 @@
 # sourcerouter
 
-An agent tool that decides **where the best evidence lives for a question**, reads those places, scores how much to trust each result (with reasons), shows where sources disagree, and can test found code in a sandbox before recommending it.
+**Cited evidence for coding agents.** It decides where the best evidence for a question lives, reads those places, scores every result with the reason behind the number, and hands your model something it can cite. When nothing answers, it says so.
+
+[**Live demo**](https://sourcerouter.vercel.app) · [Install](#install) · [MCP clients](docs/MCP-CLIENTS.md) · MIT · free sources only, no API key needed
+
+![sourcerouter answering a question in the terminal: the verdict first, then evidence grouped by source with the trust score and the reason for each one](docs/cli.png)
 
 Plain models answer from training data. Agents with web search answer from a few top results. Most real signal sits elsewhere: the GitHub issue with the fix, the Stack Overflow answer that was accepted, the thread where people argue about whether a tool is worth it. sourcerouter picks the right places per question type and weighs them.
 
@@ -17,7 +21,7 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 7. **Answer, or say it cannot be answered**: every result comes back with a stable id (`E1`, `E2`...), its source, title, url, the terms it matched and the reason for its score, so the calling model can write the answer with citations. A `verdict` says whether the evidence answers the question at all, so "nothing answers this" is a value, not an empty list.
 8. **Test** (optional): clone a repo and run a command in Docker with no network.
 
-## Sources (v0.1)
+## Sources
 
 | Source | Cost | Needs |
 |---|---|---|
@@ -44,6 +48,19 @@ against the payloads themselves.
 python -m venv .venv && . .venv/bin/activate    # optional, but it is what puts the commands on PATH
 pip install git+https://github.com/vivaanjv-lab/sourcerouter.git   # or: pip install -e . from a clone
 sourcerouter ask "Is Playwright better than Selenium for scraping?"
+```
+
+### Reading the output
+
+`ask` prints the terminal view: the verdict and confidence first, then the evidence grouped by the
+source it came from, each item with its id, its trust score and the reasons behind that score, and at
+the end what could not be read and why. Colour is off automatically when stdout is not a terminal.
+
+```bash
+sourcerouter ask "why does playwright fail with target closed in docker"   # the terminal view
+sourcerouter ask "..." --md      # the model-facing markdown, citation rules at the top
+sourcerouter ask "..." --json    # the whole object, for a program
+sourcerouter ask "..." --color never
 ```
 Installed outside a venv, pip puts `sourcerouter` and `sourcerouter-mcp` in `~/.local/bin`, which is not
 on `PATH` everywhere (pip warns when it is not). Activate a venv or add that directory to `PATH` before

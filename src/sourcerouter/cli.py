@@ -1,6 +1,6 @@
 from __future__ import annotations
 import argparse, json, sys
-from . import engine, router, sandbox
+from . import engine, router, sandbox, render
 
 
 def main(argv=None):
@@ -9,7 +9,9 @@ def main(argv=None):
     a = sub.add_parser("ask", help="research a question")
     a.add_argument("question")
     a.add_argument("--sources", help="comma list to override routing: hn,github,stackoverflow,reddit,youtube,web,social")
-    a.add_argument("--json", action="store_true")
+    a.add_argument("--json", action="store_true", help="the full result as JSON, for a program")
+    a.add_argument("--md", action="store_true", help="the model-facing markdown instead of the terminal view")
+    a.add_argument("--color", choices=["auto", "always", "never"], default="auto", help="colour in the terminal view (auto: only when stdout is a terminal)")
     a.add_argument("--no-memory", action="store_true")
     r = sub.add_parser("route", help="show the routing decision only (no network)")
     r.add_argument("question")
@@ -40,7 +42,15 @@ def main(argv=None):
         print("saved", social.state_path(args.site))
     elif args.cmd == "ask":
         res = engine.research(args.question, args.sources.split(",") if args.sources else None, use_memory=not args.no_memory)
-        print(json.dumps(res, indent=2) if args.json else engine.render_markdown(res))
+        import os as _os
+        _os.environ["SOURCEROUTER_COLOR"] = args.color
+        from . import __version__
+        if args.json:
+            print(json.dumps(res, indent=2))
+        elif args.md:
+            print(engine.render_markdown(res))
+        else:
+            print(render.human(res, __version__), end="")
     else:
         print(json.dumps(sandbox.run_repo(args.repo_url, args.command, args.timeout, args.allow_unsafe_fallback), indent=2))
 
