@@ -1,7 +1,7 @@
 from __future__ import annotations
 import os, calendar, time
 from ..http import client
-from ..query import build, note
+from ..query import build, keep_relevant, note
 from ..models import Item, ReaderResult
 
 
@@ -51,6 +51,7 @@ def read(query: str, limit: int = 6) -> ReaderResult:
                                       extra={"kind": "issue", "state": h.get("state")}))
             elif ri.status_code in (403, 429):
                 return ReaderResult("github", items, error="GitHub issue search rate-limited; set GITHUB_TOKEN for higher limits")
+        items = keep_relevant(items, query)   # a repo whose name and description share nothing is not evidence
         if not items:
             return ReaderResult("github", [], skipped="no GitHub repositories or issues matched: "
                                 + note(query, _q(query, SUFFIX_REPOS)))
