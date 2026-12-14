@@ -87,3 +87,24 @@ def test_the_evidence_record_carries_the_version_detail():
     assert rec["flags"] == ["version_mismatch"]
     assert rec["versions"]["asked"] == ["Python 3.13"]
     assert rec["versions"]["item"] == ["Python 3.8"]
+
+
+def test_a_version_is_anchored_to_the_product_name():
+    assert versions.product_versions("upgrading Python 3.13 is easy", "Python") == ["3.13"]
+    assert versions.product_versions("Python is at 3.13 now", "Python") == ["3.13"]
+    assert versions.product_versions("Python (3.13) release notes", "Python") == ["3.13"]
+    assert versions.product_versions("see page 3.13 of the manual", "Python") == []
+    assert versions.product_versions("Node 22 and Python 3.13", "Python") == ["3.13"]
+
+
+def test_a_page_number_is_not_a_version_on_the_item_side():
+    # the question names Python 3.13; the item mentions "3.13" only as a page number
+    it = score_item(_it("Pandas guide", "turn to page 3.13 for the table of contents"), Q313, NOW)
+    assert it.flags == []
+    assert it.versions["item"] == []
+
+
+def test_a_bare_version_is_only_reported_with_a_v():
+    got = versions.mentions("use v2.1 or 3.13 depending on the page")
+    assert {"product": "", "version": "2.1"} in got
+    assert {"product": "", "version": "3.13"} not in got

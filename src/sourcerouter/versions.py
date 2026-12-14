@@ -26,6 +26,7 @@ import re
 NAMED = re.compile(r"\b([A-Z][A-Za-z0-9.+#-]{1,24})\s+v?(\d+(?:\.\d+){0,3})\b")
 # a bare version with at least one dot: 3.13, 1.49.1 (a bare integer is a count, not a version)
 BARE = re.compile(r"\b(?:v|version\s+)?(\d+\.\d+(?:\.\d+){0,2})\b")
+V_PREFIXED = re.compile(r"\bv(\d+(?:\.\d+){1,3})\b")     # v2.1, v3.13: a version even with no product
 YEAR = re.compile(r"\b(19\d\d|20\d\d)\b")
 CURRENT_WORDS = re.compile(r"\b(latest|current|newest|today|now|this year|2026|upgrade|migrat\w+|"
                            r"deprecat\w+|still|modern)\b", re.I)
@@ -50,8 +51,20 @@ def _cmp(a: str, b: str) -> int:
     return (na > nb) - (na < nb)
 
 
+def product_versions(text: str, product: str) -> list:
+    """Versions of one named product, anchored to the product's name.
+
+    "Python 3.13", "Python is at 3.13", "Python (3.13)", "Python release 3.13" all count. A version
+    with no product next to it does not: a page number, a benchmark figure and a date all look like
+    versions to a bare regex, and attributing them to the product the question names is how a tool
+    starts calling a manual page stale."""
+    pat = re.compile(rf"\b{re.escape(product)}\b[^\d\n]{{0,40}}?v?(\d+(?:\.\d+){{0,3}})\b", re.I)
+    return [m.group(1) for m in pat.finditer(text or "")]
+
+
 def mentions(text: str, with_bare: bool = True) -> list:
-    """[{product, version}] found in a piece of text. Named pairs first, then bare versions."""
+    """[{product, version}] found in a piece of text: a capitalised product followed by a version.
+    A bare number is reported only with a "v" in front of it ("v2.1"), never as a version on its own."""
     out, seen = [], set()
     for m in NAMED.finditer(text or ""):
         product, version = m.group(1), m.group(2)
@@ -63,7 +76,7 @@ def mentions(text: str, with_bare: bool = True) -> list:
         seen.add(key)
         out.append({"product": product, "version": version})
     if with_bare:
-        for m in BARE.finditer(text or ""):
+        for m in V_PREFIXED.finditer(text or ""):
             v = m.group(1)
             if any(x["version"] == v for x in out):
                 continue
@@ -92,10 +105,11 @@ def assess(it, question: str, now: float | None = None) -> tuple:
     version_ok = False
 
     for q in asked:
-        same = [f for f in found if f["product"] and f["product"].lower() == q["product"].lower()]
-        if not same:
+        # anchored to the product's own name: a bare number elsewhere in the page is not its version
+        versions_of_q = product_versions(item_text, q["product"])
+        if not versions_of_q:
             continue
-        best = same[0]
+        best = {"product": q["product"], "version": versions_of_q[0]}
         rel = _cmp(best["version"], q["version"])
         if rel == 0:
             version_ok = True
