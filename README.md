@@ -11,7 +11,7 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 1. **Classify** the question (code, troubleshoot, opinion, news, research, general). Rule-based, no LLM needed.
 2. **Route** to 2-3 sources and say why. Learns from past runs (SQLite) which sources gave good evidence.
 3. **Read** with free APIs. Sources that fail or need keys are reported as "couldn't read" / "skipped", never guessed.
-4. **Score trust** 0-1 with visible reasons: community score (log-scaled), recency, repo health, accepted answers, first-hand language, evidence links, hype/promo penalty, relevance.
+4. **Score trust** 0-1 with visible reasons: community score (log-scaled), recency, repo health, accepted answers, first-hand language, evidence links, hype/promo penalty, relevance. Relevance is measured against the terms the question keeps, and a result covering less than half of them is capped at 0.30 however popular it is, so a loose match cannot rank like an answer. The cap is written into the item's reasons, not hidden.
 5. **Cross-check**: shows sources for and against when they disagree, and warns when only one source type answered.
 6. **Test** (optional): clone a repo and run a command in Docker with no network.
 

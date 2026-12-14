@@ -2,10 +2,38 @@
 from __future__ import annotations
 import math, re, time
 from .models import Item
+from .query import rank as _term_rank, terms as _qterms
 
 HYPE = re.compile(r"\b(game[- ]?changer|insane|you won'?t believe|10x|revolutionary|blow(s|n) your mind|secret|hack|guaranteed|link in bio|dm me|giveaway|sponsored|affiliate|promo code)\b", re.I)
 EXPERIENCE = re.compile(r"\b(i (used|tried|ran|tested|switched|migrated)|we (used|tried|run)|in production|for \d+ (months|years|weeks)|my experience|worked for me|didn'?t work)\b", re.I)
 EVIDENCE = re.compile(r"(https?://|```|benchmark|error:|traceback|\bv?\d+\.\d+\.\d+\b)", re.I)
+
+def _has(text: str, term: str) -> bool:
+    """Whether a term appears in the text. Word-boundary for plain words ("uv" must not match
+    "uvular"), plain substring for flags and versions ("--no-sandbox", "3.12")."""
+    t = term.lower()
+    if re.fullmatch(r"[a-z0-9]+", t):
+        return re.search(rf"\b{re.escape(t)}\b", text) is not None
+    return t in text
+
+
+def _coverage(qterms: list, title: str, text: str) -> tuple:
+    """How much of the question a result actually covers: 0-1, with a term in the title counting
+    fully, the same term only in the body counting 0.6, and rarer terms weighing more."""
+    title, text = title.lower(), text.lower()
+    total = got = 0.0
+    in_title, matched = 0, []
+    for t in qterms:
+        w = 1.0 + min(1.0, _term_rank(t) / 3.0)
+        total += w
+        if _has(title, t):
+            got += w; in_title += 1; matched.append(t)
+        elif _has(text, t):
+            got += 0.6 * w; matched.append(t)
+    return (got / total if total else 0.0), in_title, matched
+
+
+COVER_FLOOR = 0.5   # a result covering less than half the question cannot score above 0.30
 
 STOP = set("the a an and or of to in is it for on with that this are be as at by from how do i you can what which should about vs".split())
 
@@ -98,15 +126,19 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
     if EVIDENCE.search(text): s += 0.04; notes.append("+0.04 cites evidence (link/code/version)")
     if HYPE.search(text): s -= 0.15; notes.append("-0.15 promotional or hype language")
     if it.source == "social": s -= 0.05; notes.append("-0.05 social posts are unverified by default")
-    # relevance
-    qw = _words(question)
-    if qw:
-        tw, bw = _words(it.title), _words(it.text)
-        overlap = (len(qw & tw) * 1.0 + len((qw & bw) - tw) * 0.6) / len(qw)
-        overlap = min(1.0, overlap)
-        r = 0.3 * overlap - 0.15
-        it.extra['overlap'] = round(overlap, 2)
-        s += r; notes.append(f"{r:+.2f} relevance (matches {overlap:.0%} of question terms)")
+    # relevance: measured against the terms the question kept, not against every word in it, and
+    # weighted by how much each term identifies the subject, so a word every result happens to
+    # contain ("python", "docker") cannot make a loose match look like an answer.
+    qt = _qterms(keywords(question))   # the same terms the readers searched for
+    coverage = 0.0
+    if qt:
+        coverage, in_title, matched = _coverage(qt, it.title, it.text)
+        it.extra['overlap'] = round(coverage, 2)
+        r = 0.30 * coverage - 0.15
+        s += r
+        notes.append(f"{r:+.2f} relevance ({coverage:.0%} of the question's terms"
+                     + (f", {in_title} in the title" if in_title else "")
+                     + (f": {', '.join(matched[:4])}" if matched else "") + ")")
     # comparison questions: reward items that mention both sides
     m = re.split(r"\s+(?:vs\.?|versus|or)\s+", re.sub(r"^(is|are|should i use|which is better[:,]?)\s+", "", question.lower()), maxsplit=1)
     if len(m) == 2 and re.search(r"\b(vs\.?|versus)\b", question.lower()):
@@ -118,6 +150,15 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
             s -= 0.06; notes.append("-0.06 only covers one side of the comparison")
     if it.source == "hn" and it.title.lower().startswith("show hn") and not re.search(r"\b(show hn)\b", question.lower()):
         s -= 0.08; notes.append("-0.08 Show HN is a self-promotion post, not independent evidence")
+    # A result that covers little of the question is not an answer to it, whatever its popularity:
+    # without this, a Show HN post that merely contains the question's words scored like a real
+    # answer. The ceiling is stated in the notes so the number is never unexplained.
+    if qt:
+        ceiling = 0.20 if coverage == 0 else 0.30 if coverage < COVER_FLOOR else None
+        if ceiling is not None and s > ceiling:
+            notes.append(f"capped at {ceiling:.2f}: it covers {coverage:.0%} of the question's terms, "
+                         f"so popularity and recency cannot make it evidence for this question")
+            s = ceiling
     it.trust = max(0.0, min(1.0, round(s, 3)))
     it.trust_notes = notes
     return it

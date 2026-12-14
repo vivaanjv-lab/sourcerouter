@@ -72,7 +72,7 @@ def build(query: str, suffix: str = "", max_plain: int = MAX_PLAIN, max_terms: i
     return " ".join(words) + suffix
 
 
-def _rank(term: str) -> float:
+def rank(term: str) -> float:
     """How much a term narrows a search, for picking which ones to keep when the query has to get
     shorter. A capitalised word is usually a product or a proper noun, a flag or version is usually
     the thing the answer is about, and a longer word is usually more specific than a short one."""
@@ -101,7 +101,7 @@ def relaxations(query: str, max_plain: int = MAX_PLAIN, max_terms: int = MAX_TER
     drop flags and punctuation: HN's index answers nothing at all for "--no-sandbox" while GitHub
     needs it, so the two cannot share one query."""
     full = terms(query, max_plain, max_terms) or query.split()[:max_plain]
-    ranked = [full[i] for i in sorted(range(len(full)), key=lambda i: (-_rank(full[i]), i))]
+    ranked = [full[i] for i in sorted(range(len(full)), key=lambda i: (-rank(full[i]), i))]
     plain = [w for w in ranked if re.fullmatch(r"[A-Za-z0-9]{2,}", w.strip(".,;:!?()[]{}<>\"'"))]
     out, seen = [], set()
     for pool, n in [(full, steps[0])] + [(ranked, n) for n in steps[1:]] + [(plain, 2), (plain, 3)]:
