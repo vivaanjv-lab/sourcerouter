@@ -402,7 +402,13 @@ Reports land in `evals/reports/`. Measured 2026-12-15 on this machine:
 | build | pass rate | notes |
 |---|---|---|
 | `a63c40a` (before this work) | **13/20 (65%)** | answered both unanswerable questions, and missed the terms or source on four more |
-| this build, heuristic | **18/20 (90%)** | the two unanswerable cases now refuse; both remaining failures are the question classifier, not the evidence |
+| this build, heuristic | **20/20 (100%)** | after the routing commit fixed the two classifier misses |
+| this build, reranker on (8 of the 20 cases, same cases both ways) | **8/8** vs heuristic **8/8** | the model changed no pass/fail result, and cost 16.3 s per question against 2.4 s |
+
+That last row is the honest reading of the model layer so far: these checks are already satisfied by
+the heuristic, so the set cannot show a relevance improvement, only a regression, and it did not show
+one. A set that measures answer quality would need a human or a model grading the written answer, which
+is a different instrument.
 
 The delta is real but read it carefully: two of the five are the verdict refusing questions that have
 no answer, and the other three are ranking movement I have not isolated to a single change. The eval is
