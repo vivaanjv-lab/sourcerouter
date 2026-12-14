@@ -210,6 +210,13 @@ sourcerouter ask "pdfplumber vs camelot"   # local readers first, Monid only if 
 ```
 
 ## Optional LLM re-ranker (off by default)
+
+Out of the box everything above is heuristic and free: no key, no model, nothing but the requests to
+the sources themselves. Relevance is term matching, so a result that shares the question's words but
+is not about it will rank low and say why, and one that genuinely matches will rank high; nothing
+here understands what the question means. The re-ranker below is the only thing that would change
+that, and it is off unless you set a key.
+
 Set your own key: `SOURCEROUTER_LLM_KEY` (+ `SOURCEROUTER_LLM_PROVIDER=gemini|openai`, optional `SOURCEROUTER_LLM_MODEL`, `SOURCEROUTER_LLM_BASE_URL`). Only titles and short snippets are sent. The model returns relevance numbers that are blended 50/50 with the heuristic score; replies that are not strict numbers are discarded, so text inside a web page cannot steer the output. Without a key nothing is sent anywhere.
 
 ## Honest limits

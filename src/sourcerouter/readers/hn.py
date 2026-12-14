@@ -2,7 +2,9 @@ from __future__ import annotations
 import re
 from ..http import client
 from ..models import Item, ReaderResult
-from ..query import note, relaxations
+import math
+
+from ..query import note, present, relaxations, terms
 
 
 def _clean(s):
@@ -10,10 +12,34 @@ def _clean(s):
 
 
 def _stories(c, qq, limit):
+    """Ask for more than we will keep: Algolia orders by its own relevance and popularity, which
+    puts the product's launch post first whether or not it is about the problem asked."""
     r = c.get("https://hn.algolia.com/api/v1/search",
-              params={"query": qq, "tags": "story", "hitsPerPage": limit})
+              params={"query": qq, "tags": "story", "hitsPerPage": max(limit * 4, 20)})
     r.raise_for_status()
     return r.json().get("hits", [])
+
+
+def _rank(hits, qt, limit):
+    """Keep the threads whose title names the question, not just the product in it. Terms are
+    weighted by how rare they are among the candidates: "Docker" or "sandbox" appearing in one title
+    says more than "Playwright" appearing in three. Ties go to the discussion."""
+    if not qt:
+        return hits[:limit]
+    titles = [(h.get("title") or "") for h in hits]
+    n = len(titles)
+
+    def weight(t):
+        df = sum(1 for ti in titles if present(ti, t))
+        return math.log((n + 1) / (df + 1)) + 1.0
+
+    w = {t: weight(t) for t in qt}
+
+    def score(h):
+        ti = h.get("title") or ""
+        return sum(w[t] for t in qt if present(ti, t))
+
+    return sorted(hits, key=lambda h: (-score(h), -(h.get("points") or 0)))[:limit]
 
 
 def read(query: str, limit: int = 8) -> ReaderResult:
@@ -27,6 +53,7 @@ def read(query: str, limit: int = 8) -> ReaderResult:
                 used = candidate
                 if hits:
                     break
+            hits = _rank(hits, terms(query), limit)
             items = []
             for h in hits:
                 oid = h["objectID"]
@@ -46,6 +73,10 @@ def read(query: str, limit: int = 8) -> ReaderResult:
                                           created_ts=h.get("created_at_i"), score=h.get("points") or 0))
             if not items:
                 return ReaderResult("hn", [], skipped="no Hacker News stories matched: " + note(query, used))
-            return ReaderResult("hn", items)
+            res = ReaderResult("hn", items)
+            if used != tries[0]:
+                res.note = (f"Hacker News answered only the shortened query {used!r}; these are the "
+                            f"closest threads on that, not necessarily on the whole question")
+            return res
     except Exception as e:
         return ReaderResult("hn", [], error=f"couldn't read Hacker News ({qq!r}): {type(e).__name__}: {e}")

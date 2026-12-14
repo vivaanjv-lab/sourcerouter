@@ -2,20 +2,11 @@
 from __future__ import annotations
 import math, re, time
 from .models import Item
-from .query import rank as _term_rank, terms as _qterms
+from .query import present as _has, rank as _term_rank, terms as _qterms
 
 HYPE = re.compile(r"\b(game[- ]?changer|insane|you won'?t believe|10x|revolutionary|blow(s|n) your mind|secret|hack|guaranteed|link in bio|dm me|giveaway|sponsored|affiliate|promo code)\b", re.I)
 EXPERIENCE = re.compile(r"\b(i (used|tried|ran|tested|switched|migrated)|we (used|tried|run)|in production|for \d+ (months|years|weeks)|my experience|worked for me|didn'?t work)\b", re.I)
 EVIDENCE = re.compile(r"(https?://|```|benchmark|error:|traceback|\bv?\d+\.\d+\.\d+\b)", re.I)
-
-def _has(text: str, term: str) -> bool:
-    """Whether a term appears in the text. Word-boundary for plain words ("uv" must not match
-    "uvular"), plain substring for flags and versions ("--no-sandbox", "3.12")."""
-    t = term.lower()
-    if re.fullmatch(r"[a-z0-9]+", t):
-        return re.search(rf"\b{re.escape(t)}\b", text) is not None
-    return t in text
-
 
 def _coverage(qterms: list, title: str, text: str) -> tuple:
     """How much of the question a result actually covers: 0-1, with a term in the title counting

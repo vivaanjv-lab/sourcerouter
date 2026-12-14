@@ -121,6 +121,15 @@ def note(original: str, built: str) -> str:
     return f"asked {built!r}"
 
 
+def present(text: str, term: str) -> bool:
+    """Whether a term appears in the text. Word-boundary for plain words ("uv" must not match
+    "uvular"), plain substring for flags and versions ("--no-sandbox", "3.12")."""
+    t = term.lower()
+    if re.fullmatch(r"[a-z0-9]+", t):
+        return re.search(rf"\b{re.escape(t)}\b", text.lower()) is not None
+    return t in text.lower()
+
+
 def keep_relevant(items, query: str, min_terms: int = 1) -> list:
     """Drop results that share no word with what was asked.
 
