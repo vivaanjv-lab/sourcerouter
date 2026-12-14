@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sourcerouter — your agent reads the sources before it answers</title>
+<meta name="description" content="An MCP server, CLI and skill that decides where the best evidence for a question lives, reads it, scores each result with reasons, and hands your model cited evidence instead of a guess.">
+<meta property="og:title" content="sourcerouter">
+<meta property="og:description" content="Cited evidence for coding agents. Picks the right sources per question, reads them, scores trust with reasons, and says when nothing answers.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0c11'/%3E%3Cg fill='none' stroke='%238fd6b4' stroke-width='1.6'%3E%3Cpath d='M9 16h6M15 16l6-5M15 16l6 5'/%3E%3C/g%3E%3Ccircle cx='9' cy='16' r='2.4' fill='%238fd6b4'/%3E%3Ccircle cx='22.5' cy='10' r='1.8' fill='%23e9e9f2'/%3E%3Ccircle cx='22.5' cy='16' r='1.8' fill='%23e9e9f2'/%3E%3Ccircle cx='22.5' cy='22' r='1.8' fill='%23e9e9f2'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0c0c11; --bg-2:#0f0f15; --panel:#13131b; --panel-2:#171720;
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.14);
+    --fg:#e9e9f2; --dim:#9a9aad; --dim-2:#6c6c80;
+    --accent:#8fd6b4; --accent-soft:rgba(143,214,180,.13); --accent-line:rgba(143,214,180,.32);
+    --warn:#e0b070;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --w:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--fg);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;
+  }
+  ::selection{background:rgba(143,214,180,.25)}
+  a{color:inherit;text-decoration:none}
+  code,kbd{font-family:var(--mono)}
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .3s,border-color .3s,backdrop-filter .3s;
+       border-bottom:1px solid transparent}
+  .nav.solid{background:rgba(12,12,17,.82);border-bottom-color:var(--line);backdrop-filter:blur(14px) saturate(140%)}
+  .nav-in{max-width:var(--w);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:26px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;font-size:15.5px;padding:4px 0;border-radius:8px}
+  .brand svg{display:block}
+  .brand:hover svg circle{fill:var(--accent)}
+  .brand svg circle{transition:fill .25s}
+  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:var(--dim)}
+  .nav-links a{padding:6px 2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  .nav-links a:hover{color:var(--fg);border-bottom-color:var(--accent-line)}
+  .ghost{border:1px solid var(--line-2);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--fg);
+         display:inline-flex;align-items:center;gap:7px;transition:border-color .2s,background .2s}
+  .ghost:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:150px 0 40px;overflow:hidden}
+  #dots{position:absolute;inset:0;z-index:0;opacity:.55}
+  .hero > .wrap{position:relative;z-index:1}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+           display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .eyebrow b{color:var(--accent);font-weight:500}
+  h1{font-size:clamp(34px,5.4vw,62px);line-height:1.03;letter-spacing:-.035em;font-weight:680;
+     margin:22px auto 0;max-width:19ch;text-align:center;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--dim);font-size:clamp(15px,1.6vw,17.5px);max-width:62ch;margin:22px auto 0;text-align:center;line-height:1.65}
+  .install{margin:34px auto 0;max-width:560px}
+  .cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
+       border-radius:12px;padding:13px 14px;font-family:var(--mono);font-size:13.2px;overflow:hidden}
+  .cmd .sig{color:var(--accent);user-select:none}
+  .cmd code{white-space:nowrap;overflow-x:auto;flex:1;scrollbar-width:none;color:#dcdce8}
+  .cmd code::-webkit-scrollbar{display:none}
+  .copy{border:1px solid var(--line);background:transparent;color:var(--dim);font-family:var(--mono);
+        font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;cursor:pointer;
+        transition:.2s;flex:none}
+  .copy:hover{color:var(--fg);border-color:var(--line-2)}
+  .copy.done{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+  .hero-note{margin-top:14px;font-size:12.5px;color:var(--dim-2);text-align:center;font-family:var(--mono)}
+
+  /* ---------- terminal ---------- */
+  .term-shell{margin:56px auto 0;max-width:1010px;position:relative;z-index:1}
+  .term{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0a0f;
+        box-shadow:0 30px 80px -40px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.04) inset}
+  .term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#101018;border-bottom:1px solid var(--line)}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .term-title{margin-left:auto;margin-right:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim-2)}
+  .term pre{margin:0;padding:18px 20px 20px;overflow-x:auto;font-family:var(--mono);font-size:12.4px;line-height:1.62;
+            color:#d6d6e2;white-space:pre;tab-size:2}
+  .term .dim{color:#7a7a8c}
+  .term .acc{color:var(--accent)}
+  .term .warn{color:var(--warn)}
+  .term .cmd-line{color:#f2f2f8}
+  .term-cap{font-size:12.5px;color:var(--dim-2);text-align:center;margin-top:14px;font-family:var(--mono)}
+
+  /* ---------- band ---------- */
+  .band{margin:84px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        overflow:hidden;padding:16px 0;background:var(--bg-2)}
+  .band .track{display:flex;white-space:nowrap;will-change:transform}
+  .band span{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+             color:#5d5d70;padding-right:26px}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .pad{padding:112px 0}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+          display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--accent-line)}
+  h2{font-size:clamp(26px,3.6vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:660;margin-top:16px;max-width:26ch}
+  .lede{color:var(--dim);font-size:16px;margin-top:16px;max-width:66ch;line-height:1.7}
+
+  .reveal{overflow:hidden}
+  .reveal > *{transform:translateY(112%);opacity:0;
+              transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .85s ease;transition-delay:var(--d,0s)}
+  .reveal.in > *{transform:none;opacity:1}
+
+  /* ---------- before / after ---------- */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;height:100%}
+  .card-tag{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;
+            text-transform:uppercase;color:var(--dim-2)}
+  .card-tag i{width:7px;height:7px;border-radius:50%;background:var(--dim-2);display:block;flex:none}
+  .card.after{border-color:var(--accent-line);background:linear-gradient(180deg,rgba(143,214,180,.055),rgba(143,214,180,0) 42%),var(--panel)}
+  .card.after .card-tag{color:var(--accent)}
+  .card.after .card-tag i{background:var(--accent);box-shadow:0 0 0 4px rgba(143,214,180,.14)}
+  .card p.body{margin-top:15px;font-size:15px;line-height:1.72;color:#cfcfdb}
+  .card .foot{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim-2);
+              font-family:var(--mono);line-height:1.55}
+  .verdict{margin-top:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--accent-line);
+        color:var(--accent);background:var(--accent-soft);letter-spacing:.02em}
+  .pill.plain{border-color:var(--line);color:var(--dim);background:transparent}
+  .ev{margin-top:14px;padding:13px 14px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line)}
+  .ev-top{display:flex;align-items:baseline;gap:9px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .ev-top b{color:var(--accent);font-weight:500}
+  .ev-top .t{margin-left:auto;color:var(--fg);font-variant-numeric:tabular-nums}
+  .ev-title{margin-top:7px;font-size:14px;line-height:1.5;color:#e3e3ee}
+  .ev-why{margin-top:7px;font-family:var(--mono);font-size:11.4px;line-height:1.6;color:var(--dim-2)}
+  .ev-url{margin-top:6px;font-family:var(--mono);font-size:11px;color:#5f5f73;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{display:inline-flex;gap:2px;vertical-align:middle}
+  .bar i{width:4px;height:9px;background:#2a2a36;border-radius:1px;display:block}
+  .bar i.on{background:var(--accent)}
+  .honest{margin-top:16px;font-family:var(--mono);font-size:11.6px;line-height:1.65;color:var(--dim-2);
+          border-left:2px solid var(--line-2);padding-left:12px}
+  .honest b{color:var(--warn);font-weight:500}
+
+  /* ---------- sources (hover list, adapted from Motion Lab #116) ---------- */
+  .rows{margin-top:40px;border-top:1px solid var(--line)}
+  .row{border-bottom:1px solid var(--line);padding:20px 6px;cursor:default;
+       display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:16px;
+       transition:background .3s}
+  .row:hover,.row:focus-within{background:rgba(255,255,255,.028)}
+  .row .n{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.06em;
+          transform-origin:bottom left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .row:hover .n,.row:focus-within .n{transform:rotate(-6deg) scale(1.22)}
+  .row .name{font-size:clamp(17px,2vw,21px);font-weight:600;letter-spacing:-.015em}
+  .row .role{font-family:var(--mono);font-size:11.5px;color:var(--dim-2);text-align:right}
+  .row .body{grid-column:2 / -1;overflow:hidden;max-height:0;opacity:0;transition:max-height .5s cubic-bezier(.5,0,.2,1),opacity .35s,margin .4s}
+  .row:hover .body,.row:focus-within .body{max-height:200px;opacity:1;margin-top:12px}
+  .row .body p{font-size:14px;color:var(--dim);line-height:1.65;max-width:64ch}
+  .row .body p + p{margin-top:7px}
+  .row .body .need{font-family:var(--mono);font-size:11.5px;color:var(--dim-2)}
+  .row .body .need b{color:var(--fg);font-weight:500}
+  .row.off .name{color:#c7c7d4}
+  .row.off .role{color:var(--warn)}
+
+  /* ---------- steps (path, adapted from Motion Lab #135) ---------- */
+  .steps{margin-top:30px;position:relative}
+  .steps svg{width:100%;height:auto;display:block;overflow:visible}
+  .steps .lbl{font-family:var(--mono);font-size:11px;fill:#7a7a8c;letter-spacing:.04em}
+  .steps .step-title{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#e9e9f2}
+  .step-list{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:26px}
+  .step h3{font-size:14.5px;font-weight:620;letter-spacing:-.01em}
+  .step p{margin-top:6px;font-size:13px;color:var(--dim);line-height:1.6}
+
+  /* ---------- limits ---------- */
+  .limits{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:36px}
+  .limit{padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:18px 1fr;gap:12px}
+  .limit i{font-style:normal;color:var(--dim-2);font-family:var(--mono);font-size:12px;line-height:1.7}
+  .limit p{font-size:14px;color:var(--dim);line-height:1.65}
+  .limit p b{color:var(--fg);font-weight:600}
+
+  /* ---------- install ---------- */
+  .install-grid{display:grid;gap:14px;margin-top:38px;max-width:760px}
+  .step-i{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start}
+  .step-i .num{font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:14px}
+  .step-i .cap{font-size:12.5px;color:var(--dim-2);margin-bottom:8px;font-family:var(--mono)}
+  .foot{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--dim-2);font-size:13px}
+  .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .foot a{border-bottom:1px solid var(--line-2);padding-bottom:1px}
+  .foot a:hover{color:var(--fg);border-color:var(--accent-line)}
+
+  @media (max-width:860px){
+    .ba{grid-template-columns:1fr}
+    .limits{grid-template-columns:1fr}
+    .step-list{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .row{grid-template-columns:44px 1fr;}
+    .row .role{grid-column:2;text-align:left;margin-top:4px}
+    .pad{padding:80px 0}
+    .hero{padding:118px 0 20px}
+    .term pre{font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal > *{transform:none!important;opacity:1!important;transition:none!important}
+    .row:hover .n,.row:focus-within .n{transform:none}
+    .band .track{animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="sourcerouter, back to top">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="none" stroke="#8fd6b4" stroke-width="1.5" opacity=".85">
+          <path d="M9 16h6M15 16l6.5-5.5M15 16h6.5M15 16l6.5 5.5"/>
+        </g>
+        <circle cx="9" cy="16" r="2.6" fill="#8fd6b4"/>
+        <circle cx="22.6" cy="10" r="1.9" fill="#e9e9f2"/>
+        <circle cx="22.6" cy="16" r="1.9" fill="#e9e9f2"/>
+        <circle cx="22.6" cy="22" r="1.9" fill="#e9e9f2"/>
+      </svg>
+      <span>sourcerouter</span>
+    </a>
+    <div class="nav-links">
+      <a href="#evidence">Evidence</a>
+      <a href="#sources">Sources</a>
+      <a href="#how">How it works</a>
+      <a href="#limits">Limits</a>
+      <a href="#install">Install</a>
+    </div>
+    <a class="ghost" href="https://github.com/vivaanjv-lab/sourcerouter" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow"><span>MCP server</span><b>·</b><span>CLI</span><b>·</b><span>skill</span><b>·</b><span>MIT</span></div>
+    <h1>Your agent reads the sources <em>before</em> it answers.</h1>
+    <p class="sub">
+      A plain model answers from training data. An agent with web search answers from the first few
+      results. sourcerouter decides where the evidence for <em>this</em> question actually lives, reads
+      those places, scores every result with the reason behind the number, and hands your model cited
+      evidence. When nothing answers, it says so.
+    </p>
+    <div class="install">
+      <div class="cmd">
+        <span class="sig">$</span>
+        <code id="pip">pip install git+https://github.com/vivaanjv-lab/sourcerouter.git</code>
+        <button class="copy" data-copy="#pip">Copy</button>
+      </div>
+      <p class="hero-note">No model inside. No API key required. Free sources only.</p>
+    </div>
+  </div>
+
+  <div class="term-shell wrap">
+    <div class="term">
+      <div class="term-bar">
+        <span class="dot" style="background:#ff5f56"></span>
+        <span class="dot" style="background:#ffbd2e"></span>
+        <span class="dot" style="background:#27c93f"></span>
+        <span class="term-title">sourcerouter — zsh</span>
+      </div>
+      <pre id="term"><span class="acc">$</span> <span class="cmd-line">sourcerouter ask "Why does Playwright fail with Target closed inside Docker?"</span>
+<span class="cmd-line">sourcerouter 0.3.0</span><span class="dim">   MIT · github.com/vivaanjv-lab/sourcerouter</span>
+
+<span class="dim">Question  </span>Why does Playwright fail with Target closed inside Docker?
+Type      troubleshoot  ·  routed to github, stackoverflow, reddit
+
+  ANSWERABLE  <span class="dim">·</span>  high confidence  <span class="dim">·</span>  best <span class="acc">E1</span>
+    4 of 8 results cover the question (from github, stackoverflow)
+
+<span class="cmd-line">Evidence by source</span><span class="dim">   8 results · trust 0.30–0.74</span>
+
+  <span class="acc">stackoverflow</span>  <span class="dim">4 results</span>
+  <span class="dim">──────────────────────────────────────────────────────────────────────────────────────────────────</span>
+  <span class="acc">E1</span>  0.74  <span class="dim">######..</span>  Playwright test with file uploading says : Target is closed
+                        <span class="dim">stackoverflow · 2024-04-16 · matched Playwright, Target, closed, Docker</span>
+                        <span class="dim">why: relevance 89% of the question&#x27;s terms, 3 in the title</span>
+                        <span class="dim">accepted answer · first-hand experience · cites evidence</span>
+                        https://stackoverflow.com/questions/78333672/playwright-test-with-file-uploading-says-target-is-closed
+
+  <span class="acc">E3</span>  0.48  <span class="dim">####....</span>  Why does Playwright browserContext.newPage fail in a docker container but
+                        succeed if not containerized?
+                        <span class="dim">stackoverflow · 2025-01-28 · matched Playwright, Target, closed, Docker</span>
+                        <span class="dim">why: relevance 82% of the question&#x27;s terms, 2 in the title</span>
+                        <span class="dim">community score 2</span>
+                        https://stackoverflow.com/questions/79395192/why-does-playwright-browsercontext-newpage-fail-in-a-docker-container-but-succee
+</pre>
+    </div>
+    <p class="term-cap">Real output. One command, three sources read, 1.7 s on a laptop connection.</p>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<section class="pad" id="evidence">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Before and after</div></div>
+    <div class="reveal" style="--d:.05s"><h2>The same question, answered twice.</h2></div>
+    <p class="lede reveal" style="--d:.1s"><div>
+      Left: what an agent produces when it trusts what it already knows. Right: what it produces when
+      the evidence was read first. Same question, same model, one of them you can check.
+    </div></p>
+
+    <div class="ba">
+      <div class="card before reveal" style="--d:.05s"><div>
+        <div class="card-tag"><i></i> A model, from memory</div>
+        <p class="body">
+          Playwright is generally the better choice for scraping in 2026. It is faster than Selenium,
+          it has built-in auto-waiting, and its API is more modern. Selenium still has wider browser
+          support, but most teams starting today pick Playwright. Run it headless inside Docker, and
+          keep in mind that some sites block automated browsers.
+        </p>
+        <div class="foot">
+          No source, no date, no version. Nothing here can be checked, and the advice may have
+          expired before the model finished training.
+        </div>
+      </div></div>
+
+      <div class="card after reveal" style="--d:.12s"><div>
+        <div class="card-tag"><i></i> sourcerouter</div>
+        <div class="verdict">
+          <span class="pill">ANSWERABLE · high</span>
+          <span class="pill plain">4 of 8 citeable</span>
+          <span class="pill plain">3 sources</span>
+        </div>
+
+        <div class="ev">
+          <div class="ev-top"><b>E1</b><span>stackoverflow</span>
+            <span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+            <span class="t">0.74</span></div>
+          <div class="ev-title">Playwright test with file uploading says: Target is closed</div>
+          <div class="ev-why">relevance 89% of the question's terms, 3 in the title · accepted answer · first-hand experience · cites evidence</div>
+          <div class="ev-url">stackoverflow.com/questions/78333672</div>
+        </div>
+
+        <div class="ev">
+          <div class="ev-top"><b>E3</b><span>stackoverflow</span>
+            <span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+            <span class="t">0.48</span></div>
+          <div class="ev-title">Why does Playwright browserContext.newPage fail in a docker container but succeed if not containerized?</div>
+          <div class="ev-why">relevance 82% of the question's terms, 2 in the title · community score 2</div>
+          <div class="ev-url">stackoverflow.com/questions/79395192</div>
+        </div>
+
+        <div class="honest">
+          <b>Read with limits</b> reddit refused its own JSON endpoint (403 from a datacenter IP), so
+          it fell back to web search: titles and links, no vote counts.
+        </div>
+      </div></div>
+    </div>
+    <p class="lede" style="margin-top:20px;font-size:13.5px;color:var(--dim-2)">
+      The right-hand card is the output of the command above, unedited. The left-hand answer is what a
+      model says with no tools, written to show the shape of the problem, not to pick on a particular model.
+    </p>
+  </div>
+</section>
+
+<section class="pad" id="sources" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Sources</div></div>
+    <div class="reveal" style="--d:.05s"><h2>Seven places evidence lives. It picks two or three.</h2></div>
+    <p class="lede reveal" style="--d:.1s"><div>
+      The router reads the question, classifies it, and chooses where to look. Hover a row for what it
+      reads there and what it costs you.
+    </div></p>
+
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">How it works</div></div>
+    <div class="reveal" style="--d:.05s"><h2>Five steps, no model in the loop.</h2></div>
+    <p class="lede reveal" style="--d:.1s"><div>
+      Everything below is rule based and runs on your machine. Nothing is sent to a model unless you
+      bring a key for the optional re-ranker.
+    </div></p>
+
+    <div class="steps">
+      <svg viewBox="0 0 1000 190" id="path" role="img" aria-label="The pipeline: classify, route, read, score, verdict">
+        <path id="p" d="M40 118 C 150 30, 220 168, 330 96 S 470 24, 560 104 S 720 168, 830 78 L 962 96"
+              fill="none" stroke="#2b2b38" stroke-width="2"/>
+        <path id="p2" d="M40 118 C 150 30, 220 168, 330 96 S 470 24, 560 104 S 720 168, 830 78 L 962 96"
+              fill="none" stroke="#8fd6b4" stroke-width="2" stroke-dasharray="7 9" id="pdash"/>
+        <g id="g"></g>
+      </svg>
+      <div class="step-list">
+        <div class="step"><h3>Classify</h3><p>A rule set decides code, troubleshoot, opinion, news, research or general.</p></div>
+        <div class="step"><h3>Route</h3><p>Two or three sources, each with the reason it was chosen. Past runs nudge the choice.</p></div>
+        <div class="step"><h3>Read</h3><p>Free APIs. A source that fails is reported as unread, never filled in.</p></div>
+        <div class="step"><h3>Score</h3><p>0 to 1 with every point explained. Relevance caps a popular loose match at 0.30.</p></div>
+        <div class="step"><h3>Verdict</h3><p>Answerable or not, and why. E1 to En for citations, plus the terms each result matched.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="limits" style="background:var(--bg-2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Honest limits</div></div>
+    <div class="reveal" style="--d:.05s"><h2>What it cannot do.</h2></div>
+    <p class="lede reveal" style="--d:.1s"><div>
+      A tool that hides this is not worth your time. These are the failure modes, and the output names
+      them while it runs.
+    </div></p>
+    <div class="limits">
+      <div class="limit"><i>01</i><p><b>Heuristics, not understanding.</b> Relevance is term overlap. It cannot tell a real answer from a plausible one, which is why it reports confidence instead of a yes or no.</p></div>
+      <div class="limit"><i>02</i><p><b>Search quality follows the keywords.</b> A short or ambiguous question returns noise, and the router says which terms it searched.</p></div>
+      <div class="limit"><i>03</i><p><b>Reddit refuses cloud IPs.</b> From a VPS or CI runner you get titles and links, not vote counts, unless you add a free Reddit script app.</p></div>
+      <div class="limit"><i>04</i><p><b>GitHub search is rate limited without a token.</b> Ten requests a minute, and one question spends two.</p></div>
+      <div class="limit"><i>05</i><p><b>No model inside.</b> It returns evidence and the shape of the answer, not prose. The answer belongs where you can read it in your own words.</p></div>
+      <div class="limit"><i>06</i><p><b>X, LinkedIn and Instagram are off by default.</b> They need your own saved session and they are fragile, so they are not the value here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="install">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Install</div></div>
+    <div class="reveal" style="--d:.05s"><h2>Three lines, then ask it something.</h2></div>
+
+    <div class="install-grid">
+      <div class="step-i">
+        <span class="num">01</span>
+        <div>
+          <p class="cap">install the CLI and the MCP server</p>
+          <div class="cmd"><span class="sig">$</span><code id="c1">pip install git+https://github.com/vivaanjv-lab/sourcerouter.git</code><button class="copy" data-copy="#c1">Copy</button></div>
+        </div>
+      </div>
+      <div class="step-i">
+        <span class="num">02</span>
+        <div>
+          <p class="cap">connect it to Claude Code</p>
+          <div class="cmd"><span class="sig">$</span><code id="c2">claude mcp add sourcerouter -- sourcerouter-mcp</code><button class="copy" data-copy="#c2">Copy</button></div>
+        </div>
+      </div>
+      <div class="step-i">
+        <span class="num">03</span>
+        <div>
+          <p class="cap">or just ask from the terminal</p>
+          <div class="cmd"><span class="sig">$</span><code id="c3">sourcerouter ask "uv vs pip for CI"</code><button class="copy" data-copy="#c3">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:26px;font-size:14px">
+      Cursor, Claude Desktop, Codex, Gemini CLI, Cline, Windsurf and VS Code configs are in
+      <a href="https://github.com/vivaanjv-lab/sourcerouter/blob/main/docs/MCP-CLIENTS.md" style="border-bottom:1px solid var(--line-2)">docs/MCP-CLIENTS.md</a>.
+      Skill-folder agents copy <a href="https://github.com/vivaanjv-lab/sourcerouter/blob/main/SKILL.md" style="border-bottom:1px solid var(--line-2)">SKILL.md</a>.
+    </p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>MIT · <a href="https://github.com/vivaanjv-lab/sourcerouter">github.com/vivaanjv-lab/sourcerouter</a></span>
+    <span>Built with plain Python. No framework, no telemetry.</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- nav state ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 12), {passive:true});
+
+/* ---------- copy buttons ---------- */
+for (const b of document.querySelectorAll('.copy')) {
+  b.addEventListener('click', async () => {
+    const el = document.querySelector(b.dataset.copy);
+    const text = el.textContent.trim();
+    try { await navigator.clipboard.writeText(text); }
+    catch { const r = document.createRange(); r.selectNode(el); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); getSelection().removeAllRanges(); }
+    b.textContent = 'Copied';
+    b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400);
+  });
+}
+
+/* ---------- reveal on scroll (adapted from Motion Lab #07 Text Reveal) ---------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}, {threshold: .25});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- source rows (adapted from Motion Lab #116 Hover List) ---------- */
+const SOURCES = [
+  ['01','GitHub','repos · issues · releases',
+   'The issue with the fix, the release that changed it, the repo that actually does the thing. A closed issue scores higher than an open one.',
+   'free','an optional token lifts search to 30 requests a minute'],
+  ['02','Stack Overflow','accepted answers',
+   'An accepted answer is the strongest single signal in the tool: it adds 0.15 and shows up in the reason line.',
+   'free','rate limited without a key, and it never needs one'],
+  ['03','Hacker News','builders arguing specifics',
+   'Threads where people who shipped the thing disagree in detail. Discussion count and recency both score.',
+   'free','Algolia API, no key'],
+  ['04','Reddit','real usage experience',
+   'Where the workarounds live. Reads Reddit\u2019s own JSON; when Reddit refuses a datacenter IP it falls back to web search and says so.',
+   'free','a free script app adds vote counts and comments'],
+  ['05','YouTube','walkthroughs, end to end',
+   'Someone demonstrating the failure and the fix on screen. Reads the search and watch pages, no key and no browser.',
+   'free','captions only if yt-dlp is already installed'],
+  ['06','Web','primary announcements, docs',
+   'The company blog post, the changelog, the docs page. Best effort through DuckDuckGo HTML.',
+   'free','a free Tavily key makes it reliable'],
+  ['07','X · LinkedIn · Instagram','opt-in, your own session',
+   'Builders post first here. Also the most fragile readers in the tool, which is why they are off unless you ask.',
+   'off','needs your saved session, capped at 15 page loads a day per site'],
+];
+const rows = document.getElementById('rows');
+SOURCES.forEach(([n, name, role, p1, need, p2]) => {
+  const d = document.createElement('div');
+  d.className = 'row' + (need === 'off' ? ' off' : '');
+  d.tabIndex = 0;
+  d.innerHTML = `<span class="n">${n}</span><span class="name">${name}</span><span class="role">${role}</span>
+    <div class="body"><p>${p1}</p><p class="need"><b>${need}</b> · ${p2}</p></div>`;
+  rows.appendChild(d);
+});
+
+/* ---------- band (adapted from Motion Lab #09 Velocity Marquee) ---------- */
+(() => {
+  const track = document.getElementById('track');
+  const words = 'github · stack overflow · hacker news · reddit · youtube · web · ';
+  for (let i = 0; i < 8; i++) { const s = document.createElement('span'); s.textContent = words.repeat(2); track.appendChild(s); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pos = 0, lastY = scrollY, vel = 0;
+  (function frame() {
+    const y = scrollY;
+    vel += ((y - lastY) - vel) * 0.08; lastY = y;
+    const w = track.scrollWidth / 2;
+    pos -= 0.42 + Math.min(Math.abs(vel) * 0.1, 8);
+    if (w > 0) { pos = ((pos % w) + w) % w; track.style.transform = `translate3d(${(-pos).toFixed(1)}px,0,0)`; }
+    requestAnimationFrame(frame);
+  })();
+})();
+
+/* ---------- pipeline path (adapted from Motion Lab #135 Step Path) ---------- */
+(() => {
+  const path = document.getElementById('p2'), g = document.getElementById('g');
+  const L = path.getTotalLength();
+  path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+  const stops = [0.03, 0.24, 0.48, 0.72, 0.97];
+  const labels = ['classify', 'route', 'read', 'score', 'verdict'];
+  const dots = stops.map((t, i) => {
+    const pt = path.getPointAtLength(L * t);
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 5);
+    c.setAttribute('fill', '#2b2b38');
+    g.appendChild(c);
+    const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    tx.setAttribute('x', pt.x); tx.setAttribute('y', pt.y - 16); tx.setAttribute('text-anchor', 'middle');
+    tx.setAttribute('class', 'lbl'); tx.textContent = labels[i];
+    g.appendChild(tx);
+    return c;
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    path.style.strokeDashoffset = 0; dots.forEach(c => c.setAttribute('fill', '#8fd6b4')); return;
+  }
+  const svg = document.getElementById('path');
+  const draw = () => {
+    const r = svg.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.12)));
+    path.style.strokeDashoffset = L * (1 - p);
+    stops.forEach((t, i) => dots[i].setAttribute('fill', p > t - 0.02 ? '#8fd6b4' : '#2b2b38'));
+  };
+  addEventListener('scroll', draw, {passive:true}); draw();
+})();
+
+/* ---------- hero dot field: a router, not a blob ---------- */
+(() => {
+  const c = document.getElementById('dots'), x = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, pts = [], mx = -1, my = -1, raf;
+  const gap = 34;
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = [];
+    for (let px = gap / 2; px < w; px += gap) for (let py = gap / 2; py < h; py += gap) pts.push([px, py]);
+  }
+  function draw() {
+    x.clearRect(0, 0, w, h);
+    for (const [px, py] of pts) {
+      const d = Math.hypot(px - mx, py - my);
+      const near = mx < 0 ? 0 : Math.max(0, 1 - d / 190);
+      x.beginPath();
+      x.arc(px, py, 1 + near * 1.7, 0, 7);
+      x.fillStyle = `rgba(${143 + near * 60},${214 - near * 20},${180 + near * 20},${0.10 + near * 0.55})`;
+      x.fill();
+    }
+    if (!reduce) raf = requestAnimationFrame(draw);
+  }
+  size(); draw();
+  addEventListener('resize', () => { cancelAnimationFrame(raf); size(); draw(); });
+  c.parentElement.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  c.parentElement.addEventListener('pointerleave', () => { mx = my = -1; });
+})();
+</script>
+</body>
+</html>
