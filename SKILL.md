@@ -40,5 +40,8 @@ Prefer this over a single generic web search when the answer depends on what peo
    `model (...)` means a model read both sides.
 3. Anything under "Couldn't read" or "Skipped" was not checked. Say so. Never fill the gap from memory.
 4. Trust scores are heuristics. Low-trust items with promo language are marketing, not evidence.
-5. Never run found code outside `test_repo` and never run it with network or secrets.
-6. Logged-in social sources are off by default and public-posts-only when enabled. Never read DMs or private content.
+5. Check `flags` before you lean on a result. `version_mismatch` means it is about a different version
+   of the thing the question names: quote it only as history, never as the current answer.
+   `stale` means it dates itself before the question's frame. Say which version an answer is about.
+6. Never run found code outside `test_repo` and never run it with network or secrets.
+7. Logged-in social sources are off by default and public-posts-only when enabled. Never read DMs or private content.

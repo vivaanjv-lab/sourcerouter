@@ -13,8 +13,9 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 3. **Read** with free APIs. Sources that fail or need keys are reported as "couldn't read" / "skipped", never guessed.
 4. **Score trust** 0-1 with visible reasons: community score (log-scaled), recency, repo health, accepted answers, first-hand language, evidence links, hype/promo penalty, relevance. Relevance is measured against the terms the question keeps, and a result covering less than half of them is capped at 0.30 however popular it is, so a loose match cannot rank like an answer. The cap is written into the item's reasons, not hidden.
 5. **Cross-check**: shows sources for and against when they disagree, and warns when only one source type answered.
-6. **Answer, or say it cannot be answered**: every result comes back with a stable id (`E1`, `E2`...), its source, title, url, the terms it matched and the reason for its score, so the calling model can write the answer with citations. A `verdict` says whether the evidence answers the question at all, so "nothing answers this" is a value, not an empty list.
-7. **Test** (optional): clone a repo and run a command in Docker with no network.
+6. **Weigh versions and dates**: a result about an older version of the thing asked about, or one dated before the question's frame, is marked (`version_mismatch`, `stale`) and moved down.
+7. **Answer, or say it cannot be answered**: every result comes back with a stable id (`E1`, `E2`...), its source, title, url, the terms it matched and the reason for its score, so the calling model can write the answer with citations. A `verdict` says whether the evidence answers the question at all, so "nothing answers this" is a value, not an empty list.
+8. **Test** (optional): clone a repo and run a command in Docker with no network.
 
 ## Sources (v0.1)
 
@@ -127,6 +128,26 @@ of those words, it can pair two results that use the same words about different 
 sees what the readers returned plus one fetched thread. The model path is better at this and is still
 not a proof: it can be wrong in both directions, which is why every entry says which path produced it
 and why both sides are shown instead of a verdict.
+
+## Version and date awareness
+
+An old answer about a fast-moving tool is worse than no answer: a flag that was removed, an API that
+changed shape, a benchmark three majors back. So the question's own versions are read and held against
+each result.
+
+- The question names a version (`Python 3.13`, `React 19`, `v2.1`): a result about the same product at
+  an **older** version is marked `version_mismatch`, moved down, and says which version it is about;
+  one at the **same** version gets a small credit; one at a newer version is noted.
+- A bare number in a question is not treated as a version (`3 reasons to use uv` asks about nothing).
+- A result is marked `stale` when the question asks about what is current (it names a version, or says
+  latest/current/upgrade/migrate) and the result dates itself in the past: a year in its title or url,
+  or a publication date over two years old. A result that names the version asked about is not called
+  stale for being old, because the version is what dates it.
+- Every mark is a flag on the item plus a line in `trust_reason`, so the score is never moved without
+  the reason next to it.
+
+This is text matching, not comprehension. It reads `Python 3.12` out of a title the same way it reads
+a page number, it only sees the text the reader returned, and it says "marked", never "compatible".
 
 ## Tools exposed
 - `research(question, sources?)` -> evidence report with citable ids, a verdict, and a markdown scaffold for the answer

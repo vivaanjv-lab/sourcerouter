@@ -1,6 +1,7 @@
 """Transparent trust scoring (0-1) and cross-check. Every point is explained."""
 from __future__ import annotations
 import math, re, time
+from . import versions as _versions
 from .models import Item
 from .query import present as _has, rank as _term_rank, terms as _qterms
 
@@ -117,6 +118,13 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
     if EVIDENCE.search(text): s += 0.04; notes.append("+0.04 cites evidence (link/code/version)")
     if HYPE.search(text): s -= 0.15; notes.append("-0.15 promotional or hype language")
     if it.source == "social": s -= 0.05; notes.append("-0.05 social posts are unverified by default")
+    # versions and dates: an answer about the wrong version, or one dated long before the question's
+    # frame, is marked and moved, with the reason written down like every other point.
+    vdelta, vnotes, vflags, vdetail = _versions.assess(it, question, now)
+    if vdelta:
+        s += vdelta
+        notes.extend(vnotes)
+    it.versions, it.flags = vdetail, vflags
     # relevance: measured against the terms the question kept, not against every word in it, and
     # weighted by how much each term identifies the subject, so a word every result happens to
     # contain ("python", "docker") cannot make a loose match look like an answer.

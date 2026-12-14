@@ -1,0 +1,138 @@
+"""Version and date awareness: an answer about the wrong version is worse than no answer.
+
+Fast-moving tools make old answers actively misleading: a 2019 fix for a flag that was removed, a
+tutorial for an API that changed shape, a benchmark for a version three majors back. The trust score
+already penalised age, but age is a crude proxy: a 2024 post about Python 3.6 is stale for a Python
+3.13 question, and a 2020 post about a stable C library is not.
+
+So this reads versions and dates out of the question, the title, the body and the url, and reports
+what it found:
+
+  - the question names a version (Python 3.13, React 19, v2.1): a result about the same product at a
+    different version is marked and down-ranked, one at the same version gets a small credit;
+  - the result's own date or a year in its title is older than the question's frame (a "latest" or
+    "current" question, or any version-named question): it is marked stale.
+
+Everything here is a heuristic on the text. It cannot tell "Python 3.13" the language from "13" in a
+page number, it only sees the text a reader returned, and it never claims a version is compatible:
+it flags and it explains, and the item keeps its flags so the caller can decide.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import re
+
+# "Python 3.13", "React 19", "Node 22.5", "Playwright 1.49.1", "v2.1"
+NAMED = re.compile(r"\b([A-Z][A-Za-z0-9.+#-]{1,24})\s+v?(\d+(?:\.\d+){0,3})\b")
+# a bare version with at least one dot: 3.13, 1.49.1 (a bare integer is a count, not a version)
+BARE = re.compile(r"\b(?:v|version\s+)?(\d+\.\d+(?:\.\d+){0,2})\b")
+YEAR = re.compile(r"\b(19\d\d|20\d\d)\b")
+CURRENT_WORDS = re.compile(r"\b(latest|current|newest|today|now|this year|2026|upgrade|migrat\w+|"
+                           r"deprecat\w+|still|modern)\b", re.I)
+
+STALE_DAYS = 365 * 2        # an undated-by-version item older than this is marked stale
+VERSION_MISMATCH = -0.12
+VERSION_MATCH = 0.04
+VERSION_NEWER = 0.02
+STALE_PENALTY = -0.08
+
+
+def _nums(v: str) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", v))
+
+
+def _cmp(a: str, b: str) -> int:
+    """-1 if a is older than b, 0 equal, 1 newer. Missing components count as zero."""
+    na, nb = _nums(a), _nums(b)
+    n = max(len(na), len(nb))
+    na = na + (0,) * (n - len(na))
+    nb = nb + (0,) * (n - len(nb))
+    return (na > nb) - (na < nb)
+
+
+def mentions(text: str, with_bare: bool = True) -> list:
+    """[{product, version}] found in a piece of text. Named pairs first, then bare versions."""
+    out, seen = [], set()
+    for m in NAMED.finditer(text or ""):
+        product, version = m.group(1), m.group(2)
+        if product.lower() in ("version", "v"):
+            continue
+        key = (product.lower(), version)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"product": product, "version": version})
+    if with_bare:
+        for m in BARE.finditer(text or ""):
+            v = m.group(1)
+            if any(x["version"] == v for x in out):
+                continue
+            out.append({"product": "", "version": v})
+    return out
+
+
+def from_question(question: str) -> list:
+    """The versions a question asks about. Only named ones ("Python 3.13"): a bare number in a
+    question is usually a count ("3 reasons"), and guessing it is a version marks innocent results."""
+    return mentions(question, with_bare=False)
+
+
+def _years(text: str) -> list:
+    now_year = _dt.date.today().year
+    return sorted({int(y) for y in YEAR.findall(text or "") if 1990 <= int(y) <= now_year + 1})
+
+
+def assess(it, question: str, now: float | None = None) -> tuple:
+    """(delta, notes, flags, detail) for one item against the question's versions and dates."""
+    now = now or _dt.datetime.now().timestamp()
+    asked = from_question(question)
+    item_text = f"{it.title} {it.text} {it.url}"
+    found = mentions(item_text)
+    delta, notes, flags = 0.0, [], []
+    version_ok = False
+
+    for q in asked:
+        same = [f for f in found if f["product"] and f["product"].lower() == q["product"].lower()]
+        if not same:
+            continue
+        best = same[0]
+        rel = _cmp(best["version"], q["version"])
+        if rel == 0:
+            version_ok = True
+            delta += VERSION_MATCH
+            notes.append(f"{VERSION_MATCH:+.2f} names the version asked about ({q['product']} {q['version']})")
+        elif rel < 0:
+            delta += VERSION_MISMATCH
+            flags.append("version_mismatch")
+            notes.append(f"{VERSION_MISMATCH:+.2f} about {q['product']} {best['version']}, and the question "
+                         f"asks about {q['version']}")
+        else:
+            delta += VERSION_NEWER
+            notes.append(f"{VERSION_NEWER:+.2f} about a newer {q['product']} ({best['version']}) than the "
+                         f"question's {q['version']}")
+
+    # Dates: an old result is worse when the question is about what is current, and a year in the
+    # title is the item dating itself even when the platform gave us no timestamp.
+    # An item that names the version the question asks about is anchored to it: it is not stale for
+    # being old, because the version is the thing that dates it. Otherwise age counts.
+    wants_current = (bool(asked) or bool(CURRENT_WORDS.search(question or ""))) and not version_ok
+    years = _years(it.title) + _years(it.url)
+    if years and wants_current:
+        newest = max(years)
+        if newest < _dt.date.today().year - 1:
+            delta += STALE_PENALTY
+            flags.append("stale")
+            notes.append(f"{STALE_PENALTY:+.2f} dated {newest} in its title or url, and the question asks "
+                         "about what is current")
+    if wants_current and it.created_ts:
+        age_days = max(0.0, (now - it.created_ts) / 86400)
+        if age_days > STALE_DAYS and "stale" not in flags:
+            delta += STALE_PENALTY
+            flags.append("stale")
+            notes.append(f"{STALE_PENALTY:+.2f} published over {STALE_DAYS // 365} years ago, and the "
+                         "question asks about what is current")
+
+    detail = {"asked": [f"{q['product']} {q['version']}" for q in asked],
+              "item": [f"{f['product']} {f['version']}".strip() for f in found][:5],
+              "flags": flags}
+    return delta, notes, flags, detail
