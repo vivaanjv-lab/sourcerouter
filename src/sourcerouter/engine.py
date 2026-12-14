@@ -1,4 +1,5 @@
 from __future__ import annotations
+import re
 from concurrent.futures import ThreadPoolExecutor
 from . import router, trust, memory, rerank, evidence, disagree
 from .trust import keywords
@@ -55,7 +56,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         k = i.url.split('#')[0].rstrip('/')
         if k not in seen:
             seen.add(k); uniq.append(i)
-    items = uniq
+    items, collapsed = _collapse_near_duplicates(uniq)
     rerank_note = ""
     if rerank.enabled():
         items, rerank_note = rerank.rerank(question, items[:15])
@@ -90,6 +91,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "routing": [{"source": s, "why": w} for s, w in plan],
         "routing_mode": "restricted by caller" if sources else ("routed, no fallback" if routed else "routed with fallback"),
         "fallback_sources_added": used_fallback,
+        "duplicates_collapsed": collapsed,
         "verdict": evidence.verdict(shown, errors, skipped),
         "citation_instructions": evidence.HOW_TO_ANSWER,
         "evidence": [evidence.record(i) for i in shown],
@@ -102,6 +104,75 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "rerank": rerank_note or "off (no SOURCEROUTER_LLM_KEY)",
         "note": "Trust scores are heuristics (0-1) with reasons in trust_reason. Verify before acting on anything important.",
     }
+
+
+TWO_PART = ("co.uk", "org.uk", "ac.uk", "com.au", "co.jp", "com.br", "co.in", "com.cn", "co.za")
+
+
+def _title_key(title: str) -> list:
+    return [w for w in re.findall(r"[a-z0-9]+", (title or "").lower()) if len(w) >= 3]
+
+
+def _domain(url: str) -> str:
+    """The registrable domain, near enough: the last two labels, plus a known two-part suffix."""
+    host = re.sub(r"^https?://", "", (url or "").lower()).split("/")[0].split(":")[0]
+    labels = [x for x in host.split(".") if x]
+    if len(labels) >= 3 and ".".join(labels[-2:]) in TWO_PART:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+def _same_page(a, b, jaccard_floor: float = 0.5) -> bool:
+    """Two results are the same page when their titles are nearly the same words, or when the same
+    site published both under titles that open the same way."""
+    ta, tb = _title_key(a.title), _title_key(b.title)
+    if not ta or not tb:
+        return False
+    inter = len(set(ta) & set(tb))
+    union = len(set(ta) | set(tb))
+    jac = inter / union if union else 0.0
+    if jac >= 0.85:
+        return True
+    if ta[:4] == tb[:4] and len(ta) >= 4:          # the same headline, continued
+        return True
+    small, big = (set(ta), set(tb)) if len(ta) <= len(tb) else (set(tb), set(ta))
+    if len(small) >= 4 and inter / len(small) >= 0.9:   # the same headline plus a tagline
+        return True
+    if _domain(a.url) == _domain(b.url) and jac >= jaccard_floor:
+        return True
+    if (_domain(a.url) == _domain(b.url) and len(a.text) >= 60
+            and a.text[:120] == b.text[:120]):
+        return True
+    return False
+
+
+def _collapse_near_duplicates(items: list) -> tuple[list, int]:
+    """Keep one copy of a result that is the same page under a slightly different title.
+
+    Measured 2026-12-15: "Should I use Poetry or pip-tools" came back as the Poetry homepage six times
+    ("Poetry: Dependency Management for Python", "Poetry - Python dependency management and packaging",
+    "... made easy"), and the same happens to every project's landing page. One page cannot be six
+    pieces of evidence, and it pushes the real results off the list. The rules are in _same_page: the
+    same registrable domain with a shared title vocabulary, a headline that continues the same four
+    words, an identical opening of the body, or near-identical titles on different hosts.
+
+    Thread comments are exempt: "Comment on: X" items are different people saying different things
+    about one page, which is exactly what the disagreement check needs.
+    """
+    kept, seen, collapsed = [], [], 0
+    for it in items:
+        if (it.title or "").startswith("Comment on:"):
+            kept.append(it)
+            continue
+        # compare against everything already seen, including the copies dropped: the third copy of a
+        # page often looks more like the second (also dropped) than like the first.
+        if any(_same_page(it, k) for k in seen):
+            collapsed += 1
+            seen.append(it)
+            continue
+        kept.append(it)
+        seen.append(it)
+    return kept, collapsed
 
 
 def _why(notes: list, limit: int = 4) -> list:
