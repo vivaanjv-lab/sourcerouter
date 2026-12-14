@@ -84,9 +84,11 @@ def read(query: str, limit: int = 8) -> ReaderResult:
                 items = _bing(qq, limit)
             except Exception as second:
                 raise RuntimeError(f"DuckDuckGo: {first}; Bing: {second}")
+        raw = len(items)
         items = keep_relevant(items, qq)
         if not items:
-            return ReaderResult("web", [], skipped="no web results matched: " + note(query, qq))
+            return ReaderResult("web", [], skipped="no web results matched: " + note(query, qq)
+                                + (f" ({raw} came back, none mentioned the query)" if raw else ""))
         return ReaderResult("web", items)
     except Exception as e:
         return ReaderResult("web", [], error=f"couldn't read web search ({qq!r}): {type(e).__name__}: {e}")

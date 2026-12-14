@@ -149,7 +149,9 @@ def search(query: str, limit: int = 8) -> ReaderResult:
                 if items:
                     break
             if not items:
-                return ReaderResult("youtube", [], skipped="no YouTube videos matched: " + note(query, used))
+                return ReaderResult("youtube", [], skipped="no YouTube videos matched: " + note(query, used)
+                                    + " (its search page had no video results, which is also what it does "
+                                      "when it throttles a burst of requests)")
             return ReaderResult("youtube", items)
     except Exception as e:
         return ReaderResult("youtube", [], error=f"couldn't read YouTube: {type(e).__name__}")
