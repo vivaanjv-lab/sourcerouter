@@ -419,6 +419,22 @@ Reports land in `evals/reports/`. Measured 2026-12-15 on this machine:
 | this build, heuristic, second run | **17/17 graded (100%), 3 skipped** | Stack Overflow answered 429 (its anonymous quota, spent by this project's own testing) and DuckDuckGo challenged the web reader; a case whose expected source is unavailable is reported as skipped, never counted as a pass |
 | this build, reranker on (8 of the 20 cases, same cases both ways) | **8/8** vs heuristic **8/8** | the model changed no pass/fail result, and cost 16.3 s per question against 2.4 s |
 
+### Does the model actually answer better?
+
+`evals/quality.py` grades the evidence itself against a fixed 0-3 rubric (3 = the results contain the
+answer a reader could act on, 0 = off topic) with a model that is **not** the one doing the re-ranking,
+and the condition is never named in the judge's prompt. Nine questions, run both ways:
+
+| condition | mean score | full marks | seconds per question |
+|---|---|---|---|
+| heuristic | 2.00 | 3/9 | 2.9 |
+| model (glm-5.3-flash re-rank) | 2.00 | 3/9 | 15.8 |
+
+The model changed no score on any question and cost five times the latency. That is the honest reading,
+and it is why the model layer stays off by default: on this instrument it has not earned its cost. Nine
+questions and a small judge model are a coarse instrument (it cannot tell "the answer is there" from
+"nearly there"), so treat this as "no evidence of improvement yet", not "proven useless".
+
 That last row is the honest reading of the model layer so far: these checks are already satisfied by
 the heuristic, so the set cannot show a relevance improvement, only a regression, and it did not show
 one. A set that measures answer quality would need a human or a model grading the written answer, which

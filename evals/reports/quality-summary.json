@@ -1,0 +1,18 @@
+{
+ "summary": {
+  "heuristic": {
+   "n": 9,
+   "mean": 2,
+   "mean_secs": 2.9,
+   "full_marks": 3
+  },
+  "model": {
+   "n": 9,
+   "mean": 2,
+   "mean_secs": 15.8,
+   "full_marks": 3
+  }
+ },
+ "judge": "thinkingmachines/inkling-2-mini",
+ "reranker": "nvidia:z-ai/glm-5.3-flash"
+}
