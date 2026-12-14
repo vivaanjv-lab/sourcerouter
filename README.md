@@ -93,10 +93,14 @@ Copy-paste setup for each client, with the exact file, block, a check that it co
 Copy `SKILL.md` into the agent's skills folder as `sourcerouter/SKILL.md` and install the CLI. Step-by-step Windows/Hermes setup with a verification script: [docs/HERMES.md](docs/HERMES.md).
 
 ### Verify an install
+From a clone of the repo, with `sourcerouter` and `sourcerouter-mcp` on `PATH`:
 ```bash
+git clone https://github.com/vivaanjv-lab/sourcerouter.git && cd sourcerouter
 python scripts/verify_install.py    # CLI on PATH, three real questions, read_source, MCP import
 ```
-Expect `ALL PASS`.
+Expect `ALL PASS`. The script lives in the repo, so it is not there after `pip install git+...` on its
+own; there is no `python -m sourcerouter.verify` module. Measured 2026-12-15 on a clean venv: eight
+checks, all pass, about 12 s.
 
 ## Tools exposed
 - `research(question, sources?)` -> markdown evidence report

@@ -1,4 +1,4 @@
-"""Run after install: python scripts/verify_install.py   (or: python -m sourcerouter.verify)
+"""Run after install, from a clone: python scripts/verify_install.py
 Checks the CLI, three real questions against live sources, read_source, and the MCP server import."""
 import json, shutil, subprocess, sys
 
