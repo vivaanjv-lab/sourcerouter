@@ -1,0 +1,20 @@
+{"id": "q01", "question": "docker permission denied while trying to connect to the docker daemon socket", "expect": {"type": "troubleshoot", "sources": ["stackoverflow", "github"], "terms": ["docker", "permission"], "answerable": true}}
+{"id": "q02", "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root", "expect": {"type": "code", "sources": ["stackoverflow", "github"], "terms": ["sandbox", "playwright"], "answerable": true}}
+{"id": "q03", "question": "Is uv actually faster than pip for installing Python packages?", "expect": {"type": "opinion", "sources": ["web", "hn", "reddit", "github"], "terms": ["uv", "pip"], "answerable": true}}
+{"id": "q04", "question": "pandas SettingWithCopyWarning how do I fix it", "expect": {"type": "code", "sources": ["stackoverflow", "reddit", "web"], "terms": ["settingwithcopywarning"], "answerable": true}}
+{"id": "q05", "question": "ModuleNotFoundError No module named torch after pip install", "expect": {"type": "code", "sources": ["stackoverflow", "github"], "terms": ["torch"], "answerable": true}}
+{"id": "q06", "question": "how to parse tables out of PDFs in Python", "expect": {"type": "code", "sources": ["stackoverflow", "github", "web"], "terms": ["pdf", "table"], "answerable": true}}
+{"id": "q07", "question": "how to reduce Docker image size for Python apps", "expect": {"type": "code", "sources": ["stackoverflow", "web", "github"], "terms": ["docker", "image"], "answerable": true}}
+{"id": "q08", "question": "SQLite vs Postgres for a small side project", "expect": {"type": "opinion", "sources": ["hn", "reddit", "web"], "terms": ["sqlite", "postgres"], "answerable": true}}
+{"id": "q09", "question": "rust vs go for backend services", "expect": {"type": "opinion", "sources": ["hn", "reddit", "web"], "terms": ["rust", "go"], "answerable": true}}
+{"id": "q10", "question": "Next.js app router vs pages router", "expect": {"type": "opinion", "sources": ["web", "hn", "reddit"], "terms": ["router"], "answerable": true}}
+{"id": "q11", "question": "how to test async code with pytest", "expect": {"type": "code", "sources": ["stackoverflow", "web", "github"], "terms": ["pytest", "async"], "answerable": true}}
+{"id": "q12", "question": "FastAPI background tasks vs Celery for background jobs", "expect": {"type": "opinion", "sources": ["stackoverflow", "github", "hn", "reddit"], "terms": ["fastapi", "celery"], "answerable": true}}
+{"id": "q13", "question": "eslint flat config error on upgrade", "expect": {"type": "code", "sources": ["stackoverflow", "github"], "terms": ["eslint", "config"], "answerable": true}}
+{"id": "q14", "question": "postgres query not using the index", "expect": {"type": "troubleshoot", "sources": ["stackoverflow", "github"], "terms": ["postgres", "index"], "answerable": true}}
+{"id": "q15", "question": "git rebase vs merge", "expect": {"type": "opinion", "sources": ["stackoverflow", "hn", "web"], "terms": ["rebase", "merge"], "answerable": true}}
+{"id": "q16", "question": "kubernetes pod CrashLoopBackOff how to debug", "expect": {"type": "code", "sources": ["stackoverflow", "github"], "terms": ["crashloopbackoff"], "answerable": true}}
+{"id": "q17", "question": "how do I use the use hook in React 19", "expect": {"type": "code", "sources": ["web", "stackoverflow", "github"], "terms": ["react", "use"], "answerable": true}}
+{"id": "q18", "question": "how do I use the new REPL in Python 3.13", "expect": {"type": "code", "sources": ["stackoverflow", "web", "hn", "github"], "terms": ["python", "3.13"], "answerable": true}}
+{"id": "q19", "question": "what is the exact --frobnicate flag in Playwright 12.4", "expect": {"type": "general", "sources": [], "terms": [], "answerable": false}}
+{"id": "q20", "question": "zorbatrix deploy pipeline retry policy", "expect": {"type": "general", "sources": [], "terms": [], "answerable": false}}

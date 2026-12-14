@@ -358,8 +358,40 @@ it is on, which is why it is off by default.
 - Web fallback (DuckDuckGo HTML) can be rate-limited; use Tavily for reliability.
 - The sandbox needs Docker, Podman, or bubblewrap. Without one `test_repo` refuses unless you pass `allow_unsafe_fallback`, which runs on the host with no isolation. Windows users: Docker Desktop, or run inside WSL where bubblewrap works.
 
-## Live smoke eval
-`python demos/eval.py` runs 15 fixed questions against the live sources (output in `demos/eval_output.txt`: 15 questions; the count of questions with 3+ results from 2+ source types is printed at the end). Verified in a clean virtualenv from the built wheel (`python -m build`; `twine check` passes; not published to PyPI).
+## Graded eval (20 questions, live sources)
+
+Three proof questions cannot tell you whether a change helped. `evals/questions.jsonl` holds twenty
+real developer questions with graded expectations, and `evals/run.py` scores the tool against them.
+
+Each case declares what a good run looks like: the question type the router should pick, whether the
+evidence should be answerable at all, which source types should appear in the top five, and which terms
+the top results should mention. A case passes only when every check passes. Two of the twenty are
+unanswerable on purpose (a flag and a product that do not exist), and a tool that answers them is
+failing, so they are scored on refusing and saying why.
+
+The expectations are things a real source can be checked against ("a Docker permission error should be
+answered from Stack Overflow or GitHub"), never a sentence the tool is supposed to produce, so the set
+does not reward the tool for agreeing with itself and does not decay as pages are edited.
+
+```bash
+make eval                     # heuristic only, no key needed
+make eval-rerank              # the same cases with your key configured
+SRC=/path/to/old/src make eval-baseline   # score another checkout
+```
+
+Reports land in `evals/reports/`. Measured 2026-12-15 on this machine:
+
+| build | pass rate | notes |
+|---|---|---|
+| `a63c40a` (before this work) | **13/20 (65%)** | answered both unanswerable questions, and missed the terms or source on four more |
+| this build, heuristic | **18/20 (90%)** | the two unanswerable cases now refuse; both remaining failures are the question classifier, not the evidence |
+
+The delta is real but read it carefully: two of the five are the verdict refusing questions that have
+no answer, and the other three are ranking movement I have not isolated to a single change. The eval is
+the instrument, not a proof of any one commit.
+
+`demos/eval.py` is the older live smoke test (15 questions, "did 3+ results come from 2+ source
+types"), kept because it is cheap and it still catches a source going dark.
 
 ## Tests
 ```bash

@@ -1,0 +1,710 @@
+{
+ "summary": {
+  "tag": "baseline",
+  "cases": 20,
+  "passed": 13,
+  "pass_rate": 0.65,
+  "per_check": {
+   "type": "18/20",
+   "answerable": "18/18",
+   "source": "16/18",
+   "terms": "16/18",
+   "refuses": "0/2",
+   "says_why": "2/2"
+  },
+  "model": "off (heuristic only)",
+  "ran_at": "2026-12-14T19:45:56Z"
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "question": "docker permission denied while trying to connect to the docker daemon socket",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "troubleshoot (wanted troubleshoot)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "docker+permission"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 2.4,
+   "error": ""
+  },
+  {
+   "id": "q02",
+   "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root",
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": false,
+     "detail": "sandbox+playwright"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 7.3,
+   "error": ""
+  },
+  {
+   "id": "q03",
+   "question": "Is uv actually faster than pip for installing Python packages?",
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": false,
+     "detail": "general (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of web,hn,reddit,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "uv+pip"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 2.4,
+   "error": ""
+  },
+  {
+   "id": "q04",
+   "question": "pandas SettingWithCopyWarning how do I fix it",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "stackoverflow (wanted one of stackoverflow,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "settingwithcopywarning"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 1.3,
+   "error": ""
+  },
+  {
+   "id": "q05",
+   "question": "ModuleNotFoundError No module named torch after pip install",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "torch"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 1.7,
+   "error": ""
+  },
+  {
+   "id": "q06",
+   "question": "how to parse tables out of PDFs in Python",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,github,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "pdf+table"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 0.9,
+   "error": ""
+  },
+  {
+   "id": "q07",
+   "question": "how to reduce Docker image size for Python apps",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "stackoverflow (wanted one of stackoverflow,web,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "docker+image"
+    }
+   ],
+   "evidence": 7,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 1.9,
+   "error": ""
+  },
+  {
+   "id": "q08",
+   "question": "SQLite vs Postgres for a small side project",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "sqlite+postgres"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 3.6,
+   "error": ""
+  },
+  {
+   "id": "q09",
+   "question": "rust vs go for backend services",
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": false,
+     "detail": "rust+go"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 2.5,
+   "error": ""
+  },
+  {
+   "id": "q10",
+   "question": "Next.js app router vs pages router",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of web,hn,reddit)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "router"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 2.5,
+   "error": ""
+  },
+  {
+   "id": "q11",
+   "question": "how to test async code with pytest",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,web,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "pytest+async"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 1.0,
+   "error": ""
+  },
+  {
+   "id": "q12",
+   "question": "FastAPI background tasks vs Celery for background jobs",
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": false,
+     "detail": "web (wanted one of stackoverflow,github,hn,reddit)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "fastapi+celery"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 2.4,
+   "error": ""
+  },
+  {
+   "id": "q13",
+   "question": "eslint flat config error on upgrade",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "eslint+config"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 2.2,
+   "error": ""
+  },
+  {
+   "id": "q14",
+   "question": "postgres query not using the index",
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": false,
+     "detail": "general (wanted troubleshoot)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": false,
+     "detail": "hn,reddit (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "postgres+index"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 0.7,
+   "error": ""
+  },
+  {
+   "id": "q15",
+   "question": "git rebase vs merge",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit (wanted one of stackoverflow,hn,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "rebase+merge"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 5.4,
+   "error": ""
+  },
+  {
+   "id": "q16",
+   "question": "kubernetes pod CrashLoopBackOff how to debug",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "crashloopbackoff"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 1.3,
+   "error": ""
+  },
+  {
+   "id": "q17",
+   "question": "how do I use the use hook in React 19",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of web,stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "react+use"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 1.0,
+   "error": ""
+  },
+  {
+   "id": "q18",
+   "question": "how do I use the new REPL in Python 3.13",
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,web,hn,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "python+3.13"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 0.9,
+   "error": ""
+  },
+  {
+   "id": "q19",
+   "question": "what is the exact --frobnicate flag in Playwright 12.4",
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "general (wanted general)"
+    },
+    {
+     "check": "refuses",
+     "ok": false,
+     "detail": "True"
+    },
+    {
+     "check": "says_why",
+     "ok": true,
+     "detail": "derived from evidence (older build)"
+    }
+   ],
+   "evidence": 4,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 3.5,
+   "error": ""
+  },
+  {
+   "id": "q20",
+   "question": "zorbatrix deploy pipeline retry policy",
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "general (wanted general)"
+    },
+    {
+     "check": "refuses",
+     "ok": false,
+     "detail": "True"
+    },
+    {
+     "check": "says_why",
+     "ok": true,
+     "detail": "derived from evidence (older build)"
+    }
+   ],
+   "evidence": 2,
+   "verdict": {
+    "answerable": true,
+    "confidence": "n/a",
+    "reason": "derived from evidence (older build)"
+   },
+   "secs": 2.4,
+   "error": ""
+  }
+ ]
+}
