@@ -21,9 +21,10 @@ import json, os, pathlib, re, time
 from urllib.parse import urlparse
 from ..http import client
 from ..models import Item, ReaderResult
+from ..query import build, keep_relevant, note
 
 
-def read(query: str, limit: int = 8) -> ReaderResult:
+def _read(query: str, limit: int = 8) -> ReaderResult:
     cid, sec = os.environ.get("REDDIT_CLIENT_ID"), os.environ.get("REDDIT_CLIENT_SECRET")
     if not (cid and sec):
         if creds():
@@ -261,3 +262,13 @@ def thread(url: str) -> dict:
 # Panniantong/Agent-Reach (MIT licensed, https://github.com/Panniantong/Agent-Reach), whose
 # reddit and youtube channels do the same job through a browser/yt-dlp. No code is copied
 # here; the parsing and fallbacks above are written against the payloads themselves.
+
+
+def read(query: str, limit: int = 8) -> ReaderResult:
+    """Search the terms worth searching for, and never come back empty without saying so."""
+    built = build(query)
+    res = _read(built, limit)
+    if not res.items and not res.error:
+        why = note(query, built)
+        res.skipped = f"no Reddit threads matched: {why}" + (f"; {res.skipped}" if res.skipped else "")
+    return res

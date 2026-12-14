@@ -5,6 +5,7 @@ import os, re, html
 from urllib.parse import urlparse, parse_qs, unquote
 from ..http import client
 from ..models import Item, ReaderResult
+from ..query import build, keep_relevant, note
 
 
 def _ddg(query, limit):
@@ -65,20 +66,27 @@ def _bing(query, limit):
 
 
 def read(query: str, limit: int = 8) -> ReaderResult:
+    qq = build(query)
     key = os.environ.get("TAVILY_API_KEY")
     try:
         if key:
             with client() as c:
-                r = c.post("https://api.tavily.com/search", json={"api_key": key, "query": query, "max_results": limit})
+                r = c.post("https://api.tavily.com/search", json={"api_key": key, "query": qq, "max_results": limit})
                 r.raise_for_status()
                 items = [Item("web", h["title"], h["url"], text=h.get("content", ""), score=0) for h in r.json().get("results", [])]
+            if not items:
+                return ReaderResult("web", [], skipped="no web results matched: " + note(query, qq))
             return ReaderResult("web", items)
         try:
-            return ReaderResult("web", _ddg(query, limit))
+            items = _ddg(qq, limit)
         except Exception as first:
             try:
-                return ReaderResult("web", _bing(query, limit))
+                items = _bing(qq, limit)
             except Exception as second:
                 raise RuntimeError(f"DuckDuckGo: {first}; Bing: {second}")
+        items = keep_relevant(items, qq)
+        if not items:
+            return ReaderResult("web", [], skipped="no web results matched: " + note(query, qq))
+        return ReaderResult("web", items)
     except Exception as e:
-        return ReaderResult("web", [], error=f"couldn't read web search: {type(e).__name__}: {e}")
+        return ReaderResult("web", [], error=f"couldn't read web search ({qq!r}): {type(e).__name__}: {e}")

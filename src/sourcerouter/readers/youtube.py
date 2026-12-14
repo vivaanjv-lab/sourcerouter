@@ -15,6 +15,7 @@ from __future__ import annotations
 import json, re
 from ..http import client
 from ..models import Item, ReaderResult
+from ..query import note, relaxations
 
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/122.0 Safari/537.36")
@@ -131,17 +132,24 @@ def parse_watch_data(data) -> dict:
 
 
 def search(query: str, limit: int = 8) -> ReaderResult:
+    tries = relaxations(query)
+    qq = tries[0]
     try:
         with client(headers={"User-Agent": BROWSER_UA, "Accept": "text/html",
                              "Accept-Language": "en-US,en;q=0.9"}, timeout=20.0) as c:
-            r = c.get("https://www.youtube.com/results", params={"search_query": query})
-            r.raise_for_status()
-            payload = _blob(r.text, "ytInitialData")
-            if payload is None:
-                return ReaderResult("youtube", [], error="couldn't read YouTube: no ytInitialData in the page")
-            items = parse_search(payload, limit)
+            items, used = [], qq
+            for candidate in tries:
+                r = c.get("https://www.youtube.com/results", params={"search_query": candidate})
+                r.raise_for_status()
+                payload = _blob(r.text, "ytInitialData")
+                if payload is None:
+                    return ReaderResult("youtube", [], error=f"couldn't read YouTube ({candidate!r}): no ytInitialData in the page")
+                items = parse_search(payload, limit)
+                used = candidate
+                if items:
+                    break
             if not items:
-                return ReaderResult("youtube", [], error="couldn't read YouTube: page had no video results")
+                return ReaderResult("youtube", [], skipped="no YouTube videos matched: " + note(query, used))
             return ReaderResult("youtube", items)
     except Exception as e:
         return ReaderResult("youtube", [], error=f"couldn't read YouTube: {type(e).__name__}")
