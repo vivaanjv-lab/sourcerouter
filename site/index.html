@@ -127,6 +127,9 @@
   .card p.body{margin-top:15px;font-size:15px;line-height:1.72;color:#cfcfdb}
   .missing{margin-top:16px;display:grid;gap:7px;font-family:var(--mono);font-size:11.8px;color:var(--dim-2)}
   .missing span::before{content:"x  ";color:#5a5a6c}
+  .notice{border:1px dashed rgba(224,176,112,.45);background:rgba(224,176,112,.06);color:#d8b98d;
+          border-radius:9px;padding:10px 12px;font-family:var(--mono);font-size:11.6px;line-height:1.6;
+          margin-bottom:16px}
   .card .foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim-2);
               font-family:var(--mono);line-height:1.55}
   .verdict{margin-top:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -317,13 +320,15 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
     <div class="reveal"><div class="kicker">Before and after</div></div>
     <div class="reveal" style="--d:.05s"><h2>The same question, answered twice.</h2></div>
     <p class="lede reveal" style="--d:.1s"><div>
-      Left: what an agent produces when it trusts what it already knows. Right: what it produces when
-      the evidence was read first. Same question, same model, one of them you can check.
+      Left: the shape of an answer written from memory, no sources and nothing to check. Right: what the
+      same question looks like when the evidence was read first. Only one of them can be audited.
     </div></p>
 
     <div class="ba">
       <div class="card before reveal" style="--d:.05s"><div>
-        <div class="card-tag"><i></i> A model, from memory</div>
+        <p class="notice">Written by hand to show the shape of an unsourced answer. It is not a
+          captured transcript. The panel on the right is real output from the command above.</p>
+        <div class="card-tag"><i></i> Illustration: a model, from memory</div>
         <p class="body">
           Playwright is generally the better choice for scraping in 2026. It is faster than Selenium,
           it has built-in auto-waiting, and its API is more modern. Selenium still has wider browser
@@ -369,14 +374,15 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
         </div>
 
         <div class="honest">
-          <b>Read with limits</b> reddit refused its own JSON endpoint (403 from a datacenter IP), so
-          it fell back to web search: titles and links, no vote counts.
+          <b>Read with limits</b> reddit refused its own JSON (403) and the public archives did not
+          answer either, so it fell back to web search: titles and links, no vote counts.
         </div>
       </div></div>
     </div>
     <p class="lede" style="margin-top:20px;font-size:13.5px;color:var(--dim-2)">
-      The right-hand card is the output of the command above, unedited. The left-hand answer is what a
-      model says with no tools, written to show the shape of the problem, not to pick on a particular model.
+      The right-hand card is the output of the command above, unedited. The left-hand answer is an
+      illustration, not a capture: it is what a model says with no tools, written to show the shape of the
+      problem, not to pick on a particular model.
     </p>
   </div>
 </section>
@@ -400,7 +406,9 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
     <div class="reveal" style="--d:.05s"><h2>Five steps, no model in the loop.</h2></div>
     <p class="lede reveal" style="--d:.1s"><div>
       Everything below is rule based and runs on your machine. Nothing is sent to a model unless you
-      bring a key for the optional re-ranker.
+      bring a key for the optional re-ranker. Measured 2026-12-15 against the twenty graded questions in
+      <a href="https://github.com/vivaanjv-lab/sourcerouter/tree/main/evals" style="border-bottom:1px solid var(--line-2)">evals/</a>:
+      20 of 20, including two questions that are unanswerable on purpose, where answering is the failure.
     </div></p>
 
     <div class="steps">
@@ -413,9 +421,9 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
       </svg>
       <div class="step-list">
         <div class="step"><h3>Classify</h3><p>A rule set decides code, troubleshoot, opinion, news, research or general.</p></div>
-        <div class="step"><h3>Route</h3><p>Two or three sources, each with the reason it was chosen. Past runs nudge the choice.</p></div>
+        <div class="step"><h3>Route</h3><p>Two or three sources, each with the reason it was chosen. Past runs nudge it, and a caller who knows where the answer lives can name the sources instead.</p></div>
         <div class="step"><h3>Read</h3><p>Free APIs. A source that fails is reported as unread, never filled in.</p></div>
-        <div class="step"><h3>Score</h3><p>0 to 1 with every point explained. Relevance caps a popular loose match at 0.30.</p></div>
+        <div class="step"><h3>Score</h3><p>0 to 1 with every point explained. Relevance caps a popular loose match at 0.30, and a result about the wrong version of the thing asked about is flagged and moved down.</p></div>
         <div class="step"><h3>Verdict</h3><p>Answerable or not, and why. E1 to En for citations. Where two sources contradict each other, both sides come back with their ids.</p></div>
       </div>
     </div>
@@ -433,10 +441,10 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
     <div class="limits">
       <div class="limit"><i>01</i><p><b>Heuristics, not understanding.</b> Relevance is term overlap. It cannot tell a real answer from a plausible one, which is why it reports confidence instead of a yes or no.</p></div>
       <div class="limit"><i>02</i><p><b>Search quality follows the keywords.</b> A short or ambiguous question returns noise, and the router says which terms it searched.</p></div>
-      <div class="limit"><i>03</i><p><b>Reddit refuses cloud IPs.</b> From a VPS or CI runner you get titles and links, not vote counts, unless you add a free Reddit script app.</p></div>
+      <div class="limit"><i>03</i><p><b>Reddit refuses cloud IPs.</b> From a VPS or CI runner the JSON is 403 and the public archives often are too, so you get titles and links, not vote counts, unless a route answers or you add a free Reddit script app.</p></div>
       <div class="limit"><i>04</i><p><b>GitHub search is rate limited without a token.</b> Ten requests a minute, and one question spends two.</p></div>
       <div class="limit"><i>05</i><p><b>No model inside.</b> It returns evidence and the shape of the answer, not prose. The answer belongs where you can read it in your own words.</p></div>
-      <div class="limit"><i>06</i><p><b>X, LinkedIn and Instagram are off by default.</b> They need your own saved session and they are fragile, so they are not the value here.</p></div>
+      <div class="limit"><i>06</i><p><b>X is thin and LinkedIn and Instagram are frozen.</b> No free unauthenticated X search exists, so X arrives through a web index with no author and no replies, and the session-based readers were not worth the fragility.</p></div>
     </div>
   </div>
 </section>
@@ -520,7 +528,7 @@ const SOURCES = [
    'Threads where people who shipped the thing disagree in detail. Score and comment count both count, and the Algolia API needs no key.',
    'free','nothing to set up'],
   ['04','Reddit','real usage experience','app optional',
-   'Where the workarounds live. It reads Reddit\u2019s own JSON; when Reddit refuses a datacenter IP it falls back to web search and says so in the output.',
+   'Where the workarounds live. Four routes in order: the official API if you add a free app, Reddit\u2019s own JSON, the public archives (PullPush, Arctic Shift), then a web search restricted to reddit.com. The output names the route that served.',
    'free','a free script app adds vote counts and comments'],
   ['05','YouTube','walkthroughs, end to end','yt-dlp optional',
    'Someone demonstrating the failure and the fix on screen. Reads the search page and the watch page, no key and no browser.',
@@ -528,9 +536,9 @@ const SOURCES = [
   ['06','Web','primary announcements, docs','Tavily optional',
    'The company blog post, the changelog, the docs page. Best effort through DuckDuckGo HTML, and it says when that was throttled.',
    'free','a free Tavily key makes it reliable'],
-  ['07','X \u00b7 LinkedIn \u00b7 Instagram','opt-in, your own session','off by default',
-   'Builders post first here. Also the three most fragile readers in the tool, which is why they stay off unless you ask for them.',
-   'off','needs your saved session, capped at 15 page loads a day per site'],
+  ['07','X \u00b7 LinkedIn \u00b7 Instagram','thin, and frozen','opt-in only',
+   'No free unauthenticated X search exists, so by default X comes back through a web index restricted to x.com and every result is labelled thin coverage: no author, no replies. LinkedIn and Instagram saved items need your own session and are frozen, because the fragility was never worth the signal.',
+   'opt-in','needs your saved session, capped at 15 page loads a day per site'],
 ];
 const rows = document.getElementById('rows');
 SOURCES.forEach(([n, name, role, cost, p1, need, p2]) => {
