@@ -1,6 +1,6 @@
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
-from . import router, trust, memory, rerank
+from . import router, trust, memory, rerank, evidence
 from .trust import keywords
 from .readers import READERS
 
@@ -55,18 +55,21 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
     rerank_note = ""
     if rerank.enabled():
         items, rerank_note = rerank.rerank(question, items[:15])
+    shown = evidence.assign_ids(items[:top])
     return {
         "question": question,
         "question_type": qtype,
         "routing": [{"source": s, "why": w} for s, w in plan],
         "fallback_sources_added": used_fallback,
-        "evidence": [i.to_dict() for i in items[:top]],
-        "cross_check": trust.cross_check(items),
+        "verdict": evidence.verdict(shown, errors, skipped),
+        "citation_instructions": evidence.HOW_TO_ANSWER,
+        "evidence": [evidence.record(i) for i in shown],
+        "cross_check": trust.cross_check(shown),
         "could_not_read": errors,
         "skipped": skipped,
         "notes": notes,
         "rerank": rerank_note or "off (no SOURCEROUTER_LLM_KEY)",
-        "note": "Trust scores are heuristics (0-1) with reasons in trust_notes. Verify before acting on anything important.",
+        "note": "Trust scores are heuristics (0-1) with reasons in trust_reason. Verify before acting on anything important.",
     }
 
 
@@ -79,15 +82,23 @@ def _why(notes: list, limit: int = 4) -> list:
 
 
 def render_markdown(res: dict) -> str:
-    L = [f"# {res['question']}", f"Type: **{res['question_type']}**", "", "## Routing"]
+    v = res.get("verdict") or {}
+    L = [f"# {res['question']}", f"Type: **{res['question_type']}**", ""]
+    L.append(f"**Can this be answered from what was read?** "
+             f"{'yes' if v.get('answerable') else 'no'} (confidence {v.get('confidence', 'none')}): {v.get('reason', '')}")
+    L += ["", "## How to answer"]
+    L += [res.get("citation_instructions") or evidence.HOW_TO_ANSWER]
+    L += ["", "## Routing"]
     for r in res["routing"]:
         L.append(f"- {r['source']}: {r['why']}")
     if res["fallback_sources_added"]:
         L.append(f"- fallback added: {', '.join(res['fallback_sources_added'])}")
     L += ["", "## Evidence (highest trust first)"]
-    for i, e in enumerate(res["evidence"], 1):
-        L.append(f"{i}. [{e['source']}] {e['title']} (trust {e['trust']:.2f})\n   {e['url']}\n"
-                 f"   why: {'; '.join(_why(e['trust_notes']))}")
+    for e in res["evidence"]:
+        flags = f" [{' '.join(e['flags'])}]" if e.get("flags") else ""
+        L.append(f"- **{e['id']}** [{e['source']}] {e['title']} (trust {e['trust']:.2f}){flags}\n"
+                 f"  {e['url']}\n"
+                 f"  why: {'; '.join(_why(e['trust_notes']))}")
     cc = res["cross_check"]
     L += ["", "## Cross-check", f"Sources: {', '.join(cc['sources_used']) or 'none'}"]
     L += [f"- {n}" for n in cc["notes"]]

@@ -16,6 +16,12 @@ class Item:
     extra: dict = field(default_factory=dict)
     trust: float = 0.0
     trust_notes: list = field(default_factory=list)
+    # citation fields, filled by evidence.assign_ids and trust.score_item: the id a calling model
+    # cites, the question terms this item actually matched, and any version/date flags on it.
+    id: str = ""
+    matched: list = field(default_factory=list)
+    versions: dict = field(default_factory=dict)
+    flags: list = field(default_factory=list)
 
     def to_dict(self):
         d = asdict(self)

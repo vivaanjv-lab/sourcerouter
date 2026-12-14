@@ -13,7 +13,8 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 3. **Read** with free APIs. Sources that fail or need keys are reported as "couldn't read" / "skipped", never guessed.
 4. **Score trust** 0-1 with visible reasons: community score (log-scaled), recency, repo health, accepted answers, first-hand language, evidence links, hype/promo penalty, relevance. Relevance is measured against the terms the question keeps, and a result covering less than half of them is capped at 0.30 however popular it is, so a loose match cannot rank like an answer. The cap is written into the item's reasons, not hidden.
 5. **Cross-check**: shows sources for and against when they disagree, and warns when only one source type answered.
-6. **Test** (optional): clone a repo and run a command in Docker with no network.
+6. **Answer, or say it cannot be answered**: every result comes back with a stable id (`E1`, `E2`...), its source, title, url, the terms it matched and the reason for its score, so the calling model can write the answer with citations. A `verdict` says whether the evidence answers the question at all, so "nothing answers this" is a value, not an empty list.
+7. **Test** (optional): clone a repo and run a command in Docker with no network.
 
 ## Sources (v0.1)
 
@@ -103,10 +104,45 @@ own; there is no `python -m sourcerouter.verify` module. Measured 2026-12-15 on 
 checks, all pass, about 12 s.
 
 ## Tools exposed
-- `research(question, sources?)` -> markdown evidence report
+- `research(question, sources?)` -> evidence report with citable ids, a verdict, and a markdown scaffold for the answer
 - `read_source(url)` -> the actual content behind a result (HN thread + top comments, GitHub README/issue thread, Stack Overflow question + best answers, or page text). Refuses private/local addresses; output is untrusted text.
 - `route_question(question)` -> which sources and why, no network
 - `test_repo(repo_url, command, timeout?)` -> sandboxed run of a repo's code before you trust it (see Sandbox below)
+
+## Cited answers (the tool returns evidence, not prose)
+
+There is no model inside sourcerouter, so it cannot write the answer itself, and it should not: the
+answer belongs where the user can read it in their own words. What it returns instead is everything a
+sentence with a citation needs.
+
+```
+research(question) -> {
+  "verdict": {"answerable": true, "confidence": "high", "reason": "3 of 8 results cover the question (from github, stackoverflow)",
+              "best_id": "E1", "unread": []},
+  "evidence": [{"id": "E1", "cite": "[E1]", "source": "github", "title": ..., "url": ...,
+                "matched_terms": ["sandbox", "Playwright", "Docker"], "trust": 0.52,
+                "trust_reason": ["+0.05 relevance (66% of the question's terms, ...)"],
+                "published": "2026-11-30", "flags": []}],
+  "citation_instructions": "...",
+  ...
+}
+```
+
+`SKILL.md` tells the calling model to answer from those ids, to link the url of the item it cites, and
+to say plainly when `verdict.answerable` is false rather than answering from memory. The markdown output
+carries the same ids, so a model that read the markdown can cite the JSON.
+
+The three verdicts are distinguishable on purpose:
+
+| verdict | means |
+|---|---|
+| `answerable: false`, `confidence: none` | nothing came back, and the reason names what could not be read or matched |
+| `answerable: false`, `confidence: low` | results came back but none covers the question's terms; they are context, not an answer |
+| `answerable: true`, `moderate` / `high` | at least one result is actually about the question; `moderate` means one source type only |
+
+The verdict is a heuristic on the same term coverage that gates the trust score. It cannot tell a real
+answer from a plausible one, which is why `confidence` is reported rather than a yes/no alone.
+
 
 ## Logged-in sources (X, LinkedIn, Instagram saved) - optional, off by default
 ```bash

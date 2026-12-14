@@ -125,6 +125,7 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
     if qt:
         coverage, in_title, matched = _coverage(qt, it.title, it.text)
         it.extra['overlap'] = round(coverage, 2)
+        it.matched = list(matched)
         r = 0.30 * coverage - 0.15
         s += r
         notes.append(f"{r:+.2f} relevance ({coverage:.0%} of the question's terms"
