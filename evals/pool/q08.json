@@ -1,0 +1,192 @@
+{
+ "id": "q08",
+ "question": "SQLite vs Postgres for a small side project",
+ "captured_at": "2026-12-15T18:54:48Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "Looking for beginner project ideas that show off postgres skills",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/8reisj/looking_for_beginner_project_ideas_that_show_off/",
+   "text": "Jun 15, 2018\u00a0\u00b7 This might sound silly but I just have the hardest time coming up with ideas for projects! I have used postgres as my \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Hosted database with a free tier for small projects?",
+   "url": "https://www.reddit.com/r/webdev/comments/18ave2y/hosted_database_with_a_free_tier_for_small/",
+   "text": "SQLite databases are just a file on the filesystem. Using AWS's free tier as an example, you'd just have a file called something like \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "webdev",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Porting SQLite code to Postgres : r/PostgreSQL",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/w1o1q/porting_sqlite_code_to_postgres/",
+   "text": "Jul 4, 2012\u00a0\u00b7 I found that a very interesting read. My day job is a SQL Server database analyst, but a side project I'm working on is an \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Using SQLite for Side Projects | Your Experience",
+   "url": "https://www.reddit.com/r/learnprogramming/comments/123gg5h/using_sqlite_for_side_projects_your_experience/",
+   "text": "Mar 27, 2023\u00a0\u00b7 Using SQLite for Side Projects | Your Experience Hello! I am learning rust and am working with axum to build a web \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "learnprogramming",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "I want to try SQLite for my project that is currently using Postgres ...",
+   "url": "https://www.reddit.com/r/webdev/comments/1cnaas3/i_want_to_try_sqlite_for_my_project_that_is/",
+   "text": "Dates in SQLite are just TEXT data types, but you can still use built-in functions to cast into logical dates when say sorting a column \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "webdev",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Postgres DB for a few side projects : r/SideProject",
+   "url": "https://www.reddit.com/r/SideProject/comments/1dh2ojy/postgres_db_for_a_few_side_projects/",
+   "text": "Jun 16, 2024\u00a0\u00b7 Postgres DB for a few side projects I am a front end dev slowly working my way towards full stack. To do this, I have \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "SideProject",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Vaultbase \u2013 a self-hosted back end in a single binary",
+   "url": "https://news.ycombinator.com/item?id=50448562",
+   "text": "One binary to run and you have a full backend at your fingertips: a database with a REST API, sign-in, realtime, files, server-side hooks and jobs, on SQLite or Postgres. It's MIT licensed.\nYou can try the demo at  https:&#x2F;&#x2F;demo.vaultbase.sh  (the login is filled in, and it resets every hour).\nI built it to ship fast. I always tend to write the same logic for any new project, whether it's a side project or a small to medium project for a client. I wanted something my friends and I could work with fast, try new things with, and that's easy to use. Then it became something I really wanted to work on and make as complete as I can for any type of backend.\nAs of writing this post it has 80 releases since May this year and is backed by more than 2,800 tests. I also run security reviews with Claude and fix what they find. It hasn't had an outside audit yet.\nIt was built with the help of Claude, from the codebase to the documentation and fact-checking it against the code. Claude helped speed up the pace, find bugs, and write tests.\nVaultbase is pre-1.0, so expect some bugs and issues here and there. I'm working hard to fix each and every one of them.\nThank you for taking the time to read this. I'd really appreciate any feedback, even if you didn't like Vaultbase. The demo is yours to try, and it's two commands to run locally.",
+   "author": "khalidsheet",
+   "created_ts": 1794359255,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/vaultbase-sh/vaultbase"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Deeb \u2013 a lightweight embedded JSON database written in Rust",
+   "url": "https://news.ycombinator.com/item?id=44637301",
+   "text": "I\u2019ve been working on Deeb \u2014 a tiny embedded database that stores your data as JSON files and behaves like an ACID-ish transactional database. It\u2019s written in Rust and designed for small apps, side projects, experiments, or dev tools where spinning up Postgres or Mongo is overkill. It\u2019s inspired by the flexibility of MongoDB and the simplicity of SQLite, but stores everything in plain JSON. That means you can open, inspect, and edit your data manually \u2014 or use the API to query and mutate it with transactions, associations, and nested queries. I just launched a new docs site and opened up a Discord community for discussion&#x2F;feedback. Some of the early use cases people have shown interest in:\n \u2022 Local-first apps\n \u2022 Simple tooling dashboards\n \u2022 Quick mock APIs\n \u2022 Portable experiment storage\n \u2022 Drop-in database for internal dev tools If you want to see how it works, the code is here:  https:&#x2F;&#x2F;github.com&#x2F;The-Devoyage&#x2F;deeb  Would love to hear your thoughts \u2014 critiques welcome. Always looking to make this thing sharper.",
+   "author": "nickisyourfan",
+   "created_ts": 1753116248,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://www.deebkit.com"
+   }
+  },
+  {
+   "source": "web",
+   "title": "SQLite vs Postgres for a Side Project That Might Grow",
+   "url": "https://aheadkit.hashnode.dev/sqlite-vs-postgres-for-a-side-project-that-might-grow",
+   "text": "Every side project starts the same way: one developer, one server, a database that just needs to work. The choice between SQLite and Postgres feels like it should matter a lot, and the internet will happily argue about it for hours. The honest answer is that it matters less than the arguments suggest \u2014 but the differences are real, and they show up at specific moments, not gradually.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "SQLite for Side Projects: Why You Don't Always Need Postgres",
+   "url": "https://stephencollinstech.substack.com/p/sqlite-for-side-projects-why-you",
+   "text": "Postgres requires setting up a server, managing users, handling connections, and tuning configurations. SQLite, on the other hand, is a single file\u2014literally just a .sqlite database file that your app reads and writes to. With SQLite: No database server setup required No need for separate database hosting Everything lives within a single file This makes SQLite perfect for small-scale tools ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "SQLite vs PostgreSQL for Small Projects: When to Use Which",
+   "url": "https://chasebot.online/blog/sqlite-vs-postgresql-small-projects/",
+   "text": "I've spent the last five years building small projects that started simple and ended up needing serious database muscle. The SQLite vs PostgreSQL decision isn't academic\u2014it's the difference between shipping fast today and refactoring in panic mode six months from now. SQLite is a file-based relational database that lives on your machine.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "PostgreSQL vs SQLite for Side Projects \u2014 Here's My Honest Take",
+   "url": "https://www.anuragnandi.com/blog/postgresql-vs-sqlite-for-side-projects",
+   "text": "After building dozens of side projects with both databases, here's my honest take on when to use SQLite and when to reach for PostgreSQL. No benchmarks, no marketing claims.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "SQLite vs Postgres: Which Database Should a Small App Use?",
+   "url": "https://mojolayers.com/blog/sqlite-vs-postgres-small-app/",
+   "text": "SQLite or Postgres for your small app or SaaS? How each handles concurrent writes, backups, hosting and migrations, plus SQLite settings for production.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "SQLite vs PostgreSQL: Which Database Fits Your Project",
+   "url": "https://techdrifting.com/articles/sqlite-vs-postgresql-which-database-fits-your-project",
+   "text": "The real question behind SQLite vs PostgreSQL isn't how big your app will get. It's whether more than one process ever needs to write to your database at the same moment. SQLite serializes every write through a single lock, while PostgreSQL uses multiversion concurrency control (MVCC) so writers and readers rarely block each other, according to PostgreSQL's own documentation. Get that one ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

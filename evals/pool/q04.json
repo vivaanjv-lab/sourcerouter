@@ -1,0 +1,331 @@
+{
+ "id": "q04",
+ "question": "pandas SettingWithCopyWarning how do I fix it",
+ "captured_at": "2026-12-15T18:54:39Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "justmarkham/pandas-videos",
+   "url": "https://github.com/justmarkham/pandas-videos",
+   "text": "Jupyter notebook and datasets from the pandas video series",
+   "author": "justmarkham",
+   "created_ts": 1459445981,
+   "score": 2266,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 2266,
+    "pushed_ts": 1709666931,
+    "archived": false,
+    "license": null,
+    "language": "Jupyter Notebook"
+   }
+  },
+  {
+   "source": "github",
+   "title": "chiphuyen/just-pandas-things",
+   "url": "https://github.com/chiphuyen/just-pandas-things",
+   "text": "An ongoing list of pandas quirks",
+   "author": "chiphuyen",
+   "created_ts": 1593392706,
+   "score": 1002,
+   "comments": 4,
+   "extra": {
+    "kind": "repo",
+    "stars": 1002,
+    "pushed_ts": 1683555574,
+    "archived": false,
+    "license": null,
+    "language": "Jupyter Notebook"
+   }
+  },
+  {
+   "source": "github",
+   "title": "tdpetrou/Minimally-Sufficient-Pandas",
+   "url": "https://github.com/tdpetrou/Minimally-Sufficient-Pandas",
+   "text": "There are always multiple ways to complete a task in Pandas. A minimal subset of the library is sufficient for almost everything.",
+   "author": "tdpetrou",
+   "created_ts": 1547837758,
+   "score": 90,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 90,
+    "pushed_ts": 1655934966,
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "language": "Jupyter Notebook"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Coldsp33d/stackoverflow-pandas-canonicals",
+   "url": "https://github.com/Coldsp33d/stackoverflow-pandas-canonicals",
+   "text": "A directory listing of all my pandas canonicals on Stack Overflow to date.",
+   "author": "Coldsp33d",
+   "created_ts": 1548323645,
+   "score": 172,
+   "comments": 1,
+   "extra": {
+    "kind": "repo",
+    "stars": 172,
+    "pushed_ts": 1608548562,
+    "archived": false,
+    "license": null,
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "maxkram/Learning_Pandas_russian_translation",
+   "url": "https://github.com/maxkram/Learning_Pandas_russian_translation",
+   "text": "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u0435, \u0434\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u043e\u0435 \u0438\u0437\u0434\u0430\u043d\u0438\u0435 \u043a\u043d\u0438\u0433\u0438 \u041c\u0430\u0439\u043a\u043b\u0430 \u0425\u0435\u0439\u0434\u0442\u0430 Learning Pandas",
+   "author": "maxkram",
+   "created_ts": 1539568489,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 0,
+    "pushed_ts": 1537691309,
+    "archived": false,
+    "license": null,
+    "language": "Jupyter Notebook"
+   }
+  },
+  {
+   "source": "github",
+   "title": "dorogov/Learning_Pandas_russian_translation",
+   "url": "https://github.com/dorogov/Learning_Pandas_russian_translation",
+   "text": "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f \u0440\u0443\u0441\u0441\u043a\u043e\u0433\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u043a\u043d\u0438\u0433\u0438 \u041c\u0430\u0439\u043a\u043b\u0430 \u0425\u0435\u0439\u0434\u0442\u0430 Learning Pandas",
+   "author": "dorogov",
+   "created_ts": 1542659400,
+   "score": 4,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 4,
+    "pushed_ts": 1542573699,
+    "archived": false,
+    "license": null,
+    "language": "Jupyter Notebook"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Tutorials use deprecated pandas setting",
+   "url": "https://github.com/predictive-clinical-neuroscience/PCNtoolkit/issues/697",
+   "text": "**Describe the bug**\nThe first code cell of 12 tutorial notebooks sets **pd.options.mode.chained_assignment = None**\n\nOn pandas 3 this option no longer does anything (pandas 3 removed the\nSettingWithCopyWarning it controlled), and setting it prints a\nPandas4Warning. pandas says the option will be removed in pandas 4.0,\nso this line will then raise an error in the first cell of each tutorial.\n\nAffected notebooks in 'examples/':\n00, 02, 03, 04, 05, 06, 07, 08, 10, 11, 12, 15.\n\n**To Reproduce**\nRun the imports cell of `examples/00_getting_started.ipynb` with pandas 3.x.\nThe output shows:\n\nPandas4",
+   "author": "thejashveeb55-sudo",
+   "created_ts": 1797268503,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Pandas Issues SettingWithCopyWarning",
+   "url": "https://github.com/junxnone/xwiki/issues/185",
+   "text": "# SettingWithCopyWarning \n\n\n## Error Log\n```\nSettingWithCopyWarning: A value is trying to be set on a copy of a slice from a DataFrame\n```\n- \u64cd\u4f5c\u53ef\u80fd\u6ca1\u6709\u6309\u9884\u671f\u8fd0\u884c\uff0c\u9700\u8981\u68c0\u67e5\u7ed3\u679c\u4ee5\u786e\u4fdd\u6ca1\u6709\u51fa\u9519\u3002\n\n## Reproduce\n```python\ndf = pd.DataFrame({'a': [1, 2, 3], 'b': [4, 5, 6]})\nsub = df[df.a > 1]      # \u53ef\u80fd\u662f\u526f\u672c\uff0c\u4e5f\u53ef\u80fd\u662f\u89c6\u56fe\nsub['b'] = 0            # \u89e6\u53d1 SettingWithCopyWarning\uff0cdf \u4e0d\u4f1a\u88ab\u4fee\u6539\n```\n- \u94fe\u5f0f\u8d4b\u503c `df[df.a > 1]['b'] = 0` \u540c\u6837\u4f1a\u89e6\u53d1\uff0c\u4e14**\u4e0d\u4f1a**\u4fee\u6539 `df`\n\n## Solution\n- \u5982\u679c\u8981\u66f4\u6539\u539f\u59cb\u6570\u636e\uff0c\u4f7f\u7528\u5355\u4e00\u8d4b\u503c\u64cd\u4f5c\uff08loc\uff09\n```python\ndf.loc[df.a > 1, 'b'] = 0\n```\n- \u5982\u679c\u60f3\u8981\u4e00\u4e2a\u526f\u672c\uff0c\u786e\u4fdd\u5f3a\u5236\u8ba9 Pandas \u521b\u5efa\u526f\u672c `.copy()`\n```python\nsub = df[df.a > 1].copy()\nsub['b'] = 0\n```\n- \u5173\u95ed\u8b66\u544a\u7684\u8bbe\u7f6e\u65b9\u6cd5\uff08\u4e0d\u63a8\u8350\uff0c\u53ea\u662f\u9690\u85cf\u95ee\u9898\uff09: `pd.",
+   "author": "junxnone",
+   "created_ts": 1565778811,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "import obsplus sets pandas' chained_assignment option globally",
+   "url": "https://github.com/niosh-mining/obsplus/issues/310",
+   "text": "**Description**\n`import obsplus` changes global pandas state: `obsplus/__init__.py` runs `pd.options.mode.chained_assignment = None`, which silences `SettingWithCopyWarning` for every library and user script in the process, not only obsplus. A library should not change global pandas options on import (the comment next to the line says \"consider not doing this\").\n\n**To Reproduce**\n```python\nimport pandas as pd\n\nbefore = pd.get_option(\"mode.chained_assignment\")\nimport obsplus\nprint(before, \"->\", pd.get_option(\"mode.chained_assignment\"))\n```\n```\nwarn -> None\n```\nThis is the only option that chang",
+   "author": "d-chambers",
+   "created_ts": 1797181150,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "cast_dtypes modifies its input when inplace is False",
+   "url": "https://github.com/niosh-mining/obsplus/issues/311",
+   "text": "**Description**\n`obsplus.utils.pd.cast_dtypes` modifies its input when `inplace=False` (the default). The copy condition is inverted: `df = df if not inplace else df.copy()` copies only when `inplace=True`. With a string column, `df[col] = df[col].fillna(\"\")` then writes into the caller's DataFrame. On pandas < 3 this is also one of the places that raise `SettingWithCopyWarning` when the input is a slice, which `import obsplus` currently hides (#310).\n\n**To Reproduce**\n```python\nimport numpy as np\nimport pandas as pd\nfrom obsplus.utils.pd import cast_dtypes\n\ndf = pd.DataFrame({\"name\": [\"a\", np",
+   "author": "d-chambers",
+   "created_ts": 1797181510,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How to deal with SettingWithCopyWarning in Pandas",
+   "url": "https://stackoverflow.com/questions/20625582/how-to-deal-with-settingwithcopywarning-in-pandas",
+   "text": " I just upgraded my Pandas from 0.11 to 0.13.0rc1. Now, the application is popping out many new warnings. One of them like this: \n  E:\\FinReporter\\FM_EXT.py:449: SettingWithCopyWarning: A value is trying to be set on a copy of a slice from a DataFrame.\nTry using .loc[row_index,col_indexer] = value instead\n  quote_df['TVol']   = quote_df['TVol']/TVOL_SCALE\n  \n What exactly does it mean?  Do I need to change something? \n How should I suspend the warning if I insist on using  quote_df['TVol']   = quote_df['TVol']/TVOL_SCALE ? \n The function that gives warnings \n  def _decode_stock_quote(list_of_1",
+   "author": "bigbug",
+   "created_ts": 1387252082,
+   "score": 1495,
+   "comments": 27,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pandas",
+     "dataframe",
+     "chained-assignment",
+     "pandas-settingwithcopy-warning"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Pandas: SettingWithCopyWarning:",
+   "url": "https://stackoverflow.com/questions/45170312/pandas-settingwithcopywarning",
+   "text": " I tried the following code to convert a column to \"date\": \n\n  df.['DATE'] =  pd.to_datetime(df['DATE'])\n  \n\n or \n\n  df.DATE =  pd.to_datetime(df.DATE)\n  \n\n but I get the following error: \n\n \n   /Users/xyz/anaconda3/envs/sensor/lib/python3.6/site-packages/pandas/core/indexing.py:517:\n  SettingWithCopyWarning:  A value is trying to be set on a copy of a\n  slice from a DataFrame. Try using .loc[row_indexer,col_indexer] =\n  value instead \n  \n   See the caveats in the documentation:\n   http://pandas.pydata.org/pandas-docs/stable/indexing.html#indexing-view-versus-copy \n  self.obj[item] = s \n \n\n I ",
+   "author": "salhin",
+   "created_ts": 1500389737,
+   "score": 6,
+   "comments": 2,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pandas"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Pandas SettingWithCopyWarning",
+   "url": "https://stackoverflow.com/questions/26724378/pandas-settingwithcopywarning",
+   "text": " Python 3.4 and Pandas 0.15.0 \n\n df is a dataframe and col1 is a column. With the code below, I'm checking for the presence of the value 10 and replacing such values with 1000.  \n\n  df.col1[df.col1 == 10] = 1000\n  \n\n Here's another example. This time, I'm changing values in col2 based on index. \n\n  df.col2[df.index == 151] = 500\n  \n\n Both these produce the warning below: \n\n  -c:1: SettingWithCopyWarning: \nA value is trying to be set on a copy of a slice from a DataFrame\n\nSee the the caveats in the documentation: http://pandas.pydata.org/pandas-docs/stable/indexing.html#indexing-view-versus-cop",
+   "author": "ba_ul",
+   "created_ts": 1415053400,
+   "score": 25,
+   "comments": 2,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pandas",
+     "warnings",
+     "chained-assignment"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Yet another Pandas SettingWithCopyWarning question",
+   "url": "https://stackoverflow.com/questions/55539868/yet-another-pandas-settingwithcopywarning-question",
+   "text": " Yes this question has been asked many times! No, I have still not been able to figure out how to run this boolean filter without generating the Pandas SettingWithCopyWarning warning. \n\n  for x in range(len(df_A)):\n    df_C = df_A.loc[(df_A['age'] &gt;= df_B['age_limits'].iloc[x][0]) &amp;\n                    (df_A['age'] &lt;= df_B['age_limits'].iloc[x][1])]\n\n    df_D['count'].iloc[x] = len(df_C) # triggers warning\n  \n\n I've tried: \n\n \n Copying df_A and df_B in every possible place \n Using a mask \n Using a query \n \n\n I know I can suppress the warning, but I don't want to do that. \n\n What am I",
+   "author": "cs_stackX",
+   "created_ts": 1554481938,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python-3.x",
+     "pandas"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "understanding pandas slicing copy SettingWithCopyWarning:",
+   "url": "https://stackoverflow.com/questions/75702593/understanding-pandas-slicing-copy-settingwithcopywarning",
+   "text": " I try to understand how pandas works on slicing and copy, when I try to run the code below, it appears 'SettingWithCopyWarning'. How to account for this ? \n There are references here ( Understanding Pandas SettingWithCopyWarning ) but I still don't understand how it works, any other references? \n  test1 = pd.DataFrame(index = [1,2,3,4,5])\ntest1['a'] = [11,12,13,14,15]\ntest1['b'] = ''\ntest1['b'].iloc[0] = test1['a'].iloc[0]\ntest1\n  \n",
+   "author": "stvlam22",
+   "created_ts": 1678505073,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "pandas",
+     "dataframe",
+     "copy",
+     "slice"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Pandas SettingWithCopyWarning with np.where",
+   "url": "https://stackoverflow.com/questions/72263192/pandas-settingwithcopywarning-with-np-where",
+   "text": " I have a pandas data frame that has a column containing a bunch of correlations (all float values). I'm trying to create another column to categorise these correlations into three distinct categories (high/medium/low). I do this using np.where: \n  df['Category'] = np.where(df['Correlation'] &gt;= 0.5, 'high', \n                                   np.where(data['Correlation'] &gt;= 0.3, 'medium','low'))\n  \n When I try doing this, I always get the  SettingWithCopyWarning  (it seems to work though). I have read up on the difference between copies and views, and even seen recommendations to use .wh",
+   "author": "soph",
+   "created_ts": 1652721643,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pandas",
+     "dataframe",
+     "numpy"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Understanding SettingwithCopyWarning in pandas",
+   "url": "https://news.ycombinator.com/item?id=14875388",
+   "text": "",
+   "author": "skadamat",
+   "created_ts": 1501258851,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://www.dataquest.io/blog/settingwithcopywarning/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Understanding SettingwithCopyWarning in pandas",
+   "url": "https://news.ycombinator.com/item?id=14705320",
+   "text": "",
+   "author": "skadamat",
+   "created_ts": 1499282207,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://www.dataquest.io/blog/settingwithcopywarning/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "SettingWithCopyWarning in Pandas: Views vs. Copies",
+   "url": "https://news.ycombinator.com/item?id=23477413",
+   "text": "",
+   "author": "endlesstrax",
+   "created_ts": 1591799655,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://realpython.com/pandas-settingwithcopywarning/"
+   }
+  }
+ ]
+}

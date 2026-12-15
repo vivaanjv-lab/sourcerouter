@@ -1,0 +1,232 @@
+{
+ "id": "q15",
+ "question": "git rebase vs merge",
+ "captured_at": "2026-12-15T18:55:10Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "Git Merge vs Git Rebase : r/programming",
+   "url": "https://www.reddit.com/r/programming/comments/11hoxkw/git_merge_vs_git_rebase/",
+   "text": "100 votes, 73 comments. I've been using git rebase and wanted to share and compare what I know.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "programming",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "When to use rebase vs merge? : r/git",
+   "url": "https://www.reddit.com/r/git/comments/e1628r/when_to_use_rebase_vs_merge/",
+   "text": "To use rebase or merge is an opinionated question. Some workflows use merge because it will separate all the work done (all commits) for a feature from commits related to other features (a merge may result in an additional \"merge commit\").",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "git",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Linus on git rebase and merge (2009)",
+   "url": "https://news.ycombinator.com/item?id=6125838",
+   "text": "",
+   "author": "Brajeshwar",
+   "created_ts": 1375171963,
+   "score": 226,
+   "comments": 52,
+   "extra": {
+    "external": "http://www.mail-archive.com/dri-devel@lists.sourceforge.net/msg39091.html"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Git merge vs git rebase: avoiding rebase hell",
+   "url": "https://news.ycombinator.com/item?id=776098",
+   "text": "Thorough explanation of the difference between a merge and a rebase along with some nice diagrams.",
+   "author": "jtms",
+   "created_ts": 1250799765,
+   "score": 13,
+   "comments": 0,
+   "extra": {
+    "external": "http://jarrodspillers.com/articles/git-merge-vs-git-rebase-avoiding-rebase-hell"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Git-imerge - incremental merge and rebase for git",
+   "url": "https://news.ycombinator.com/item?id=6040773",
+   "text": "",
+   "author": "albertzeyer",
+   "created_ts": 1373806689,
+   "score": 9,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/mhagger/git-imerge"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: Git Rebase and Merge or Squash and Merge?",
+   "url": "https://news.ycombinator.com/item?id=43716683",
+   "text": "I'd like to know what's your preferred way of merging branches and PRs&#x2F;MRs.",
+   "author": "floriangosse",
+   "created_ts": 1744897229,
+   "score": 7,
+   "comments": 6,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "There Is No \u201cRight\u201d Way: Git Rebase vs. Merge",
+   "url": "https://news.ycombinator.com/item?id=21700699",
+   "text": "",
+   "author": "fagnerbrack",
+   "created_ts": 1575450254,
+   "score": 6,
+   "comments": 0,
+   "extra": {
+    "external": "https://dev.to/molly_struve/there-is-no-right-way-git-rebase-vs-merge-2hc5"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Rebase v Merge in Git",
+   "url": "https://news.ycombinator.com/item?id=464754",
+   "text": "",
+   "author": "mhartl",
+   "created_ts": 1233698068,
+   "score": 4,
+   "comments": 0,
+   "extra": {
+    "external": "http://gitguru.com/2009/02/03/rebase-v-merge-in-git/\r\n"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Linus on git rebase and merge (2009)",
+   "url": "https://news.ycombinator.com/item?id=6139441",
+   "text": "yeah, history rewriting is something i've never needed - but then i've never had problems branching and merging which i've heard can be 'nightmarish'. i don't think it is, suck it up and get on with it and it takes 2 minutes it just looks scary up front, even before dvcs. fyi i use git at work... it is 'okay', but it has not solved any problems for me over, e.g. svn with a bunch of scripts.",
+   "author": "jheriko",
+   "created_ts": 1375353357,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Linus on git rebase and merge (2009)",
+   "url": "https://news.ycombinator.com/item?id=6139123",
+   "text": "How this applies if I want to share my branch to accept changes from other developers (think pair programming, handovers of half-done features, ...)?",
+   "author": "frosas",
+   "created_ts": 1375343066,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Linus on git rebase and merge (2009)",
+   "url": "https://news.ycombinator.com/item?id=6133634",
+   "text": "The distributed nature of the Linux kernel is exactly where imposing some structure on how patches are distributed would make sense to me. Linus resisted doing anything but deal with emailed patches for a really long time until he was called out on it. His reasoning was that he can keep up with it and keep everything straight, and the argument against him was that others couldn't. I know that keeping a clean history is very important, but keeping all the patches straight IMHO is even more important and git is exactly the tool for that job. Email is the wrong tool for that job aside from some very occasional \"check this out, am I being stupid here?\" type things. Then again, I am not a kernel developer and have no idea what I am talking about. All I can contribute is that on small-ish projects (up to 10 people on a team), using git differently makes everyone's lives easier at the cost of the history looking slightly worse.",
+   "author": "IgorPartola",
+   "created_ts": 1375278883,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Linus on git rebase and merge (2009)",
+   "url": "https://news.ycombinator.com/item?id=6131673",
+   "text": "Hey, I am a git lover. I am trying to say it is straight on your face to keep you cultured. Looks like it sounds different if I read it now.",
+   "author": "vadivlkumar",
+   "created_ts": 1375239887,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Merging vs. Rebasing | Atlassian Git Tutorial",
+   "url": "https://www.atlassian.com/git/tutorials/merging-vs-rebasing",
+   "text": "Learn how to use git rebase and git merge commands to integrate changes from one branch into another. Compare the benefits and drawbacks of each option and follow the golden rule of rebasing.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Git Rebase - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/git/rebasing-of-branches-in-git/",
+   "text": "Git rebase is a Git operation that integrates changes by replaying commits from one branch on top of another branch. It helps maintain a clean, linear commit history without creating an additional merge commit. Reapplies feature branch commits on top of the latest base branch. Creates new commit hashes because rebasing rewrites commit history.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Git - Difference Between Merging and Rebasing - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/git/git-difference-between-merging-and-rebasing/",
+   "text": "When working with Git, two common strategies for integrating changes from different branches are merging and rebasing. Both techniques serve the purpose of combining code from multiple branches, but they do so in different ways. This article will help you understand the differences between merging and rebasing, and guide you on when to use each strategy. Git merge Merging is a way to combine ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Rebasing a Git merge commit - Stack Overflow",
+   "url": "https://stackoverflow.com/questions/4783599/rebasing-a-git-merge-commit",
+   "text": "There are two options here. One is to do an interactive rebase and edit the merge commit, redo the merge manually and continue the rebase. Another is to use the --rebase-merges option on git rebase, which is described as follows from the manual: By default, a rebase will simply drop merge commits from the todo list, and put the rebased commits into a single, linear branch. With --rebase-merges ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Git - Rebasing",
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+   "text": "In Git, there are two main ways to integrate changes from one branch into another: the merge and the rebase. In this section you'll learn what rebasing is, how to do it, why it's a pretty amazing tool, and in what cases you won't want to use it.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Git - git-rebase Documentation",
+   "url": "https://git-scm.com/docs/git-rebase",
+   "text": "If there is a merge conflict during this process, git rebase will stop at the first problematic commit and leave conflict markers. If this happens, you can do one of these things:",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

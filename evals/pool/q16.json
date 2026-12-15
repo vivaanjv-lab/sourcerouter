@@ -1,0 +1,371 @@
+{
+ "id": "q16",
+ "question": "kubernetes pod CrashLoopBackOff how to debug",
+ "captured_at": "2026-12-15T18:55:11Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "aylei/kubectl-debug",
+   "url": "https://github.com/aylei/kubectl-debug",
+   "text": "This repository is no longer maintained, please checkout https://github.com/JamesTGrant/kubectl-debug.",
+   "author": "aylei",
+   "created_ts": 1545049728,
+   "score": 2301,
+   "comments": 62,
+   "extra": {
+    "kind": "repo",
+    "stars": 2301,
+    "pushed_ts": 1697683977,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Go"
+   }
+  },
+  {
+   "source": "github",
+   "title": "iam-veeramalla/AI-DevOps-Kubernetes-Agent",
+   "url": "https://github.com/iam-veeramalla/AI-DevOps-Kubernetes-Agent",
+   "text": "",
+   "author": "iam-veeramalla",
+   "created_ts": 1779776542,
+   "score": 84,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 84,
+    "pushed_ts": 1779869230,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": null
+   }
+  },
+  {
+   "source": "github",
+   "title": "NotHarshhaa/kubernetes-learning-path",
+   "url": "https://github.com/NotHarshhaa/kubernetes-learning-path",
+   "text": "\ud835\ude3c \ud835\ude67\ud835\ude64\ud835\ude56\ud835\ude59\ud835\ude62\ud835\ude56\ud835\ude65 \ud835\ude69\ud835\ude64 \ud835\ude61\ud835\ude5a\ud835\ude56\ud835\ude67\ud835\ude63 \ud835\ude46\ud835\ude6a\ud835\ude57\ud835\ude5a\ud835\ude67\ud835\ude63\ud835\ude5a\ud835\ude69\ud835\ude5a\ud835\ude68 \ud835\ude5b\ud835\ude67\ud835\ude64\ud835\ude62 \ud835\ude68\ud835\ude58\ud835\ude67\ud835\ude56\ud835\ude69\ud835\ude58\ud835\ude5d (\ud835\ude3d\ud835\ude5a\ud835\ude5c\ud835\ude5e\ud835\ude63\ud835\ude63\ud835\ude5a\ud835\ude67 \ud835\ude69\ud835\ude64 \ud835\ude3c\ud835\ude59\ud835\ude6b\ud835\ude56\ud835\ude63\ud835\ude58\ud835\ude5a\ud835\ude59 \ud835\ude61\ud835\ude5a\ud835\ude6b\ud835\ude5a\ud835\ude61)",
+   "author": "NotHarshhaa",
+   "created_ts": 1694625190,
+   "score": 657,
+   "comments": 4,
+   "extra": {
+    "kind": "repo",
+    "stars": 657,
+    "pushed_ts": 1741449451,
+    "archived": false,
+    "license": null,
+    "language": null
+   }
+  },
+  {
+   "source": "github",
+   "title": "Manoj-engineer/k8squest",
+   "url": "https://github.com/Manoj-engineer/k8squest",
+   "text": "K8sQuest \u2014 A local, hands-on Kubernetes learning game with real-world troubleshooting challenges. Practice Pods, Deployments, Services, networking, storage, and debugging using kubectl on a local cluster (kind/k3d). No cloud required.",
+   "author": "Manoj-engineer",
+   "created_ts": 1765846387,
+   "score": 1528,
+   "comments": 1,
+   "extra": {
+    "kind": "repo",
+    "stars": 1528,
+    "pushed_ts": 1797184392,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Shell"
+   }
+  },
+  {
+   "source": "github",
+   "title": "theplatformlab/CKA-Certified-Kubernetes-Administrator",
+   "url": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator",
+   "text": "CKA Certification Exam Guide 2026 \u2014 study notes, practice questions, kubectl cheat sheet, exam tips, and full Kubernetes v1.35 syllabus breakdown. Covers etcd backup, RBAC, kubeadm, Gateway API, NetworkPolicy, troubleshooting, and killer.sh prep. Scored 89%.",
+   "author": "theplatformlab",
+   "created_ts": 1749025309,
+   "score": 665,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 665,
+    "pushed_ts": 1795775642,
+    "archived": false,
+    "license": "MIT",
+    "language": "Shell"
+   }
+  },
+  {
+   "source": "github",
+   "title": "techiescamp/cka-certification-guide",
+   "url": "https://github.com/techiescamp/cka-certification-guide",
+   "text": "This comprehensive CKA learning path repo equips aspiring Kubernetes administrators with all the knowledge and resources to ace the CKA exam on the first try.  Includes in-depth explanations, hands-on labs, and valuable study materials.  Pass the CKA and unlock your Kubernetes potential today!",
+   "author": "techiescamp",
+   "created_ts": 1713178836,
+   "score": 1105,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 1105,
+    "pushed_ts": 1797230441,
+    "archived": false,
+    "license": "NOASSERTION",
+    "language": "Java"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Month 5 - Kubernetes Troubleshooting",
+   "url": "https://github.com/vigneshd-tech/devops-learning/issues/99",
+   "text": "## Learning Objective\nIdentify and resolve common Kubernetes application and cluster issues.\n\n## Topics\n- [ ] Kubernetes Troubleshooting Workflow\n- [ ] Pending Pods\n- [ ] CrashLoopBackOff\n- [ ] ImagePullBackOff\n- [ ] ErrImagePull\n- [ ] OOMKilled\n- [ ] Failed Health Probes\n- [ ] Deployment Failure\n- [ ] Service Connectivity Issues\n- [ ] DNS Issues\n- [ ] Configuration Errors\n- [ ] Storage Issues\n\n## Practical Commands\n- [ ] kubectl get pods -o wide\n- [ ] kubectl describe pod\n- [ ] kubectl logs\n- [ ] kubectl logs --previous\n- [ ] kubectl get events\n- [ ] kubectl exec\n- [ ] kubectl get deployments",
+   "author": "vigneshd-tech",
+   "created_ts": 1796810437,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Remote Kubernetes pod listing has a limit",
+   "url": "https://github.com/shardulind/LogStation/issues/5",
+   "text": "Your implementation uses:\n[\"get\", \"pods\", \"--output=json\"]\n\n\n\nAnd local Kubernetes listing uses:\nlist_namespaced_pod(namespace, limit=500)\n\n\n\nThe remote implementation slices the returned pod list to 500.\n\nThis is fine for a small cluster, but pagination and large namespaces should be considered.\n\nI'd also recommend supporting:\n- Init containers.\n- Previous container logs (--previous).\n- Follow mode.\n- Container restart visibility.\nPrevious container logs are particularly useful for debugging CrashLoopBackOff situations.",
+   "author": "shardulind",
+   "created_ts": 1795373105,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "[RFE] Expose `kubectl debug` on pod menus to help debug pod start failure",
+   "url": "https://github.com/rancher/dashboard/issues/9860",
+   "text": "SURE-7014\r\n\r\n**Is your feature request related to a problem? Please describe.**\r\n\r\nI recently needed to debug a pod stuck in CrashLookBackOff, and later discovered a really neat way to do this is using `kubectl debug` to make a copy of the failing pod, with the failing container's command changed to `/bin/bash` so I could get a shell on it and figure out what was going on (see https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#copying-a-pod-while-changing-its-command). There's also other options which may be useful depending on exactly what's failing (changing the cont",
+   "author": "tserong",
+   "created_ts": 1690870036,
+   "score": 0,
+   "comments": 4,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "automountServiceAccountToken: false fatally crashes the pod despite being a documented option",
+   "url": "https://github.com/kubernetes-sigs/external-dns/issues/6704",
+   "text": "**What happened**:\n\nSetting `automountServiceAccountToken: false`, a documented Helm configuration option, causes the external-dns pod to enter `CrashLoopBackOff`.\n\nThe pod fails to start because the service account token is unavailable:\n\n```text\nlevel=fatal msg=\"open /var/run/secrets/kubernetes.io/serviceaccount/token: no such file or directory\"\n```\n\nAs a result, external-dns cannot authenticate to the Kubernetes API and does not become functional.\n\n**What you expected to happen**:\n\n`automountServiceAccountToken` is exposed as a user-configurable option in the chart's `values.yaml`. The optio",
+   "author": "Md-Arif-Hasan",
+   "created_ts": 1788768121,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Fluentd capture when a Kubernetes Pod terminates with the 'CrashLoopBackOff'?",
+   "url": "https://stackoverflow.com/questions/44933158/fluentd-capture-when-a-kubernetes-pod-terminates-with-the-crashloopbackoff",
+   "text": " I'm running a pod that write a simple message to the 'terminationMessagePath' then the pod exit with \"CrashLoopBackOff\".  I would like to be able to debug through Kibana instead of having to login to each Kubernetes nodes.  I queried Kibana to get the container last state value \"CrashLoopBackOff\" from the property reason &amp; message and could not locate an entry.   \n\n I can see the fields for the pod in Kibana but the field that I'm looking for (in bold yaml format below) is empty. \n\n What configuration is needed in fluentd to get the log from Kubernetes pod? or configuration need to be set",
+   "author": "Surfs Up",
+   "created_ts": 1499277992,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "debugging",
+     "logging",
+     "kubernetes",
+     "kibana",
+     "fluentd"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "kubernetes: overriding container command caused CrashLoopBackOff",
+   "url": "https://stackoverflow.com/questions/76286022/kubernetes-overriding-container-command-caused-crashloopbackoff",
+   "text": " kubernetes: overriding container command caused CrashLoopBackOff. \n  apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: tomcat\n  labels:\n    app: tomcat\nspec:\n  selector:\n    matchLabels:\n      app: tomcat\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      labels:\n        app: tomcat\n    spec:\n      containers:\n        - image:  tomcat:latest\n          name: tomcat\n          command: [&quot;bin/sh&quot;]\n  \n kubectl get pods \n  NAME                      READY   STATUS             RESTARTS     AGE\ntomcat-6c99d75bd8-6rpzx   0/1     CrashLoopBackOff   1 (8s ago)   12s\n  \n Trying ",
+   "author": "eastwater",
+   "created_ts": 1684470757,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "kubernetes",
+     "tomcat"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "CrashloopBackOff on Pod in Kubernetes(on GCP with Jenkins)",
+   "url": "https://stackoverflow.com/questions/53009045/crashloopbackoff-on-pod-in-kuberneteson-gcp-with-jenkins",
+   "text": " My pods are under the state of  \"CrashloopBackOff\" , the setup is  Jenkins with Kubernetes on GCP . \n\n I have found a few  answers where it indicates that my  Dockerfile  is not good and that it needs to be in an infinite state . \n\n But I run the command in the production.yaml  [\"sh\", \"-c\", \"app -port=8080\"]  to have it in that state. \n\n The exact same  Dockerfile  was used and it was working when I deployed the project manually to kubernetes. \n\n The project I'm trying to submit looks like this: \n\n \n\n The  Dockerfile  \n\n  FROM php:7.2.4-apache\n\nCOPY apache_default /etc/apache2/sites-available",
+   "author": "DaAmidza",
+   "created_ts": 1540557898,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "docker",
+     "jenkins",
+     "kubernetes",
+     "google-cloud-platform",
+     "yaml"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Getting \"CrashLoopBackOff\" as status of deployed pod",
+   "url": "https://stackoverflow.com/questions/56271232/getting-crashloopbackoff-as-status-of-deployed-pod",
+   "text": " How to debug why it's status is CrashLoopBackOff? \n\n I am not using minikube , working on Aws Kubernetes instance. \n\n I followed this tutorial.\n https://github.com/mkjelland/spring-boot-postgres-on-k8s-sample  \n\n When I do  \n\n    kubectl create -f specs/spring-boot-app.yml\n  \n\n and check status by  \n\n    kubectl get pods \n  \n\n it gives  \n\n       spring-boot-postgres-sample-67f9cbc8c-qnkzg   0/1     CrashLoopBackOff   14         50m\n  \n\n Below Command  \n\n   kubectl describe pods spring-boot-postgres-sample-67f9cbc8c-qnkzg\n  \n\n gives  \n\n  Events:\n  Type     Reason   Age                    From ",
+   "author": "Dhanraj",
+   "created_ts": 1558600672,
+   "score": 3,
+   "comments": 3,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "kubernetes",
+     "kubernetes-pod"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Kubernetes pods are crashing every 10 minutes due to node app, node::http2::Http2Session::ConsumeHTTP2Data()",
+   "url": "https://stackoverflow.com/questions/60646561/kubernetes-pods-are-crashing-every-10-minutes-due-to-node-app-nodehttp2http",
+   "text": " I have kubernetes pods for one node app and each is crashing every 10 minutes or so, and I'd like to understand why and stabilize it. \n\n the pods:  $ k get po | grep app  \n\n  app-655fd5fcc9-4mtjr                                 0/1     CrashLoopBackOff   53         7h35m\napp-655fd5fcc9-6kf82                                 1/1     Running            106        16h\napp-655fd5fcc9-9tfbp                                 1/1     Running            87         16h\napp-655fd5fcc9-g8x7q                                 1/1     Running            53         7h35m\napp-655fd5fcc9-nvcc8                    ",
+   "author": "James T.",
+   "created_ts": 1583977434,
+   "score": 0,
+   "comments": 2,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "node.js",
+     "kubernetes"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Failed to \"Start Container\" while creating pod and gettting CrashLoopBackOff",
+   "url": "https://stackoverflow.com/questions/58973932/failed-to-start-container-while-creating-pod-and-gettting-crashloopbackoff",
+   "text": " I am very new to kubernetes and trying to create a pod with existing docker image.\nPod gets created but container attached to it do not run. Can you help me to fix this issue. \n\n Refer earlier answers on stackoverflow but unable to get the answer. \n\n Docker file: \n\n  FROM selenium/standalone-firefox-debug:3.141.59-selenium\nUSER seluser\nCMD /opt/bin/entry_point.sh\n  \n\n Image created successfully with Docker file. \n\n Container created successfully and i am able to access the container with vnc viewer. \n\n  docker run -d -p 4444:4444 -p 5901:5900 --name=checkcont -it testImage\n  \n\n  Note: Do i ne",
+   "author": "rajjj",
+   "created_ts": 1574335752,
+   "score": 1,
+   "comments": 3,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "docker",
+     "kubernetes"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Crashloop Analyzer \u2013 paste Kubernetes logs to diagnose CrashLoopBackOff",
+   "url": "https://news.ycombinator.com/item?id=47364723",
+   "text": "I built a small tool to speed up debugging Kubernetes CrashLoopBackOff errors. Normally when a pod keeps restarting you end up jumping between:\n- kubectl logs\n- kubectl describe\n- events\n- docs Crashloop Analyzer lets you paste pod logs or kubectl describe output and it highlights likely causes like: \u2022 OOMKilled\n\u2022 ImagePullBackOff &#x2F; ErrImagePull\n\u2022 missing environment&#x2F;config values\n\u2022 port binding failures It also suggests useful kubectl commands to investigate further. The detection is deterministic first (pattern matching common failure modes) with optional AI-assisted explanation layered on top. Live demo:\n https:&#x2F;&#x2F;crashloop-analyzer.vercel.app&#x2F;  Source:\n https:&#x2F;&#x2F;github.com&#x2F;MorrisLaw&#x2F;k8s-crashloop-analyzer ",
+   "author": "morrislaw",
+   "created_ts": 1773411082,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "external": "https://crashloop-analyzer.vercel.app/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: How to automate Kubernetes application debugging process?",
+   "url": "https://news.ycombinator.com/item?id=25216127",
+   "text": " No brainer things i find myself doing again and again while debugging kubernetes issues  1. debugging pod crashloopbackoff 2. Checking events, logs, labels, pods, services 3. Looking for older events which are gone :( 4. Frequently logging into cloud providers  dashboard to   figure out if there is any issue with cloud provider. 5. Traffic  is not being received by downstream applications 6. Ensuring services are selecting right pods 7. Launching pod to execute curl&#x2F;dnsutils&#x2F;awscli 8. For externally exposed service figuring out if ingress is routing traffic correctly, there isn\u2019t other config superseding it 9. Doing exec into pod to check configmap&#x2F;secret changes are reflected or not or killing the pod if feeling too lazy to check 10. Figuring out why node is not ready 11. Checking RAM and CPU utilization 12. Figuring out how this application is deployed: helm , argocd, flux, tecton, wf 13. Checking if manifest has changed recently and comparing for manifest misconfiguration 14. Comparing manifest with other env manifest to be sure if new config parameter has not been missed 15. Building mental model  for applications context boundary  Have  you felt the same?\nI  wanted to  automate it, which  feature should i implement  first? ",
+   "author": "nk-devtron",
+   "created_ts": 1606354836,
+   "score": 3,
+   "comments": 5,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: SiClaw \u2013 an open-source agent for debugging infrastructure incidents",
+   "url": "https://news.ycombinator.com/item?id=47321861",
+   "text": "Hi everyone, I\u2019m Fred, one of the builders of SiClaw ( https:&#x2F;&#x2F;github.com&#x2F;scitix&#x2F;siclaw ). We work as SREs at an AI infrastructure company, operating GPU clusters and large-scale model infrastructure across heterogeneous compute environments. As SREs working on AI infrastructure, we spend a lot of time debugging production systems. The hard part usually isn\u2019t fixing the problem. It\u2019s figuring out what\u2019s actually happening. A typical incident means opening logs, metrics, dashboards, and cloud consoles just to piece together the story. Even something simple like a CrashLoopBackOff can turn into a small investigation. We started wondering if an agent could do that part of the work. We recently open-sourced SiClaw:\n https:&#x2F;&#x2F;github.com&#x2F;scitix&#x2F;siclaw  There\u2019s also a small project site with demos here:\n https:&#x2F;&#x2F;www.siclaw.ai&#x2F;  Recently we\u2019ve been experimenting with OpenClaw-style agents for infrastructure diagnostics. OpenClaw today reminds us a bit of early React: the primitives are powerful, but the patterns for real-world usage are still emerging. In practice, most teams are still figuring out how to connect agents to real production environments. With SiClaw, we\u2019re exploring what that might look like for DevOps and SRE teams. One thing that surprised us is how quickly SiClaw became part of our daily workflow. Now when something weird happens in our infrastructure, we usually start by asking it to investigate instead of opening five dashboards and running a bunch of kubectl commands. For example, the other day a pod went into CrashLoopBackOff in a Kubernetes cluster. Normally this means digging through logs and configs to figure out which dependency failed. With SiClaw we just described the issue and let it investigate. It gathered logs, checked service dependencies, and proposed a ranked list of root-cause hypotheses. We\u2019d love people here to try it, break it, and see where it fails. In particular, we\u2019re curious how it performs on real infrastructure incidents \u2014 things like pod crashes, dependency failures, or weird configuration issues. Looking forward to feedback.",
+   "author": "SherryWong",
+   "created_ts": 1773142529,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://siclaw.ai/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: How to automate Kubernetes application debugging process?",
+   "url": "https://news.ycombinator.com/item?id=25258771",
+   "text": "You may have captured these as part of some bullet points already -\n16&#x2F; Network connectivity. Make sure that the resource is accessible. It could be api server, a controller, or an application pod. \n18&#x2F; What changed in the sw versions - install&#x2F;remove&#x2F;update\n19&#x2F; Is your DNS working correctly?\n20&#x2F; Does the pod have right permissions (RBAC)",
+   "author": "bg24",
+   "created_ts": 1606769281,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: How to automate Kubernetes application debugging process?",
+   "url": "https://news.ycombinator.com/item?id=25217146",
+   "text": "I would go and start by implementing the link that I sent as an operator (I was planning to do it for my product).\nFor some of your items, you would need an external system to store the debug info (which is throw away most of the time). I assume that the cluster is observed using Prometheus and Loki. I am not sure what are the efforts for each item, so assign efforts and starts with the cheapest one.",
+   "author": "streetcat1",
+   "created_ts": 1606368522,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: How to automate Kubernetes application debugging process?",
+   "url": "https://news.ycombinator.com/item?id=25216803",
+   "text": "Following this thread, will post some Kubernetes debugging issues.",
+   "author": "prakarsh",
+   "created_ts": 1606364996,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: How to automate Kubernetes application debugging process?",
+   "url": "https://news.ycombinator.com/item?id=25216405",
+   "text": "yes it will be an open source project. \nwhich features are in your priority list?",
+   "author": "nk-devtron",
+   "created_ts": 1606358838,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

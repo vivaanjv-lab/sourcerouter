@@ -1,0 +1,244 @@
+{
+ "id": "q17",
+ "question": "how do I use the use hook in React 19",
+ "captured_at": "2026-12-15T18:55:12Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {
+  "github": "couldn't read GitHub ('hook React 19 in:name,description,readme'): HTTPStatusError: Client error '403 rate limit exceeded' for url 'https://api.github.com/search/repositories?q=hook+React+19+in%3Aname%2Cdescription%2Creadme&per_page=6'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+ },
+ "items": [
+  {
+   "source": "stackoverflow",
+   "title": "Cannot use React 19 new `use` hook",
+   "url": "https://stackoverflow.com/questions/79046729/cannot-use-react-19-new-use-hook",
+   "text": " I am trying to try out new features of React 19. \n In order to do that, I have created React app with Vite and TypeScript: \n  npm create vite@latest\n  \n Then upgraded to React 19 libraries ( accoridngly to this article ): \n  npm install --save-exact react@rc react-dom@rc\n  \n After this I can see upgraded React version in package.json: \n  &quot;dependencies&quot;: {\n    &quot;react&quot;: &quot;19.0.0-rc-d8c90fa4-20241001&quot;,\n    &quot;react-dom&quot;: &quot;19.0.0-rc-d8c90fa4-20241001&quot;\n}\n  \n Now I want to try out new React 19 features, one of which is new hook   use  , but when I try:",
+   "author": "Micha\u0142 Turczyn",
+   "created_ts": 1727871627,
+   "score": 2,
+   "comments": 6,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "reactjs",
+     "typescript",
+     "vite"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Will react-19's \"use\" hooks replaces tanstack query package?",
+   "url": "https://stackoverflow.com/questions/79293252/will-react-19s-use-hooks-replaces-tanstack-query-package",
+   "text": " Will react-19's &quot;use&quot; hooks replaces  Tanstack query  package? \n",
+   "author": "Nitin Kumar",
+   "created_ts": 1734588407,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "reactjs",
+     "react-hooks",
+     "react-query"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "React 19's use() Hook not functioning as intended with the latest version of Vite",
+   "url": "https://stackoverflow.com/questions/79345997/react-19s-use-hook-not-functioning-as-intended-with-the-latest-version-of-vit",
+   "text": " I have recently started a new react project using Vite, and I updated it from React 18.3 (which Vite came with) to React 19 (on react, react-dom and their type modules), as I wish to use the new  use()  hook as it seems very helpful for reducing code for http requests. \n However, when I try run my code, it gets stuck in the Suspense component and starts repeatedly making http requests. \n  import { Suspense, use } from 'react';\nimport axios from 'axios';\n\nfunction App() {\n  return (\n  &lt;&gt;\n    &lt;h1&gt;Hello World!&lt;/h1&gt;\n\n    &lt;Suspense fallback={&lt;p&gt;loading&lt;/p&gt;}&gt;\n   ",
+   "author": "jamie",
+   "created_ts": 1736518814,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "javascript",
+     "reactjs",
+     "vite"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "React 19 hook - useActionState with checkbox",
+   "url": "https://stackoverflow.com/questions/79531360/react-19-hook-useactionstate-with-checkbox",
+   "text": " I have a simple React app. \n It has one checkbox. \n The checkbox value is sent to the server, which validates the value and sends a response. The response should update the React form state.\nIn the simplified example below, the &quot;server&quot; just &quot;echoes&quot; the checkbox value. \n Here is code: \n  import React, { useActionState, useEffect, useState } from &quot;react&quot;;\n\nasync function handle(\n  currState: boolean,\n  queryData: FormData\n): Promise&lt;boolean&gt; {\n  // emulate server validation\n  const response = await (async () =&gt; {\n    await new Promise((resolve) =&gt; {\n ",
+   "author": "m51",
+   "created_ts": 1742827319,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "javascript",
+     "reactjs"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "React 19's useOptimistic hook causes re-render of an entire array",
+   "url": "https://stackoverflow.com/questions/78582180/react-19s-useoptimistic-hook-causes-re-render-of-an-entire-array",
+   "text": " I am still learning and trying out the new features from React 19's RC.\nRecently I've started to work on a simple real-time chat-app.\nThis is how function that is ran using useActionState and uses useOptimistic looks like (inside of Textarea component): \n  const handleSubmit = (_prevState: string, queryData: FormData) =&gt; {\n    const message = queryData.get(&quot;message&quot;) as string;\n    if (user &amp;&amp; message) {\n      startTransition(async () =&gt; {\n        addOptimisticMessage({\n          $id: &quot;optimistic_message&quot;,\n          ...\n        });\n        await submitAction(",
+   "author": "Ninjonik",
+   "created_ts": 1717602622,
+   "score": 1,
+   "comments": 3,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "reactjs"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "With introduction of React 19, how would you implement a refetch on some value change",
+   "url": "https://stackoverflow.com/questions/78317275/with-introduction-of-react-19-how-would-you-implement-a-refetch-on-some-value-c",
+   "text": " The React 19 will introduce a  use  hook, which will allow us to avoid all the  useEffects  with state setting, but what if we want to refetch the same value on some state change, button click? \n For example \n  const [joke, setJoke] = useState([]);\nconst [loading, setLoading] = useState(true);\nconst [shouldRefetch, setShouldRefetch]= useState(false)\n\nuseEffect(() =&gt; {\n    const fetchJoke = async () =&gt; {\n        try {\n            const res = await fetch('https://api.chucknorris.io/jokes/random');\n            const data = await res.json();\n            setJoke(data);\n            setLoading",
+   "author": "Janjac",
+   "created_ts": 1712935537,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "reactjs",
+     "react-hooks"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "How I Converted WithRouter to a React Hook",
+   "url": "https://news.ycombinator.com/item?id=18338870",
+   "text": "",
+   "author": "Charles_Stover",
+   "created_ts": 1540919267,
+   "score": 3,
+   "comments": 0,
+   "extra": {
+    "external": "https://medium.com/@Charles_Stover/how-to-convert-withrouter-to-a-react-hook-19bb02a29ed6"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "How to test react-hook-form with react-native-testing-library",
+   "url": "https://news.ycombinator.com/item?id=23888128",
+   "text": "",
+   "author": "albertgao",
+   "created_ts": 1595151079,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://www.albertgao.xyz/2020/07/19/how-to-test-react-hook-form-with-react-native-testing-library/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: Can the React 19 hooks be found in the wild?",
+   "url": "https://news.ycombinator.com/item?id=44203773",
+   "text": "Wondering if anyone is actually using useActionState, useTransition, useOptimistic, etc, in the wild, or if they are still relying on form libraries and data fetching frameworks. If yes, please indicate what (size) company you work for.",
+   "author": "zwilderrr",
+   "created_ts": 1749235419,
+   "score": 4,
+   "comments": 4,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Shadcn/pro \u2013 Advanced Next 15 and React 19 SaaS starter kit",
+   "url": "https://news.ycombinator.com/item?id=41248857",
+   "text": "Hey HN, Hope you are doing well! As a fellow founder, I've got something that could save you 2-5 months of development time. I'm excited to share shadcn&#x2F;pro, a SaaS starter kit for building modern web apps. It\u2019s built with Next.js 15, React 19, Auth.js (next-auth v5) and shadcn&#x2F;ui. The primary focus is on the core aspects of the web application, including authentication, billing, onboarding, organization management, member invites, profile management, email integration, dashboards, master&#x2F;detail pages, API keys, webhooks and more. As you probably noticed Next&#x2F;React&#x2F;Auth.js is currently stuck in an upgrade limbo. There are major changes in Next 15 regarding caching and new action hooks in React 19. Furthermore Auth.js got rewritten to fit the app router model. What if you could use the latest versions, but make it some else's problem (me). I'm committed to keeping all dependencies up-to-date and adding features you need but don't have time to build while you can focus on your product domain. The application is well-designed, fully responsive and built using server actions and React Server Components (RSC). Some of the libraries used are     - next-safe-action\n  - nuqs\n  - nice-modal-react\n  - react-email\n  - dnd kit\n  - zod\n  \nAs for the auth you get     - A FULL implementation of the credentials provider including everything necessary from OTP to password resets.\n  - Google and Microsoft logins\n  - Connected accounts\n  - Session management\n  \nThe license is very business-friendly. Unlimited developers, projects, and commercial use. No strings attached. Website:  https:&#x2F;&#x2F;shadcnpro.com&#x2F;  Demo:  https:&#x2F;&#x2F;demo.shadcnpro.com&#x2F;  What's your biggest pain point in SaaS development right now? Tell me what you think!",
+   "author": "mjomaa",
+   "created_ts": 1723658768,
+   "score": 3,
+   "comments": 10,
+   "extra": {
+    "external": "https://shadcnpro.com/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "New client-side hooks coming to React 19",
+   "url": "https://news.ycombinator.com/item?id=39104968",
+   "text": "",
+   "author": "fzaninotto",
+   "created_ts": 1706025062,
+   "score": 3,
+   "comments": 0,
+   "extra": {
+    "external": "https://marmelab.com/blog/2024/01/23/react-19-new-hooks.html"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "React 19 \u2013 New Hooks Explained with Examples",
+   "url": "https://news.ycombinator.com/item?id=40680949",
+   "text": "",
+   "author": "tosh",
+   "created_ts": 1718373406,
+   "score": 3,
+   "comments": 1,
+   "extra": {
+    "external": "https://www.freecodecamp.org/news/react-19-new-hooks-explained-with-examples/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Shadcn/pro \u2013 Advanced Next 15 and React 19 SaaS starter kit",
+   "url": "https://news.ycombinator.com/item?id=41285545",
+   "text": "maybe should have actually waited for that promise to resolve before promoting with someone else's literal handle.",
+   "author": "nickisnoble",
+   "created_ts": 1724015527,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Shadcn/pro \u2013 Advanced Next 15 and React 19 SaaS starter kit",
+   "url": "https://news.ycombinator.com/item?id=41256769",
+   "text": "Thanks for the suggestion. I've asked shadcn if he is cool with the name but waiting for the answer. The SaaS template has shadcn&#x2F;ui as core element, that is why I chose that name.",
+   "author": "mjomaa",
+   "created_ts": 1723733212,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Shadcn/pro \u2013 Advanced Next 15 and React 19 SaaS starter kit",
+   "url": "https://news.ycombinator.com/item?id=41256744",
+   "text": "Thanks! Will add it later today.",
+   "author": "mjomaa",
+   "created_ts": 1723733067,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Shadcn/pro \u2013 Advanced Next 15 and React 19 SaaS starter kit",
+   "url": "https://news.ycombinator.com/item?id=41253454",
+   "text": "The name is really misleading. Plus the testimonials seems to be fake as well? Feels very dishonest.",
+   "author": "faizmokh",
+   "created_ts": 1723701379,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "id": "q18",
+ "question": "how do I use the new REPL in Python 3.13",
+ "captured_at": "2026-12-15T18:55:12Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {
+  "github": "couldn't read GitHub ('REPL Python 3.13 in:name,description,readme'): HTTPStatusError: Client error '403 rate limit exceeded' for url 'https://api.github.com/search/repositories?q=REPL+Python+3.13+in%3Aname%2Cdescription%2Creadme&per_page=6'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+ },
+ "items": [
+  {
+   "source": "stackoverflow",
+   "title": "Python 3.13 REPL with vim or emacs key bindings?",
+   "url": "https://stackoverflow.com/questions/79149763/python-3-13-repl-with-vim-or-emacs-key-bindings",
+   "text": " I just upgraded to Python 3.13 and found that the vim key bindings that I had set up via readline and ~/.editrc, which worked in previous releases of the Python REPL, no longer work. Is there some way to get vim (or emacs) key bindings to work in the new REPL? \n",
+   "author": "Ben Kovitz",
+   "created_ts": 1730509218,
+   "score": 5,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "read-eval-print-loop",
+     "python-interactive",
+     "python-3.13"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How can I fix the Python REPL in VS Code with Python 3.13?",
+   "url": "https://stackoverflow.com/questions/79187234/how-can-i-fix-the-python-repl-in-vs-code-with-python-3-13",
+   "text": " I'm having trouble sending code in Python file to the interactive REPL in VS Code (using  Shift + Enter ). \n Single line code and functions with one line work fine, but any code chunks with multiple lines raise  IndentationError s. Also  KeyboardInterrupt  shows up in the REPL every time code is sent. \n Tried updating and restarting VS Code and the Python Extension. \n    \n    \n \n VS Code Version: 1.95.2 (Universal), configured to use 4 spaces instead of tabs \n Python Extension from Microsoft: v2024.20.0 \n Python: 3.13.0 (venv) \n MacOS Sonoma 14.2.1 \n \n",
+   "author": "joudan",
+   "created_ts": 1731551711,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "vs-code",
+     "python-3.13"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Python 3.13 REPL key-binding ctrl+arrows not working",
+   "url": "https://stackoverflow.com/questions/79295848/python-3-13-repl-key-binding-ctrlarrows-not-working",
+   "text": " Previously when I ran  py3.12  in shell I could use  ctrl + left arrow  or  ctrl + right arrow  to move one word back or forward (skip words). \n Recently I've upgraded to  py3.13  and it doesn't work anymore, how can I bring it back? \n Note: when I run  py3.12  using  python -V:3.12  again it works so it seems to be related to py3.13 itself not the shell \n",
+   "author": "Mohamed Hany",
+   "created_ts": 1734651979,
+   "score": 1,
+   "comments": 2,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "shell",
+     "terminal",
+     "read-eval-print-loop",
+     "python-3.13"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "The new REPL in Python 3.13",
+   "url": "https://news.ycombinator.com/item?id=40309594",
+   "text": "",
+   "author": "ryansoflo",
+   "created_ts": 1715270677,
+   "score": 33,
+   "comments": 18,
+   "extra": {
+    "external": "https://treyhunner.com/2024/05/my-favorite-python-3-dot-13-feature/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Python 3.13 Preview: A Modern REPL \u2013 Real Python",
+   "url": "https://news.ycombinator.com/item?id=41718393",
+   "text": "",
+   "author": "rbanffy",
+   "created_ts": 1727857535,
+   "score": 8,
+   "comments": 1,
+   "extra": {
+    "external": "https://realpython.com/python313-repl/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Python 3.13 Gets a More Modern REPL",
+   "url": "https://news.ycombinator.com/item?id=41769499",
+   "text": "",
+   "author": "dbader",
+   "created_ts": 1728326788,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://realpython.com/python313-repl/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Python 3.13 REPL keyboard mappings/shortcuts/bindings",
+   "url": "https://news.ycombinator.com/item?id=44947079",
+   "text": "",
+   "author": "gabrielsroka",
+   "created_ts": 1755564561,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://old.reddit.com/r/Python/comments/1mplowa/python_313_repl_keyboard_mappingsshortcutsbindings"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: The new REPL in Python 3.13",
+   "url": "https://news.ycombinator.com/item?id=40316749",
+   "text": "I'm surprised anyone uses the built in REPL when iPython exists. I'm sure there are plenty of good reasons, but for me it's the first install in every project.",
+   "author": "drcongo",
+   "created_ts": 1715331248,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: The new REPL in Python 3.13",
+   "url": "https://news.ycombinator.com/item?id=40312614",
+   "text": "I wonder if it would work on WSL.",
+   "author": "gabrielsroka",
+   "created_ts": 1715286380,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: The new REPL in Python 3.13",
+   "url": "https://news.ycombinator.com/item?id=40311299",
+   "text": "&gt; You can \u201cexit\u201d now The actual change here is minor in code and function but Big in implication. It signals that the development finalt after decades of EVERY SINGLE NEW USER going \u201cWhy can\u2019t it\u2026\u201d the first time they hit this strange behavior, the old stubborn developers finalt let go of the battle to die on this molehill and made a nano sized step towards an easier world for the end users. Considering how much Python is valued for being easy to use, it\u2019s incredible it took this long for this to happen.",
+   "author": "gklitz",
+   "created_ts": 1715279190,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: The new REPL in Python 3.13",
+   "url": "https://news.ycombinator.com/item?id=40310969",
+   "text": "It seems great to change the REPL to treat it like a statement! This is obviously a better user experience. I also think it's somewhat funny given Python's history on \"should common functionality be accessed through statements or functions\"[1]! [1] I hope it's obvious that special-casing exit in the REPL is a much more constrained special case than print being a keyword and the difference in scope makes all the difference in balancing accessibility and consistency.",
+   "author": "aeturnum",
+   "created_ts": 1715277618,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

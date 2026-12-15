@@ -1,0 +1,255 @@
+{
+ "id": "q01",
+ "question": "docker permission denied while trying to connect to the docker daemon socket",
+ "captured_at": "2026-12-15T18:54:35Z",
+ "question_type": "troubleshoot",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "reddit"
+ ],
+ "fallback": [],
+ "skipped": {
+  "reddit": "no Reddit threads matched: asked 6 of 8 terms: 'docker permission denied connect daemon socket'; no Reddit threads found via web search"
+ },
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "iam-veeramalla/Docker-Zero-to-Hero",
+   "url": "https://github.com/iam-veeramalla/Docker-Zero-to-Hero",
+   "text": "Repo to learn Docker with examples. Contributions are most welcome.",
+   "author": "iam-veeramalla",
+   "created_ts": 1675777330,
+   "score": 7591,
+   "comments": 119,
+   "extra": {
+    "kind": "repo",
+    "stars": 7591,
+    "pushed_ts": 1736415308,
+    "archived": false,
+    "license": null,
+    "language": null
+   }
+  },
+  {
+   "source": "github",
+   "title": "sickcodes/Docker-OSX",
+   "url": "https://github.com/sickcodes/Docker-OSX",
+   "text": "Run macOS VM in a Docker! Run near native OSX-KVM in Docker! X11 Forwarding! CI/CD for OS X Security Research! Docker mac Containers.",
+   "author": "sickcodes",
+   "created_ts": 1591268497,
+   "score": 53047,
+   "comments": 420,
+   "extra": {
+    "kind": "repo",
+    "stars": 53047,
+    "pushed_ts": 1762838637,
+    "archived": false,
+    "license": "GPL-3.0",
+    "language": "Shell"
+   }
+  },
+  {
+   "source": "github",
+   "title": "test-kitchen/kitchen-docker",
+   "url": "https://github.com/test-kitchen/kitchen-docker",
+   "text": "A Test Kitchen Driver for Docker",
+   "author": "test-kitchen",
+   "created_ts": 1368582023,
+   "score": 461,
+   "comments": 26,
+   "extra": {
+    "kind": "repo",
+    "stars": 461,
+    "pushed_ts": 1797349841,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Ruby"
+   }
+  },
+  {
+   "source": "github",
+   "title": "SivaSaiKrishnaSuryadevara/docker-mcp-guardian",
+   "url": "https://github.com/SivaSaiKrishnaSuryadevara/docker-mcp-guardian",
+   "text": "Let AI assistants debug your Docker containers safely: logs, stats, health, events, and compose projects, read-only by default, with secrets redacted.",
+   "author": "SivaSaiKrishnaSuryadevara",
+   "created_ts": 1791232459,
+   "score": 100,
+   "comments": 3,
+   "extra": {
+    "kind": "repo",
+    "stars": 100,
+    "pushed_ts": 1797272762,
+    "archived": false,
+    "license": "MIT",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Codex Cloud: Docker Unix socket connection denied after environment reaches running state",
+   "url": "https://github.com/openai/codex/issues/59946",
+   "text": "### What issue are you seeing?\n\nIn a managed Linux Cloud environment using a durable host, a non-root Docker client cannot connect to the local daemon socket after the environment is confirmed running. This was observed on 2026-11-02 in both an existing task and a newly created task started from the same published environment.\n\nIn the fresh task, the status immediately before the command reported:\n- `observations_current=true`\n- requested/observed state: `running/running`\n- requested/observed revision: `1/1`\n- network policy: `disabled/enforced`\n\nThe Docker health query exited with code 1 and ",
+   "author": "tannierjerome-coder",
+   "created_ts": 1793985980,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "test/media/kamailiocfg fails under rootful docker: the test cannot open Kamailio's ctl socket",
+   "url": "https://github.com/thc1006/dra-voip/issues/3303",
+   "text": "\n\nWith `CONTAINER_RUNTIME=docker` on a host whose docker daemon runs as root, 88 tests of\n`test/media/kamailiocfg` fail. Each of them fails at its first binrpc call:\n\n```\n--- FAIL: TestBinrpc (5.68s)\n    binrpc_test.go:107: binrpc: dial unix /tmp/rg.wDExtm/TestBinrpc680739348/001/ctl: connect: permission denied\n--- FAIL: TestG2InviteProfile (3.81s)\n    route_test.go:575: binrpc: dial unix /tmp/rg.wDExtm/g2ctl2056495330/kamailio_ctl: connect: permission denied\n```\n\nThe same commit passes with rootless podman on the same host (144.8 s).\n\nWhy. `config/kamailio/g2.cfg` line 173 sets `modparam(\"ctl",
+   "author": "thc1006",
+   "created_ts": 1797273016,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Handle non-root Docker access and group membership during setup",
+   "url": "https://github.com/teggr/deploy4j/issues/104",
+   "text": "## Problem\n\nWhen deploying over SSH as a non-root user on a host without Docker, deploy4j's setup installs Docker but the subsequent image pull can fail because the deployment user cannot access the Docker socket.\n\nObserved sequence:\n\n```text\nEnsure Docker is installed...\nMissing Docker ... Installing...\nPull app image...\nReleasing the deploy lock...\njava.lang.RuntimeException: ... Command failed ... with status 1:\ndocker pull <image>:<tag>\npermission denied while trying to connect to the docker API at unix:///var/run/docker.sock\n```\n\n## Verified diagnosis and workaround\n\nOn the affected Ubunt",
+   "author": "teggr",
+   "created_ts": 1796060020,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "[Workers Builds] No Docker daemon for container image builds",
+   "url": "https://github.com/cloudflare/developer-platform/issues/137",
+   "text": "### What versions & operating system are you using?\n\n- Workers Builds (Cloudflare build image: Ubuntu 24.04, Node 24.22.1, Bun 1.4.4, pnpm 10.28.1)\n- Wrangler 4.152.0\n- Docker CLI 29.9.2 in the build image (buildx v0.38.1)\n\n### Please provide a link to a minimal reproduction\n\nPrivate monorepo; I can share a minimal repo if needed. The relevant setup:\n\n- Worker connected to Workers Builds, root directory is a subfolder containing `wrangler.jsonc`.\n- A Container with `\"scheduling_policy\": \"durable_object\"` and a named image built from a Dockerfile:\n  `\"images\": { \"app\": { \"dockerfile\": \"./Docker",
+   "author": "ShivamB25",
+   "created_ts": 1793060051,
+   "score": 6,
+   "comments": 5,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How to fix Docker: Permission denied",
+   "url": "https://stackoverflow.com/questions/48957195/how-to-fix-docker-permission-denied",
+   "text": " I installed Docker on my Ubuntu machine. \n When I run \n  sudo docker run hello-world\n  \n it works. \n But if I write the command without  sudo  \n  docker run hello-world\n  \n it displays the following: \n  docker: Got permission denied while trying to connect \nto the Docker daemon socket at unix:///var/run/docker.sock: \nPost http://%2Fvar%2Frun%2Fdocker.sock/v1.35/containers/create: \ndial unix /var/run/docker.sock: connect: permission denied. \nSee 'docker run --help'.\n  \n The same happens when I try to run: \n  docker-compose up\n  \n How can I resolve this? \n",
+   "author": "Carlos Andres",
+   "created_ts": 1519425538,
+   "score": 1421,
+   "comments": 29,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "docker",
+     "docker-compose"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Docker: Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock",
+   "url": "https://stackoverflow.com/questions/47854463/docker-got-permission-denied-while-trying-to-connect-to-the-docker-daemon-socke",
+   "text": " I am new to docker. I just tried to use docker in my local machine(Ubuntu 16.04) with Jenkins. \n I configured a new job with below pipeline script. \n  node {\n    stage('Build') {\n      docker.image('maven:3.3.3').inside {\n        sh 'mvn --version'\n      }\n    }\n}\n  \n But it fails with this error: \n \n Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock \n \n     \n",
+   "author": "Ponsuyambu",
+   "created_ts": 1513508902,
+   "score": 642,
+   "comments": 46,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "docker",
+     "jenkins",
+     "jenkins-pipeline"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Docker: Got permission denied while trying to connect to the Docker daemon socket",
+   "url": "https://stackoverflow.com/questions/54523977/docker-got-permission-denied-while-trying-to-connect-to-the-docker-daemon-socke",
+   "text": " On the  Ubuntu 18.04  (Bionic Beaver) system, I have cloned a project and to run it needs  Gradle , but at running the Gradle command  gradle swiplRun  I get the following error \n \n Task :dockerRun FAILED\ndocker: Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post http://%2Fvar%2Frun%2Fdocker.sock/v1.39/containers/create?name=swiprolog: dial unix /var/run/docker.sock: connect: permission denied.\nSee 'docker run --help'. \n \n \n Task :dockerRunStatus FAILED\nGot permission denied while trying to connect to the Docker daemon socket at unix",
+   "author": "Amir-Mousavi",
+   "created_ts": 1549312786,
+   "score": 9,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "docker",
+     "gradle",
+     "docker-compose",
+     "daemon"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock:",
+   "url": "https://stackoverflow.com/questions/54823841/got-permission-denied-while-trying-to-connect-to-the-docker-daemon-socket-at-uni",
+   "text": " Use Case: \n\n Base Instance has a Ubuntus 16.04 \nInstalled Docker and it works find and I'm able to checkout docker images. \n\n Deployed an Instance of Jenkins Docker container. \n\n  docker run -p 8080:8080 \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  --name jenkins \\\n  jenkins/jenkins:lts\n  \n\n This Jenkins Instance will mount the host machine's Docker socket in the container. As Mentioned in the Article. \n\n  https://getintodevops.com/blog/the-simple-way-to-run-docker-in-docker-for-ci\n  \n\n Now installed he docker binaries on the Jenkins container. \n\n  apt-get update &amp;&amp; \\\napt-get ",
+   "author": "anish anil",
+   "created_ts": 1550827523,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "docker",
+     "jenkins",
+     "docker-compose",
+     "docker-machine"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "configuration for Got permission denied while trying to connect to the Docker daemon socket does not save",
+   "url": "https://stackoverflow.com/questions/62237364/configuration-for-got-permission-denied-while-trying-to-connect-to-the-docker-da",
+   "text": " Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get  http://%2Fvar%2Frun%2Fdocker.sock/v1.40/containers/json : dial unix /var/run/docker.sock: connect: permission denied \n\n I write  theses commands to give me Sudo  permission  while  I am working  with docker  in  terminal\n''' \n\n   sudo groupadd docker\n\n sudo usermod -aG docker ${USER}\n\n newgrp docker\n  \n\n ''' \n\n but after closing the terminal it does not save the configuration for next terminals that I am opening  \n",
+   "author": "Mehdi dev",
+   "created_ts": 1591473760,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "docker"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Permission Denied | Got permission denied while trying to connect to the Docker daemon socket",
+   "url": "https://stackoverflow.com/questions/73646622/permission-denied-got-permission-denied-while-trying-to-connect-to-the-docker",
+   "text": " Recently got Permission Denied, and didn't see a solution on this site. \n  $ docker ps -a\nGot permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get &quot;http://%2Fvar%2Frun%2Fdocker.sock/v1.24/containers/json?all=1&quot;: dial unix /var/run/docker.sock: connect: permission denied\n  \n",
+   "author": "DanielBell99",
+   "created_ts": 1662628851,
+   "score": 3,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "docker",
+     "docker-compose",
+     "dockerfile",
+     "docker-machine",
+     "docker-registry"
+    ]
+   }
+  }
+ ]
+}

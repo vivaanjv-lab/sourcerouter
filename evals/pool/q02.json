@@ -1,0 +1,343 @@
+{
+ "id": "q02",
+ "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root",
+ "captured_at": "2026-12-15T18:54:36Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "microsoft/playwright-mcp",
+   "url": "https://github.com/microsoft/playwright-mcp",
+   "text": "Playwright MCP server",
+   "author": "microsoft",
+   "created_ts": 1742579316,
+   "score": 41080,
+   "comments": 1,
+   "extra": {
+    "kind": "repo",
+    "stars": 41080,
+    "pushed_ts": 1797244490,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "TypeScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "jlandure/alpine-chrome",
+   "url": "https://github.com/jlandure/alpine-chrome",
+   "text": "Chrome Headless docker images built upon alpine official image",
+   "author": "jlandure",
+   "created_ts": 1501859808,
+   "score": 2139,
+   "comments": 53,
+   "extra": {
+    "kind": "repo",
+    "stars": 2139,
+    "pushed_ts": 1763219978,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "JavaScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "bug(sandbox): namespace hardening prevents Chromium's guest sandbox from starting",
+   "url": "https://github.com/ai-openshell/openshell/issues/4098",
+   "text": "### User Story\n\nI use OpenShell v0.1.2 on Fedora 44 Silverblue for coding agents in rootless Podman containers and microVMs. I want agents to test project apps with Chromium inside the guest, keeping Chromium's own sandbox and OpenShell's filesystem/network confinement enabled.\n\n### Problem Statement\n\nChromium cannot establish its namespace sandbox under the current workload restrictions. In disposable OpenShell guests, `unshare -Ur` fails with `Operation not permitted` in both runtimes. Sandbox-enabled browser startup also failed; the microVM diagnostic was summarized as \"No usable sandbox\" i",
+   "author": "SidShaytay",
+   "created_ts": 1790903740,
+   "score": 1,
+   "comments": 14,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "System-Chrome fallback fails in Docker/non-root containers: Chrome's \"No usable sandbox\" error is discarded, user only sees \"browser closed\"",
+   "url": "https://github.com/Panniantong/Agent-Reach/issues/1012",
+   "text": "### Bug\n\nWhen Agent Reach falls back to a system Chrome (for example because CloakBrowser cannot be used, see #962) inside a Docker container as a non-root user, `agent-reach browser setup` fails with only:\n\n```text\nUPSTREAM_BROKEN: the Agent Reach browser did not open: browser closed\n```\n\nChrome itself prints the exact reason and the fix, but Agent Reach throws that output away, so the user cannot tell what is wrong.\n\n### Cause\n\nChrome aborts at startup in a container where it cannot create a sandbox:\n\n```text\nFATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:130] No usable sandbox!",
+   "author": "Itz-Agasta",
+   "created_ts": 1795205622,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "P0 security acceptance: isolated Chromium computer-use sandbox fails in Linux CI",
+   "url": "https://github.com/wests-cmd/Centipede-os/issues/177",
+   "text": "## Proven failure (2026-11-22)\n\nExperimental **Background Work** implementation is in [PR #175](https://github.com/wests-cmd/Centipede-os/pull/175). Its Python policy/security tests pass, CI app build/benchmark passes, and the non-root, persisted SQLite worker service starts with named-volume UID 1001. However the **real Playwright Chromium sandbox launch fails** in the constrained container despite the [official Playwright default-deny seccomp profile](https://github.com/microsoft/playwright/blob/main/utils/docker/seccomp_profile.json).\n\nEvidence: [GitHub Actions run 45061100250](https://gith",
+   "author": "wests-cmd",
+   "created_ts": 1795376169,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Docker Compose: browser MCP lacks administrator runtime profile and per-intent /workspace/iN directories are missing",
+   "url": "https://github.com/BaaRai/ARTEX/issues/1370",
+   "text": "\n## Summary\n\nOn a clean Docker Compose deployment with required sandboxing enabled, worker-based tool execution fails for two independent reasons:\n\n1. The enabled default browser MCP cannot connect because no administrator runtime profile is available to the Docker runner.\n2. Every worker shell execution fails because the configured per-intent `/workspace/iN` directory does not exist.\n\nThese failures occur across multiple independent worker intents.\n\nI have not disabled sandboxing, the Target Gate, scoped egress, or certificate validation to work around these issues.\n\n## Environment\n\n- **Host:",
+   "author": "chanchalvdev",
+   "created_ts": 1797107405,
+   "score": 1,
+   "comments": 2,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Dockerfile in Python for Playwright Chromium, installing error",
+   "url": "https://stackoverflow.com/questions/76723568/dockerfile-in-python-for-playwright-chromium-installing-error",
+   "text": " I am trying to add playwright with chromium to a django project. I modify my docker to include the installation of playwright with chromium.\nWhen i use  docker-compose up --build  and then execute the function that use playwright i get the following error: \n  playwright._impl._api_types.Error: Executable doesn't exist at /usr/bin/chromium-1067/chrome-linux/chrome\n\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551 Looks like Playwright was just installed or updated.       \u2551\n\u2551 Please run the following command to download new browsers: \u2551\n\u2551                                          ",
+   "author": "Cipher",
+   "created_ts": 1689785232,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "django",
+     "docker",
+     "playwright",
+     "playwright-python"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Playwright in a Docker suddenly stopped working \"Executable doesn't exist at /home/.cache/ms-playwright/chromium-1124/chrome-linux/chrome\"",
+   "url": "https://stackoverflow.com/questions/78791033/playwright-in-a-docker-suddenly-stopped-working-executable-doesnt-exist-at-ho",
+   "text": " It was working fine up until yesterday.\nFull setup is Playwright in Express in a Docker container in Google Cloud Run. Preferably headful but I'd accept anything at this stage. \n  browserType.launch: Executable doesn't exist at /home/.cache/ms-playwright/chromium-1124/chrome-linux/chrome\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551 Looks like Playwright Test or Playwright was just installed or updated. \u2551\n\u2551 Please run the following command to download new browsers:              \u2551\n\u2551                                                                         \u2551\n\u2551     ",
+   "author": "ooovoflo",
+   "created_ts": 1721866995,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "node.js",
+     "dockerfile",
+     "chromium",
+     "playwright"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Playwright timezone in Docker",
+   "url": "https://stackoverflow.com/questions/76450941/playwright-timezone-in-docker",
+   "text": " I'm running Playwright code in a Docker container on my Raspberry Pi. After taking a screenshot with Playwright, I noticed that the browser's timezone seems to be GMT instead of my local timezone CEST. \n When running  date  on my Raspi, it returns: \n  myUser@myRaspi:~ $ date\nSun 11 Jun 16:17:55 CEST 2023\n  \n I've mounted my Raspi's timezone information into the container via volumes like this: \n  volumes:\n  - /etc/timezone:/etc/timezone:ro\n  - /etc/localtime:/etc/localtime:ro\n  \n Now inside my Docker container, the timezone seems to be properly set: \n  root@b2c5d9540130:/app# date\nSun Jun 11 ",
+   "author": "mu88",
+   "created_ts": 1686493547,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "c#",
+     ".net",
+     "docker",
+     "playwright",
+     "playwright-dotnet"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Running playwright in docker. Error:BrowserType.launch: Executable doesn't exist at /.cache/ms-playwright/chromium-1134/chrome-linux/chrome",
+   "url": "https://stackoverflow.com/questions/79023562/running-playwright-in-docker-errorbrowsertype-launch-executable-doesnt-exist",
+   "text": " I created a Dockerfile with this content \n  FROM python:3.11-slim\n\n# Install requirements\nRUN apt-get update &amp;&amp; apt-get install -y wget tar openjdk-17-jre\nRUN apt-get update &amp;&amp; apt-get install gcc libsnmp-dev iputils-ping -y  \\\n    &amp;&amp; pip install --upgrade pip \\\n    &amp;&amp; apt-get -y install curl \\\n    &amp;&amp; apt-get clean\n\n\n# Install allure\nRUN wget --no-check-certificate https://github.com/allure-framework/allure2/releases/download/2.30.0/allure-2.30.0.tgz &amp;&amp; \\\n    tar -zxvf allure-2.30.0.tgz -C /opt/ &amp;&amp; \\\n    ln -s /opt/allure-2.30.0/bin/allu",
+   "author": "Roman Brauer",
+   "created_ts": 1727276016,
+   "score": 3,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "docker-compose",
+     "dockerfile",
+     "playwright"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Playwright Chromium Doesn't Load Fonts in Production",
+   "url": "https://stackoverflow.com/questions/76499802/playwright-chromium-doesnt-load-fonts-in-production",
+   "text": " I'm using Chromium from Playwright to Convert Html to PDF Buffer without saving the file somewhere, I'm using Next API to do this, so the issue is that locally all my Google Font Links are loaded and the document is beeing displayed correctly and converted, the issue is when i deploy the codebase to DigitalOcean (using App feature and Dockerfile) then the fonts are not loaded, so the resposne and everything gets returned but the Buffer when converted to a document doesn't contain the fonts. \n This is the main function (of the route, exluding not needed logic): \n  import { chromium } from &quo",
+   "author": "bfzli",
+   "created_ts": 1687079590,
+   "score": 4,
+   "comments": 2,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "playwright"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Executable path for chromium not found when code is deployed",
+   "url": "https://stackoverflow.com/questions/77122213/executable-path-for-chromium-not-found-when-code-is-deployed",
+   "text": " I am using Playwright and Chromium where when a user hits a rest endpoint, \n it calls following  test  function: \n  import { chromium } from 'playwright';\n\nconst getPlaywrightExecutablePath = () =&gt; {\n  const executablePath = 'usr/bin/chromium-browser';\n  if (deployedToRemote) {\n    return { executablePath };\n  }\n  // no need to override for local\n  return {};\n};\n\nconst test = async () =&gt; {\n  const browser = await chromium.launch({\n    headless: true,\n    ...getPlaywrightExecutablePath(),\n  });\n};\n  \n It works fine when I run this locally. I can actually not even need to override \n  exec",
+   "author": "karvai",
+   "created_ts": 1694960620,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "javascript",
+     "node.js",
+     "docker",
+     "playwright"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: We Put Chromium on a Unikernel (OSS Apache 2.0)",
+   "url": "https://news.ycombinator.com/item?id=43705144",
+   "text": "We\u2019ve been building infrastructure to spin up browsers for AI agents. Originally, we built[0] it as a pool of warm Docker containers running Chromium, exposing: - Chrome DevTools Protocol (for Playwright&#x2F;Puppeteer) - noVNC (for live view) We\u2019ve been following the unikernel space for a while, so we decided to see if we could get our image on one. We went with Unikraft Cloud[1]. Here\u2019s how it did: - Boot-up time: 10\u201320ms (vs. ~5s for Docker containers) - Near 0 CPU&#x2F;memory consumption when idle - Still ~8GB RAM when active (headful Chromium) Potential use cases: - Standby mode during long-running jobs: unikernels can sleep after X sec of inactivity, reducing clock time costs - Session reuse: auth&#x2F;session cookies persist for hours&#x2F;days. Basically as long as the cookies are valid - Cold start speed: good for low-latency, event-based handling We open sourced it with Apache 2.0! Feel free to fork or submit an issue &#x2F; PR. Open to feedback or suggestions. www.github.com&#x2F;onkernel&#x2F;kernel-images == [0]  https:&#x2F;&#x2F;github.com&#x2F;onkernel&#x2F;kernel-images  [1]  https:&#x2F;&#x2F;unikraft.cloud&#x2F;  [2] Thanks to the Unikraft Cloud team @fhuici @nderjung @razvandeax for helping us figure this out (we're not affiliated) [3] (OPs) @rgarcia @juecd",
+   "author": "juecd",
+   "created_ts": 1744809586,
+   "score": 132,
+   "comments": 46,
+   "extra": {
+    "external": "https://github.com/onkernel/kernel-images"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Open-source Docker image to run Chrome browsers in your cloud",
+   "url": "https://news.ycombinator.com/item?id=41671378",
+   "text": "If you\u2019ve ever worked with web scraping or automation using Puppeteer or Playwright, you know that running Chrome can be tricky. While headless mode (Chrome with no display) often works, some page elements only render in headed mode, forcing you to run Chrome with a display. This usually means bloating your Dockerfile with complex dependencies like xvfb. Updating your server or Lambda container to handle this can increase costs and lead to dependency hell. The Solution: I\u2019ve built a streamlined solution\u2014a Docker image that runs Chrome with all its necessary dependencies and exposes a FastAPI interface. This decouples the browser logic from your main codebase, letting you focus on scraping or automation without worrying about the underlying setup. The container exposes a WebSocket endpoint at ws:&#x2F;&#x2F;localhost:8000&#x2F;ws, allowing you to connect Playwright or Puppeteer over Chrome DevTools Protocol (CDP). For example: browser = await pw.chromium.connect_over_cdp('ws:&#x2F;&#x2F;localhost:8000&#x2F;ws') Each connection to the WebSocket spins up a new Chrome session in headed mode, and you can run multiple sessions concurrently. Unlike other solutions, Finic is fully open-source (Apache 2.0 licensed). You can try it by pulling the official Docker image or cloning the repo at Finic on GitHub ( https:&#x2F;&#x2F;github.com&#x2F;finic-ai&#x2F;finic ) and running `docker-compose up --build`. This approach simplifies handling Chrome for scraping, saves on cloud costs, and keeps your setup clean. Give it a try!",
+   "author": "ayanb9440",
+   "created_ts": 1727449571,
+   "score": 20,
+   "comments": 1,
+   "extra": {
+    "external": "https://hub.docker.com/r/finic/chrome"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: HolyCode \u2013 OpenCode in Docker. Use your Claude subscription. 30 tools",
+   "url": "https://news.ycombinator.com/item?id=47584308",
+   "text": "HolyCode is a Docker image that wraps OpenCode ( https:&#x2F;&#x2F;opencode.ai ), an AI coding agent with a web UI. It ships with 30+ dev tools pre-installed, a headless Chromium&#x2F;Xvfb&#x2F;Playwright stack, s6-overlay for process supervision, and UID&#x2F;GID remapping for correct file permissions on bind mounts. The main problem it solves: rebuilding the same environment every time you switch machines or update a container. All OpenCode state (sessions, settings, MCP configs, plugins) lives in a bind mount outside the container. Rebuild or update the image, your state comes back. *On the API key cost angle:* If you pay for Claude Max or Pro, you can use those credentials directly instead of a separate Anthropic API key. One env var enables it. The plugin reads from the credentials file OpenCode stores on your host. This removes a layer of cost if you're already paying for a subscription. Note: this may be outside what Anthropic's ToS covers. The README is explicit about that. It supports 10+ AI providers (Anthropic, OpenAI, Gemini, Groq, Bedrock, Azure, Ollama, and more). The Claude subscription feature is optional. Set any provider key and it works. oh-my-openagent is also included as an optional plugin (`ENABLE_OH_MY_OPENAGENT=true`). It turns OpenCode into a coordinated multi-agent system with parallel execution and specialized agents. GitHub:  https:&#x2F;&#x2F;github.com&#x2F;coderluii&#x2F;holycode \nDocker Hub:  https:&#x2F;&#x2F;hub.docker.com&#x2F;r&#x2F;coderluii&#x2F;holycode ",
+   "author": "CoderLuii",
+   "created_ts": 1774945786,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "external": "https://github.com/CoderLuii/HolyCode"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Self-hosted Chromium engine with 256 parallel stealth sessions",
+   "url": "https://news.ycombinator.com/item?id=47312509",
+   "text": "I've been working on browser automation infrastructure for a while and kept hitting the same ceiling: Playwright and Puppeteer are great for scripting but fall apart when you need stealth at scale. Cloud-based solutions like Browserbase work but you're sending all your data to a third party and can't control the environment. So we built Owl Browser, a self-hosted Chromium-based engine that runs in a single Docker container. The core technical problem we tried to solve was fingerprint consistency. Most browser automation tools either ignore fingerprinting entirely or apply surface-level patches (spoofing navigator.userAgent, etc.) that fail because the underlying hardware signals remain inconsistent. We went deeper: GPU renderer strings, canvas noise, AudioContext fingerprints, WebGL parameters, font metrics, and timing side-channels all need to be internally consistent for a profile to pass detection. Current numbers: 256 parallel sessions per instance, sub-12ms cold start, 157 MCP tools, RFC 9421 HTTP Message Signatures with Ed25519 for Cloudflare Verified Bot enrollment. For March we're running free stress tests: 100 concurrent real browser sessions against any web app, you get a breakdown of where things fail. Different from k6 or Locust because those send raw HTTP requests and skip everything that runs client-side. Signup at owlbrowser.net. Happy to go deep on the fingerprinting approach or the MCP integration if anyone's curious.",
+   "author": "ahstanin",
+   "created_ts": 1773078333,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://owlbrowser.net/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: How I built a SaaS thanks to my wife",
+   "url": "https://news.ycombinator.com/item?id=42869850",
+   "text": "I\u2019m Micha\u0142, and I\u2019d like to share with you the journey I went through with my wife and how, thanks to her, we built our first SaaS, PDFBolt ( https:&#x2F;&#x2F;pdfbolt.com ). I\u2019ve been a developer for over 10 years. In 2020, I decided to build a side project to learn all aspects of app development\u2014deployment, authentication, payments, frontend, landing pages, etc. While looking for project ideas, I came across the Indie Hackers community, where I found a simple HTML to PDF API project. The creator mentioned a lot of interest in it and that it was generating revenue. I thought I\u2019d build something similar myself and learn a lot in the process. But it wasn\u2019t easy at all. After working from 9 to 5, it\u2019s hard to spend another few hours in front of the computer in the evening. What about other responsibilities? Groceries, cooking, cleaning, hobbies, spending time with my wife? Still, I tried, very slowly. I had breaks lasting several months, and at one point, due to mental health issues, I practically stopped working on the project altogether. My wife worked as a physiotherapist but, due to difficulties in her job, decided to switch to IT with my help, starting as a manual tester. She did it very quickly (maybe six months) and immediately found a job. In mid-2024, she started asking about my old project and insisted that we finish it. Thanks to her enthusiasm, we managed to do it very quickly. I focused on the backend, and she, in addition to testing, handled the entire frontend and landing page. Around the same time, we also adopted a dog from a shelter, which added a lot of positive energy to our lives and helped us stay motivated. In early January 2025, we officially launched the project. It\u2019s been a long journey, and we don\u2019t have any customers yet\u2014we don\u2019t even know if we will, as we have no idea about marketing :) But we\u2019ve learned a lot and are already happy with the journey itself. As for the technical aspects, the app uses: Backend: Kotlin, Spring Boot, Postgres, Redis Frontend: React, Next.js, Docusaurus Auth: Firebase Hosting: Render (the app is Dockerized) Cloudflare R2 for file storage PDFs are generated using Chromium via Playwright. If you have any questions about the tech stack or anything else, feel free to ask! I\u2019ll be happy to answer. Any feedback or criticism will be greatly appreciated. Thank you! :)",
+   "author": "Ametrin",
+   "created_ts": 1738178652,
+   "score": 10,
+   "comments": 1,
+   "extra": {
+    "external": "https://pdfbolt.com/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Managed OpenClaw hosting, 60-second provisioning",
+   "url": "https://news.ycombinator.com/item?id=47121964",
+   "text": "I registered https:&#x2F;&#x2F;clawhosters.com 18 days ago. Wrote the first line of code that same day. The whole thing is live now with paying customers, so I figured it was time to share it here. The problem: deploying OpenClaw (the open-source AI agent framework) is annoying. Docker setup, Nginx config, SSL, firewall rules, Playwright browser installation for web tools, messenger bridge configuration. If you know what you're doing, it probably takes an hour. I got it down to 30-60 seconds. *The provisioning trick: prewarmed VPS* Snapshot-based provisioning alone gets you to about 3 minutes. Hetzner needs ~40s to create the VPS from a snapshot alone. The thing that actually makes it fast is prewarming. I keep 1-2 idle VPS per tier sitting ready. They're already booted from the snapshot, Docker is running, everything is warm. When a customer clicks \"Create Instance,\" I claim a prewarmed server, SSH in, upload configs, start containers. 30-60 seconds, done. A background job monitors the pool and replenishes it. If empty, we fall back to fresh VPS creation (the 3-minute path). In practice, most signups hit a prewarmed server. The snapshot has everything pre-baked: Docker with the OpenClaw image pre-pulled, Playwright Chromium browsers in a named volume, fail2ban, firewall rules. Nothing gets installed at deploy time. *Routing: subdomains, Traefik, and HTTP auth* Each instance gets its own subdomain (like `myagent.clawhosters.com`). Traefik reads route configs from Redis (domain \u2192 instance IP) and proxies to the right VPS. When an IP changes, Rails updates Redis and Traefik picks it up dynamically. It also handles optional HTTP basic auth per instance. On each VPS, Nginx validates the Host header and returns 403 for direct IP access. The chain: internet \u2192 Traefik (routing + auth) \u2192 VPS Nginx (Host validation) \u2192 OpenClaw gateway. *Firewall: locked to my server's IP* Every instance gets a Hetzner Cloud firewall during provisioning. Ports are only open to my main server's IP, everything else is blocked. Customer VPS instances aren't directly reachable from the internet. Even if someone finds an instance IP, Hetzner drops the packets before they hit the VPS. *The managed LLM proxy* Each plan includes a managed LLM proxy. Instances talk to my proxy, and the proxy routes to whatever provider I've configured. The security model: no API keys on the instances. Authentication is IP-based. Every VPS has a unique Hetzner IP and the firewall only allows traffic from my server. No tokens to leak, no credentials on customer machines. Streaming was the hardest part. LLM responses come as SSE, and TCP chunks don't respect event boundaries. The proxy reassembles partial chunks on `\\n\\n` boundaries before forwarding. I keep only the last 4KB in a tail buffer to extract usage stats from the final `[DONE]` chunk without holding the entire response in memory. Every request gets logged with tokens, cache hits, cost in microcents, provider, model. Rate limiting is per-instance, backed by Redis counters. I'd rather skip rate limits briefly than block the proxy. Customers can also bring their own API key (BYOK mode). *Other bits:* Optional SSH access into containers for power users. ZeroTier sidecar for private network connectivity. Hot config reload via SIGUSR1 without container restarts. *Stack:* Rails 8, PostgreSQL, Sidekiq, Hetzner Cloud API, Docker on instances. The entire platform runs as a namespace within a single Rails app. Built in about 2-3 weeks. *Where it's at:* 180 customers, 46 running instances, 36 paying customers, 10 still in trial. 3 tiers from \u20ac19&#x2F;mo to \u20ac59&#x2F;mo. I also just launched an affiliate program (15% recurring for 12 months): https:&#x2F;&#x2F;clawhosters.com&#x2F;affiliate Ask me anything about the provisioning architecture, the routing setup, or any of the Hetzner-specific gotchas. There were plenty.",
+   "author": "yixn_io",
+   "created_ts": 1771852796,
+   "score": 2,
+   "comments": 2,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: We Put Chromium on a Unikernel (OSS Apache 2.0)",
+   "url": "https://news.ycombinator.com/item?id=43723270",
+   "text": "The big motivation we had for trying to do this on a unikernel is actually the session pause&#x2F;resume. The fast cold restart is a nice addition (or put the other way, a super slow restart would prohibit session pause&#x2F;resume from being useful)",
+   "author": "juecd",
+   "created_ts": 1744931985,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: We Put Chromium on a Unikernel (OSS Apache 2.0)",
+   "url": "https://news.ycombinator.com/item?id=43723249",
+   "text": "Yes",
+   "author": "juecd",
+   "created_ts": 1744931804,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: We Put Chromium on a Unikernel (OSS Apache 2.0)",
+   "url": "https://news.ycombinator.com/item?id=43717411",
+   "text": "yes, that's the one..   https:&#x2F;&#x2F;unikraft.cloud&#x2F;#pricing ",
+   "author": "bzmrgonz",
+   "created_ts": 1744900207,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: We Put Chromium on a Unikernel (OSS Apache 2.0)",
+   "url": "https://news.ycombinator.com/item?id=43716443",
+   "text": "As the mentioned acquiree, I agree :-) &gt; I'm surprised the unikernel community hasn't focused on this application sooner. There just wasn\u2019t a compelling usecase before agents to need a serverless browser. And Chromium is basically an OS-in-a-box already, and Unikraft has now matured enough to supply the unikernel scaffolding to link it all together (coordinated by Dagger, it seems!)",
+   "author": "avsm",
+   "created_ts": 1744896126,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

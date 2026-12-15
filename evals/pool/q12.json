@@ -1,0 +1,266 @@
+{
+ "id": "q12",
+ "question": "FastAPI background tasks vs Celery for background jobs",
+ "captured_at": "2026-12-15T18:54:57Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "Are there any task queue libraries with the ergonomics of FastAPI",
+   "url": "https://www.reddit.com/r/Python/comments/u6g9bf/are_there_any_task_queue_libraries_with_the/",
+   "text": "Apr 18, 2022\u00a0\u00b7 Fastapi can do some background tasks. Unfortunately seems like celery is the best option. You can always make \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Using Background Tasks in FastAPI: An Easy Way to Boost App",
+   "url": "https://www.reddit.com/r/Python/comments/15n89zm/using_background_tasks_in_fastapi_an_easy_way_to/",
+   "text": "Aug 10, 2023\u00a0\u00b7 Using Background Tasks in FastAPI: An Easy Way to Boost App Performance and Reliability I recently wrote an \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "FastAPI Background Tasks \u2014 The Ninjas of Your API",
+   "url": "https://www.reddit.com/r/Python/comments/16q89p6/fastapi_background_tasks_the_ninjas_of_your_api/",
+   "text": "Sep 23, 2023\u00a0\u00b7 In FastAPI they are simple as they are not trying to replace more complex ETL tools but just trying to give a simplified \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "await celery task in fastapi : r/learnpython",
+   "url": "https://www.reddit.com/r/learnpython/comments/phqbp1/await_celery_task_in_fastapi/",
+   "text": "Sep 4, 2021\u00a0\u00b7 Hi, I have created some background tasks in celery which could take ~10 mins, users could request results of the task \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "learnpython",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "await for celery result.get () : r/FastAPI",
+   "url": "https://www.reddit.com/r/FastAPI/comments/phq9jk/await_for_celery_resultget/",
+   "text": "Sep 4, 2021\u00a0\u00b7 Hi, I have created some background tasks in celery which could take ~10 mins, users could request results of the task \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "FastAPI",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "FastAPI with celery and rabbitmq : r/Python",
+   "url": "https://www.reddit.com/r/Python/comments/qox33b/fastapi_with_celery_and_rabbitmq/",
+   "text": "Nov 7, 2021\u00a0\u00b7 For some reasons i need to write rest api, where i also needed to use celery with rabbitmq broker and mysql backend. \u2026Read more",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: AgentServe \u2013 A open-source framework for hosting scalable AI agents",
+   "url": "https://news.ycombinator.com/item?id=41997536",
+   "text": "Hey HN! I am super excited (and slightly nervous) to introduce AgentServe! AgentServe is a framework to make hosting scalable AI agents as easy as possible. With 4 lines of code AS wraps your agent (any framework) in a FastAPI and connects it to a Task Queue (celery or redis). Why Should You Care? Standardized Communication Pattern: AgentServe proposes that all agents should communicate with each other and the outside world with \u201cTasks\u201d that can be submitted in a sync or async way. This simple API wil enable Framework Agnostic: No favorites. OpenAI, LangChain, LlamaIndex, CrewAI are all welcome. AS provides an entry point for the outside world to engage with your agent. Task Queuing: For when your agents need a little help managing their to-do list. For scale or Asyncronous background agents, AgentServe connects with Redis or Celery Queues. Batteries Included: AgentServe aims to remove a lot of the boiler plate of writing an API, managing validation, errros ect. Next on the roadmap is introducing a miiddleware pattern to add auth, observability or anything else you can think of. Why Are We Here? I want your feedback, your ideas, and maybe even your code contributions. This is an open invitation to our Discord server and give honest burtal feedback. Join Us! [Discord]( https:&#x2F;&#x2F;discord.gg&#x2F;JkPrCnExSf ) [GitHub]( https:&#x2F;&#x2F;github.com&#x2F;PropsAI&#x2F;agentserve )\nFork it, star it, or just stare at it. We won't judge. What's Next? We're working on streaming responses, detail hosting instructions for each cloud. And eventually created a one click hosting option and managed queue with an AgentServe Cloud (but lets not get ahead of outselves) Thank you for reading, please check it out and let me know if this is useful. Cheers, Peter Kirkham",
+   "author": "k11kirky",
+   "created_ts": 1730307797,
+   "score": 9,
+   "comments": 2,
+   "extra": {
+    "external": "https://github.com/PropsAI/agentserve"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: 4-model AI pipeline that handles 952 photo specs across 172 countries",
+   "url": "https://news.ycombinator.com/item?id=45409719",
+   "text": "Hey HN! After watching my mom pay $17 to get a passport photo at CVS (literally just a white background photo), and seeing \u201cvisa agents\u201d charge $150+ for DV lottery applications (which are FREE), I went down a rabbit hole.\nTurns out there are 952+ different photo specifications across various documents worldwide. US passport wants 2x2 inches. DV lottery needs 600x600px. Schengen visa requires 35x45mm. Japanese visa needs specific head-to-photo ratio. It\u2019s insane.\nWhat makes this different from competitors:\n Multi-Model AI Pipeline:\n \u2022GFPGAN - Fixes low quality photos, enhances faces (your 2015 phone photo? Fixed)\n \u2022BiRefNet - Removes backgrounds WITH accurate hair detection (curly hair nightmare solved)\n \u2022MediaPipe - Validates face angle, eye level, head position in real-time\n \u2022RealESRGAN - Upscales potato quality images to HD\nMost competitors use basic OpenCV or one model. I chain 4 models for accuracy.\n Real-time Compliance Validation:\nInstead of \u201cupload and pray\u201d, you get instant feedback:\n \u2022Head too tilted?  Shows angle needed\n \u2022Shadow on face?  Highlights problem area\n \u2022Wrong dimensions?  Auto-fixes\n \u2022Background not uniform?  AI replaces it\nThis catches issues BEFORE you waste money printing&#x2F;submitting.\n Photo Vault System:\nNobody talks about this problem: families need photos for multiple documents over time. Built a vault system where you can:\n \u2022Store original + processed versions\n \u2022Generate for different documents from same source\n \u2022Share vault with family (one photo session for all kids)\n \u2022Import from previous orders\nPerfect for immigrant families dealing with constant paperwork.\n Privacy Architecture:\n \u2022Photos process \u2192 deliver \u2192 DELETE immediately\n \u2022No training on user photos\n \u2022No permanent storage unless you explicitly use vault\n \u2022Client-side processing where possible\n \u20222FA + OAuth available\nTechnical details:\n \u2022Frontend: Next.js + React\n \u2022AI Pipeline: Python + FastAPI\n \u2022Models: Hosted on CPU instances (low price)\n \u2022Database: PostgreSQL for specs, Redis , Celery for queues\n \u2022Payment: Stripe (no crypto bs)\nPricing:\n$3.99 single photo, $2.49&#x2F;photo in bundles. Intentionally undercut everyone because $50 for a cropped photo is criminal.\nThe boring numbers:\n \u202230k+ photos processed\n \u202215 second average processing time\n \u202299.7% acceptance rate at government offices\n \u2022Supporting 172 countries\nWhy I built this:\nThe visa&#x2F;immigration photo industry is built on information asymmetry. People don\u2019t know requirements \u2192 panic \u2192 overpay for \u201cprofessional\u201d help. It\u2019s a $2B industry built on cropping photos to specific pixels.\nMy goal: Make it so cheap and easy that the predatory \u201cvisa consultants\u201d go extinct.\nAsk me anything about the AI pipeline, compliance validation logic, or why passport photo requirements are stuck in 1990!\nP.S. Yes, it handles the infamous \u201cno smiling\u201d requirement. The AI actually detects smiles and warns you. Because apparently showing happiness is a security threat",
+   "author": "romanpodpriatov",
+   "created_ts": 1759110822,
+   "score": 3,
+   "comments": 0,
+   "extra": {
+    "external": "https://visapics.org/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: A tool to create and evaluate document processing pipelines for RAG",
+   "url": "https://news.ycombinator.com/item?id=47542679",
+   "text": "Hey HN, I built [ragbandit]( https:&#x2F;&#x2F;ragbandit.com ), a tool to help you evaluate different document processing pipelines for the retrieval stage of your RAG systems. I was a bit overwhelmed with the different ways that you can process documents to create embeddings for RAG, so I wanted to create a tool to experiment with different OCR models, refining the OCR results, different chunking methods, and different embedding models. You can:\n- search processed documents in the playground\n- evaluate the retrieval results using an llm-as-judge (not perfect, but can be a useful signal)\n- compare different datasets (using aggregate metrics or by side by side comparison in the playground) You can also manually inspect the results of each query, and of each intermediate document processing result. To get a better idea, check out one of the use cases:  https:&#x2F;&#x2F;ragbandit.com&#x2F;use-cases&#x2F;optimizing-insurance-documen...  To be completely fair, I haven't added that many options for the different stages of the document processing pipeline! There are tons of features that I'd like to add, but I've already spent quite a bit of time on this, so I'd really appreciate it if you could let me know if this is something that could be useful for you&#x2F;you find interesting. Would you use something like this? Tech stack: Postgres (with pgvector), fastapi, [ragbandit-core]( https:&#x2F;&#x2F;github.com&#x2F;MartimChaves&#x2F;ragbandit-core ) (the document processing core is open source), typescript with react, celery for background tasks (and redis as the broker). It's currently a credits-based subscription with optional top-ups. You can get 1000 credits to try it out (I ask for card info for these 1000 credits as a spam filter). Thanks,\nMartim",
+   "author": "martimchaves",
+   "created_ts": 1774619591,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://ragbandit.com"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: PR Slop Stopper",
+   "url": "https://news.ycombinator.com/item?id=46734974",
+   "text": "I created a github app that allows people to label suspicious LLM slop prs based on heuristic driven scoring of the submitter's github profile, activity, and activity on the repo itself. Profiles and PRS that fail heuristics have the PR labelled appropriately. I might also add LLM based scoring in the future, but for now this project uses only heuristic based scoring. People who have already merged to the repo that the app is installed on should be exempted from the scan. The project is a FastAPI service that processes requests using background tasks ( https:&#x2F;&#x2F;fastapi.tiangolo.com&#x2F;tutorial&#x2F;background-tasks&#x2F;#depe... ), to allow for the github webhooks to return in a timely manner. Might have to upgrade to a proper celery worker if this takes off. Github app link:  https:&#x2F;&#x2F;github.com&#x2F;apps&#x2F;pr-slop-stopper  The project uses UV for dependency management, ty for type checking and ruff for linting. AI DISCLOSURE: I heavily used Claude Code to generate this, but I did read the code during development to ensure it aligned with my personal tastes and habits. NOTE: I have not been able to test this myself, I tried making a fake github account and test it via forking the source repo (I have the app installed on source repo). Unfortunately, github does not allow forking repos to new accounts under a week old. I verified that the webhook urls are configured correctly with secrets properly being accepted by the server, but have not been able to guarantee functionality. If someone would like, feel free to open a low quality PR and lets see if it gets flagged! (I can almost guarantee it will break since I haven't been able to test this live yet. But a broken thing is the first step to a working thing)",
+   "author": "vmazi",
+   "created_ts": 1769188440,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/vmazi/pr-slop-stopper"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Smol Invoice Agent, invoice processor that learns from your corrections",
+   "url": "https://news.ycombinator.com/item?id=47693967",
+   "text": "Hey HN, I built a small app, called Smol Invoice Agent. You can upload invoices, have them parsed, and correct the parsed data. The corrections are saved, and the next time you upload a similar invoice, the agent may apply them automatically if they make sense. You can provide feedback on the automatically applied corrections. Rejected corrections are immediately reverted, and you can add an explanation, which will be taken into account the next time the agent encounters a similar invoice. Here's a 4 min demo showing the full feedback loop in action:  https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=txaJ0OhOFVw  Export as JSON or CSV. You can also use it via the API. Tech stack: Postgres (with pgvector), FastAPI, Claude for extraction, Celery + Redis for background processing, TypeScript with React, Voyage AI for embeddings, Mistral for OCR (with pymupdf fallback). It's pay-as-you-go, no subscription required, just top up your account and use as needed. You can try it for free. I'd really appreciate hearing what you think, especially if you deal with invoices regularly. Is the correction&#x2F;feedback loop something that would actually save you time? Thanks!\nMartim",
+   "author": "martimchaves",
+   "created_ts": 1775671476,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://smolinvoiceagent.com/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: PingCRM \u2013 Open-source personal networking CRM",
+   "url": "https://news.ycombinator.com/item?id=47423835",
+   "text": "Hey HN, Robin Dunbar figured the human brain caps out at roughly 150 stable relationships. After that, people just fall off. Not because you stop caring, but because you can't track that many threads at once. I built PingCRM to push past that limit, not by making you remember more, but by handling the part you're bad at: noticing who's going cold and drafting something worth sending. CRMs exist, but they're built for sales teams. I wanted something for one person maintaining their own network. Specifically: (1) Pull in conversations I'm already having. Gmail threads, Telegram DMs, Twitter DMs, LinkedIn messages, no manual logging. (2) Tell me who's going cold. A relationship score (0\u201310) based on recency, frequency, reciprocity, and breadth of interaction. (3) Draft the message for me. Claude reads your conversation history, picks the right tone (formal vs. casual), and writes a follow-up that references why now is a good time, like a job change, a long silence, or a fundraising announcement they just posted. How it works: Connect your accounts in Settings. A Chrome extension handles LinkedIn (calls the Voyager API from your browser, cookies never leave the extension).\nBackground sync runs on Celery beat. Gmail every 6h, Telegram and Twitter daily, LinkedIn on page visit. The suggestion engine runs once a day: picks 5 contacts from two pools (active relationships going cold + dormant contacts worth reviving), applies cooldowns so you're not pinging someone every week, and generates AI drafts. Identity resolution merges the same person across platforms. Deterministic on email&#x2F;phone, probabilistic on name+company+username similarity. Stack: Python&#x2F;FastAPI, PostgreSQL, Redis&#x2F;Celery, Next.js 15&#x2F;React 19, Anthropic Claude API. ~1,100 tests across backend and frontend. Self-hostable via Docker Compose (one command) or manual setup. AGPL-3.0. A hosted version is coming for people who don't want to run infrastructure. Repo:  https:&#x2F;&#x2F;github.com&#x2F;sneg55&#x2F;pingcrm  Docs:  https:&#x2F;&#x2F;docs.pingcrm.xyz  Landing:  https:&#x2F;&#x2F;pingcrm.xyz  I'd love feedback on the approach. The thing I'm least sure about is whether 5 suggestions&#x2F;day is the right number, and whether the scoring formula actually captures what matters in a relationship. Happy to talk architecture or answer questions.",
+   "author": "sneg55",
+   "created_ts": 1773830002,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "external": "https://github.com/sneg55/pingcrm"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: AgentServe \u2013 A open-source framework for hosting scalable AI agents",
+   "url": "https://news.ycombinator.com/item?id=42008152",
+   "text": "Thanks! Would love any feedback on how to improve it",
+   "author": "k11kirky",
+   "created_ts": 1730390240,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: AgentServe \u2013 A open-source framework for hosting scalable AI agents",
+   "url": "https://news.ycombinator.com/item?id=42007390",
+   "text": "Epic!",
+   "author": "enigmatica",
+   "created_ts": 1730385644,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Background Tasks - FastAPI",
+   "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+   "text": "They tend to require more complex configurations, a message/job queue manager, like RabbitMQ or Redis, but they allow you to run background tasks in multiple processes, and especially, in multiple servers.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Asynchronous Tasks with FastAPI and Celery | TestDriven.io",
+   "url": "https://testdriven.io/blog/fastapi-and-celery/",
+   "text": "Objectives By the end of this tutorial, you will be able to: Integrate Celery into a FastAPI app and create tasks. Containerize FastAPI, Celery, and Redis with Docker. Run processes in the background with a separate worker process. Save Celery logs to a file. Set up Flower to monitor and administer Celery jobs and workers. Test a Celery task with both unit and integration tests. Background ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Celery and Background Tasks. Using FastAPI with long running tasks | by ...",
+   "url": "https://medium.com/@hitorunajp/celery-and-background-tasks-aebb234cae5d",
+   "text": "The delay () method sends the task to Celery to be processed, and FastAPI will return immediately. Celery is responsible for executing the background tasks when they are added to the queue.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "What's the difference between FastAPI background tasks and Celery tasks?",
+   "url": "https://stackoverflow.com/questions/74508774/whats-the-difference-between-fastapi-background-tasks-and-celery-tasks",
+   "text": "To see an example, check the Project Generators, they all include Celery already configured. But if you need to access variables and objects from the same FastAPI app, or you need to perform small background tasks (like sending an email notification), you can simply just use BackgroundTasks. Have a look at this answer as well.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Celery with FastAPI: Task Queue Tutorial | Medium",
+   "url": "https://medium.com/@Aman-tech/how-to-run-background-tasks-with-celery-and-fastapi-7923528cfb73",
+   "text": "Elevate your FastAPI app's efficiency with this Celery tutorial. Learn seamless integration, task queues, and distributed processing for optimal performance",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "FastAPI background tasks: when to use Celery - hivenet.com",
+   "url": "https://www.hivenet.com/post/fastapi-background-tasks",
+   "text": "Learn when FastAPI BackgroundTasks is enough, when to use Celery, and how task duration, retries, and process failure affect the choice.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

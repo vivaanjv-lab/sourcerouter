@@ -1,0 +1,207 @@
+{
+ "id": "q05",
+ "question": "ModuleNotFoundError No module named torch after pip install",
+ "captured_at": "2026-12-15T18:54:40Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "PierrunoYT/Kokoro-TTS-Local",
+   "url": "https://github.com/PierrunoYT/Kokoro-TTS-Local",
+   "text": "A local implementation of the Kokoro Text-to-Speech model, featuring dynamic module loading, automatic dependency management, and a web interface.",
+   "author": "PierrunoYT",
+   "created_ts": 1736865437,
+   "score": 379,
+   "comments": 0,
+   "extra": {
+    "kind": "repo",
+    "stars": 379,
+    "pushed_ts": 1791367605,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "import stainx fails when numpy is not installed",
+   "url": "https://github.com/rendeirolab/stainx/issues/41",
+   "text": "`import stainx` fails with `ModuleNotFoundError: No module named 'numpy'` in an environment that was created by installing only `stainx`.\n\n### Environment\n\n- macOS 26.5.1 (Apple M4), Python 3.12.12, pip 26.3.1, in a new virtual environment\n- The same result on Linux x86_64 (Ubuntu 22.04.5), Python 3.12.11, pip 25.0.1\n\n### Steps to reproduce\n\n```bash\npython3.12 -m venv venv\nvenv/bin/pip install \"stainx==0.1.6\"\nvenv/bin/python -c \"import stainx\"\n```\n\n### Observed\n\n`pip` installs `stainx 0.1.6` and `torch 2.15.0`, and no numpy:\n\n```text\n$ venv/bin/pip list | grep -i -E \"^(torch|stainx|numpy) \"\nst",
+   "author": "SamirMoustafa",
+   "created_ts": 1797163752,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "`import keras` fails with a raw ModuleNotFoundError when the backend is not installed",
+   "url": "https://github.com/keras-team/keras/issues/24537",
+   "text": "With keras 3.16.0 in a clean environment (`pip install keras` and nothing else), `import keras` fails with\n\n```\n  File \".../keras/src/tree/optree_impl.py\", line 13, in <module>\n    from tensorflow.python.trackable.data_structures import ListWrapper\nModuleNotFoundError: No module named 'tensorflow'\n```\n\nThe user never picked tensorflow, it's just the default, and the error doesn't say that Keras needs a backend or how to install one. `KERAS_BACKEND=jax` and `KERAS_BACKEND=torch` fail the same way (`No module named 'jax'`, `No module named 'torch'`).\n\nThe pluggable backends already give a good m",
+   "author": "MarcosAsh",
+   "created_ts": 1796665412,
+   "score": 0,
+   "comments": 2,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "[\u6f2b\u5267/\u89c6\u9891] ComfyUI \u8dd1 Wan2.1/Wan2.2/HunyuanVideo \u62a5\u9519 No module named 'triton' \u6216 SageAttention \u7f16\u8bd1\u5931\u8d25",
+   "url": "https://github.com/huhu997/windows-local-ai-fix/issues/11",
+   "text": "### \u95ee\u9898\u63cf\u8ff0 / \u89e6\u53d1\u75c7\u72b6\n\u5728 Windows \u8fd0\u884c Wan2.1 / Wan2.2 / HunyuanVideo / FramePack \u7b49\u6f2b\u5267\u89c6\u9891\u5de5\u4f5c\u6d41\u5f00\u542f\u52a0\u901f\u8282\u70b9\u65f6\u62a5\u9519\uff1a\n```text\nModuleNotFoundError: No module named 'triton'\nModuleNotFoundError: No module named 'sageattention'\nRuntimeError: Cannot find compiler 'cl.exe' in PATH\n```\n\n### \u6838\u5fc3\u539f\u56e0\n1. \u5b98\u65b9 `triton` \u4ec5\u652f\u6301 Linux\uff0cWindows \u5fc5\u987b\u5b89\u88c5\u793e\u533a\u9002\u914d\u5305 **`triton-windows`**\u3002\n2. `SageAttention` \u4f9d\u8d56 `triton-windows` \u4e0e MSVC \u7f16\u8bd1\u5668\uff0c\u4e14 ComfyUI \u4fbf\u643a\u5305\u7528\u6237\u5e38\u8bef\u88c5\u5230\u5168\u5c40 Python \u800c\u975e `python_embeded`\u3002\n\n### \u5206\u6b65\u89e3\u51b3\u65b9\u6cd5\uff08\u53ef\u76f4\u63a5\u590d\u5236\uff09\n**1. \u5728 `ComfyUI_windows_portable` \u6839\u76ee\u5f55\u6838\u5bf9\u5185\u7f6e Python / PyTorch / CUDA \u7248\u672c\uff1a**\n```powershell\n.\\python_embeded\\python.exe -c \"import sys, torch; print('Python:'",
+   "author": "huhu997",
+   "created_ts": 1797159839,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "# [README]\u6267\u884c\"pip install -e . \"\uff0c\u62a5\u9519\u4fe1\u606f\uff1aModuleNotFoundError: No module named 'setuptools.backends'",
+   "url": "https://github.com/RossiLH/Model-Viz/issues/1",
+   "text": "## \u7f3a\u9677\n\u53c2\u8003README\u6587\u6863\uff0c\u4f7f\u7528\u201cpip install -e .\u201d\u8fdb\u884c\u5b89\u88c5\uff0c\u62a5\u4ee5\u4e0b\u9519\u8bef\uff1a\n``` shell\n$ git clone https://github.com/RossiLH/Model-Viz\n$ cd Model-Viz/\n$ python3 -V\nPython 3.12.3\n$ python3 -m venv .venv\n$ source .venv/bin/activate\n$ pip install --upgrade pip setuptools wheel\n$ pip show setuptools\nName: setuptools\nVersion: 83.0.0\nSummary: Most extensible Python build backend with support for C/C++ extension modules\nHome-page:\nAuthor:\nAuthor-email: Python Packaging Authority <distutils-sig@python.org>\nLicense-Expression: MIT\nLocation: /home/pubx/.local/lib/python3.12/site-packages\nRequires:\nRequired-by: model-hosting-conta",
+   "author": "vincepx",
+   "created_ts": 1796200778,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "detectron2 installation - No module named 'torch'",
+   "url": "https://stackoverflow.com/questions/79095041/detectron2-installation-no-module-named-torch",
+   "text": " I am trying to install detectron2 on ubuntu and face a weird python dependency problem. In short - pytorch is installed (with pip), torchvision is installed (with pip), but when I run \n  pip install 'git+https://github.com/facebookresearch/detectron2.git'\n  \n I get error ModuleNotFoundError: No module named 'torch' \n as for dependencies \n  (detectron2_test) ubuntu@LAPTOP:~$ pip install torchvision\nRequirement already satisfied: torchvision in ./detectron2_test/lib/python3.12/site-packages (0.19.1+cu118)\nRequirement already satisfied: numpy in ./detectron2_test/lib/python3.12/site-packages (fr",
+   "author": "Lech Migdal",
+   "created_ts": 1729097200,
+   "score": 6,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pytorch"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How can I fix this pytorch error on Windows? (ModuleNotFoundError: No module named 'torch')",
+   "url": "https://stackoverflow.com/questions/58864070/how-can-i-fix-this-pytorch-error-on-windows-modulenotfounderror-no-module-nam",
+   "text": "  Edit:  You might want to skip to the end of the question first, I've followed some advice in comments / answers and the current error is different from the original (appears to be related to numpy possibly). \n\n This error  ModuleNotFoundError: No module named 'torch'  shows up in tons of threads, I've been trying solutions all day. I'll go through my troubleshooting steps one by one, using the solutions suggested in threads. \n\n System info:\nWindows 10 \n\n    \n    \n\n First thing I did was follow the instructions on Pytorch, installed Anaconda and did this using the correct settings for my mach",
+   "author": "J.Todd",
+   "created_ts": 1573758256,
+   "score": 10,
+   "comments": 3,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "python-3.x",
+     "anaconda",
+     "pytorch",
+     "conda"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "ModuleNotFoundError: No module named 'torch' - Conda Enviroment",
+   "url": "https://stackoverflow.com/questions/76645700/modulenotfounderror-no-module-named-torch-conda-enviroment",
+   "text": " I'm trying to import module torch at jupyter notebook, but the error message appers: &quot;ModuleNotFoundError: No module named 'torch'&quot;. But I already installed the package. \n When I run the command below, seem to be already installed as well \n **!pip install torch==2.0.0 \n Requirement already satisfied: torch==2.0.0 in c:\\users\\br\\appdata\\local\\miniconda3\\envs\\models\\lib\\site-packages (2.0.0)\nRequirement already satisfied: filelock in c:\\users\\br\\appdata\\local\\miniconda3\\envs\\models\\lib\\site-packages (from torch==2.0.0) (3.12.2)\nRequirement already satisfied: typing-extensions in c:\\us",
+   "author": "William Kenji Gushikem",
+   "created_ts": 1688870869,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "ModuleNotFoundError: No module named 'tools.nnwrap'",
+   "url": "https://stackoverflow.com/questions/56859803/modulenotfounderror-no-module-named-tools-nnwrap",
+   "text": " I tried to install  torch  using: \n  pip install torch\n  \n Installation started, but after a few seconds I got the error: \n  from tools.nnwrap import generate_wrappers as generate_nn_wrappers\n\nModuleNotFoundError: No module named 'tools.nnwrap'\n  \n  OS:  Windows \n",
+   "author": "Monu",
+   "created_ts": 1562100188,
+   "score": 105,
+   "comments": 17,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pytorch"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "ModuleNotFoundError: No module named 'sahi.model'",
+   "url": "https://stackoverflow.com/questions/77976560/modulenotfounderror-no-module-named-sahi-model",
+   "text": "  import cv2\nfrom sahi.predict import predict\nfrom sahi.model import Yolov5DetectionModel\nfrom sahi.utils.cv import read_image\n  \n  sahi.predict  and  sahi.utils  works fine but  sahi.model  gives me error: \n \n ModuleNotFoundError: No module named 'sahi.model' \n \n Installed \n \n pip install torch torchvision torchaudio \n pip install sahi \n pip install yolov5 \n \n Versions \n \n Pip version : pip 23.1.2 \n Python version : Python 3.11.4 \n \n I tried to downgrade sahi to 0.10.8 by using pip install sahi==0.10.8 it didn`t work aswell \n",
+   "author": "Berkhan Guzeller",
+   "created_ts": 1707650141,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "yolov5"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "ModuleNotFoundError: No module named 'eval'",
+   "url": "https://stackoverflow.com/questions/74937119/modulenotfounderror-no-module-named-eval",
+   "text": "  import os\nimport time\nimport importlib\nimport json\nfrom collections import OrderedDict\nimport logging\nimport argparse\nimport numpy as np\nimport random\nimport time\nfrom  eval import plot_accuracy_epoch, plot_loss_epoch, make_heat_map\nfrom tqdm.notebook import tqdm\n\nimport torch\nimport torch.nn as nn\nimport torch.optim\nimport torch.utils.data\nimport torch.backends.cudnn\nimport torchvision.utils\nimport torch.nn.functional as F\n\nfrom REPVGG_main import REPVGG\nfrom block import fcbn, block\nfrom dataloader import get_loader\n\n\ndef parse_args():\n    parser = argparse.ArgumentParser()\n    # model con",
+   "author": "Nikhil K Shaji",
+   "created_ts": 1672210361,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "model",
+     "training-data"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Ghost \u2013 Local-first agent that runs and auto-fixes Python tests",
+   "url": "https://news.ycombinator.com/item?id=46294906",
+   "text": "Hey, This is my first time here, but I really need good reviews and insights from professionals and people. I built Ghost because I have a bad habit: I write code first, tell myself I\u2019ll write the tests later, and then never do because setting up mocks and imports breaks my flow state.\nI wanted a tool that acts less like a chatbot and more like a background daemon that handles the grunt work.\nWhat it does:\nGhost watches your file system. When you save a .py file, it:\nScans Context: Instead of dumping raw files, it uses Python\u2019s ast module to map functions and classes to minimize token usage.\nGenerates: Writes a pytest suite using your local LLM (Ollama) or Groq.\nExecutes & Heals: Runs the test in a subprocess. If it fails (e.g., ModuleNotFoundError or syntax errors), it captures the stderr, feeds it back to the model, and patches the file automatically.\nThe \"Judge\" Problem:\nA big issue with AI testing tools is that they often modify tests to match buggy code (\"testing the implementation\"). I added a \"Judge\" step: if a test fails due to a logic error (AssertionError), a separate prompt analyzes whether the source code is buggy or the test is wrong. If the code is buggy, it halts and alerts you rather than fixing the test to pass.\nStack:\nPython (Watchdog, Rich)\nLLM Support: Ollama (Local), Groq (Fast), OpenAI.\nLicense: MIT\nIt\u2019s definitely still in beta, but the self-healing loop is working well for my side projects. I\u2019d love feedback on the AST context injection strategy or the self-healing logic.\nRepo:  https:&#x2F;&#x2F;github.com&#x2F;tripathiji1312&#x2F;ghost \nPip: pip install ghosttest",
+   "author": "swarnim1312",
+   "created_ts": 1765921119,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/tripathiji1312/ghost"
+   }
+  }
+ ]
+}

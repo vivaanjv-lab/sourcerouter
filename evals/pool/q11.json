@@ -1,0 +1,398 @@
+{
+ "id": "q11",
+ "question": "how to test async code with pytest",
+ "captured_at": "2026-12-15T18:54:54Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "pytest-dev/pytest-asyncio",
+   "url": "https://github.com/pytest-dev/pytest-asyncio",
+   "text": "Asyncio support for pytest",
+   "author": "pytest-dev",
+   "created_ts": 1428711485,
+   "score": 1673,
+   "comments": 52,
+   "extra": {
+    "kind": "repo",
+    "stars": 1673,
+    "pushed_ts": 1796845225,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "google-labs-code/jules-awesome-list",
+   "url": "https://github.com/google-labs-code/jules-awesome-list",
+   "text": "Some awesome prompts for Jules Agent",
+   "author": "google-labs-code",
+   "created_ts": 1747522158,
+   "score": 3208,
+   "comments": 50,
+   "extra": {
+    "kind": "repo",
+    "stars": 3208,
+    "pushed_ts": 1782846485,
+    "archived": false,
+    "license": null,
+    "language": null
+   }
+  },
+  {
+   "source": "github",
+   "title": "timofurrer/awesome-asyncio",
+   "url": "https://github.com/timofurrer/awesome-asyncio",
+   "text": "A curated list of awesome Python asyncio frameworks, libraries, software and resources",
+   "author": "timofurrer",
+   "created_ts": 1477994685,
+   "score": 5176,
+   "comments": 29,
+   "extra": {
+    "kind": "repo",
+    "stars": 5176,
+    "pushed_ts": 1764598740,
+    "archived": false,
+    "license": "NOASSERTION",
+    "language": null
+   }
+  },
+  {
+   "source": "github",
+   "title": "dbfixtures/pytest-postgresql",
+   "url": "https://github.com/dbfixtures/pytest-postgresql",
+   "text": "This is a pytest plugin, that enables you to test your code that relies on a running PostgreSQL Database. It allows you to specify fixtures for PostgreSQL process and client.",
+   "author": "dbfixtures",
+   "created_ts": 1472765760,
+   "score": 533,
+   "comments": 14,
+   "extra": {
+    "kind": "repo",
+    "stars": 533,
+    "pushed_ts": 1797306445,
+    "archived": false,
+    "license": "LGPL-3.0",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "FreeOpcUa/opcua-asyncio",
+   "url": "https://github.com/FreeOpcUa/opcua-asyncio",
+   "text": "OPC UA sync and async library for python",
+   "author": "FreeOpcUa",
+   "created_ts": 1533195942,
+   "score": 1531,
+   "comments": 194,
+   "extra": {
+    "kind": "repo",
+    "stars": 1531,
+    "pushed_ts": 1796916649,
+    "archived": false,
+    "license": "LGPL-3.0",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "test: declare pytest-asyncio for the async tests",
+   "url": "https://github.com/elfensky/macos-apps-mcp/issues/656",
+   "text": "Tests drive async code by hand. The standard's tool for async or HTTP code is a plugin.\n\nChapter: `knowledge/developer/stack/testing.md` \u00a7 Python (\"`pytest-asyncio`, `pytest-httpx` \u2014 async or HTTP code\").\n\n## Evidence\n\n- 12 package modules define `async def` code (the daemon, the runtime worker seam, the dashboard).\n- No test declares `pytest.mark.asyncio` or an `anyio` marker; async cases call `asyncio.run`/`anyio.run` by hand (59 hits under `tests/`).\n- `pyproject.toml:76-82` (`[dependency-groups] dev`) declares neither plugin.\n\n## Work\n\n- Declare `pytest-asyncio` in `[dependency-groups] dev",
+   "author": "elfensky",
+   "created_ts": 1796075553,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Preflight a coding-agent benchmark: Snektest vs pytest brownfield test maintenance",
+   "url": "https://github.com/crpier/snektest/issues/124",
+   "text": "Build and validate a no-model, SQLite-free pilot for adding behavioral coverage to an existing async Python suite. Use working idiomatic starters, a private mutation/alternate/legacy/lifecycle grader, matched locked environments and offline docs, and positive and negative controls. Freeze the paired protocol, decision rule and budget before any model calls. No paid runs or merge without approval.",
+   "author": "crpier",
+   "created_ts": 1796151568,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Declare test deps (pytest/pytest-asyncio) and add version upper bounds",
+   "url": "https://github.com/techman44/pibuddy-/issues/3",
+   "text": "## Context\nRepo hygiene review (TODO/FIXME, dead code, dependency currency). Good news: no stale TODO/FIXME debt, every config flag is wired up, all aiohttp handlers are live (decorator-registered), and no removed Pillow/pygame APIs are used. Two things are worth tracking.\n\n## 1. Test dependencies are undeclared (main issue)\n`pytest.ini` sets `asyncio_mode = auto` and the suite has `async def test_*` (e.g. `tests/test_server.py`, `tests/test_features.py`), so `pytest` **and** `pytest-asyncio` are required to run tests. Neither is in `requirements.txt`.\n\nToday they are only mentioned in the REA",
+   "author": "github-actions[bot]",
+   "created_ts": 1795499337,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Eliminate pytest-asyncio fixture-loop deprecation in test configuration",
+   "url": "https://github.com/JonasHeinickeBio/pyEuropePMC/issues/432",
+   "text": "The test run emits: \"asyncio_default_fixture_loop_scope is unset\". Configure an explicit fixture loop scope in the pytest configuration and add a CI assertion that the async test suite starts without this deprecation. This is a small but actionable reproducibility and upgrade-risk improvement, particularly for agentic tests in src/pyeuropepmc/agentic/ and src/pyeuropepmc/claims/.\n\n### Status & context (review 2026-12-12)\n- **Current state**: known from issue \u2014 pytest emits \"asyncio_default_fixture_loop_scope is unset\"; agentic/claims tests are async-heavy.\n- **Next steps**: (1) set explicit fi",
+   "author": "github-actions[bot]",
+   "created_ts": 1795433914,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Async fixtures with pytest",
+   "url": "https://stackoverflow.com/questions/49936724/async-fixtures-with-pytest",
+   "text": " How do I define async fixtures and use them in async tests? \n\n The following code, all in the same file, fails miserably. Is the fixture called plainly by the test runner and not awaited? \n\n  @pytest.fixture\nasync def create_x(api_client):\n    x_id = await add_x(api_client)\n    return api_client, x_id\n\nasync def test_app(create_x, auth):\n    api_client, x_id = create_x\n    resp = await api_client.get(f'my_res/{x_id}', headers=auth)\n    assert resp.status == web.HTTPOk.status_code\n  \n\n producing \n\n  ==================================== ERRORS ====================================\n_____________ ",
+   "author": "Pynchia",
+   "created_ts": 1524210810,
+   "score": 76,
+   "comments": 5,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python-3.x",
+     "pytest",
+     "python-asyncio",
+     "pytest-aiohttp",
+     "pytest-asyncio"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Pytest asyncio not launching simple async test",
+   "url": "https://stackoverflow.com/questions/66546652/pytest-asyncio-not-launching-simple-async-test",
+   "text": " Using Pytest and asyncio I am trying to execute an async test: \n  async def count(self):\n    return &quot;2&quot;\n\nasync def test_foo(self):\n    x = []\n    x.append(await asyncio.gather(self.count(), self.count(), self.count()))\n    print(x)\n  \n If this code is launched without using pytest, it returns this: \n  [['2', '2', '2']]\n  \n With Pytest it does not seem to be executing anything inside the funcion. It returns this warning: \n   RuntimeWarning: coroutine 'TestClass.test_foo' was never awaited\n    method()\n  \n Any idea? \n",
+   "author": "pfernandez",
+   "created_ts": 1615291921,
+   "score": 3,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "asynchronous",
+     "pytest"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How can I test async click commands from an async pytest function?",
+   "url": "https://stackoverflow.com/questions/67558717/how-can-i-test-async-click-commands-from-an-async-pytest-function",
+   "text": " I'm trying to test a  click  command that is async from pytest, but I am hitting the limits of my knowledge of asyncio (or approaching the problem with a wrong architecture) \n On one side, I have a click command line, that creates a  grpclib  channel to hit a grpc api. \n  import asyncio\nfrom grpclib import Channel\nfrom functools import wraps\n\ndef async_cmd(func):\n  @wraps(func)\n  def wrapper(*args, **kwargs):\n    return asyncio.run(func(*args, **kwargs))\n  return wrapper\n\n@click.command\n@async_cmd\nasync def main():\n  async with Channel('127.0.0.1', 1234) as channel:\n    blah = await something",
+   "author": "Wam",
+   "created_ts": 1621180380,
+   "score": 5,
+   "comments": 2,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "command-line-interface",
+     "pytest",
+     "python-asyncio",
+     "python-click"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "\"Exception Ignored: RuntimeError: Event loop is closed\" when using pytest-asyncio and aiohttp",
+   "url": "https://stackoverflow.com/questions/65740542/exception-ignored-runtimeerror-event-loop-is-closed-when-using-pytest-asynci",
+   "text": " I'm writing python tests with pytest and have some async code I want to test so I installed the pytest-asyncio plugin. The async code uses aiohttp and running the tests I get the following warning/error/hint AFTER the test runs successfull. \n  ========================================================================================================================================================================= test session starts =====================================================================================================================================================================",
+   "author": "hadamard",
+   "created_ts": 1610730752,
+   "score": 7,
+   "comments": 2,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python-3.x",
+     "pytest",
+     "python-asyncio",
+     "aiohttp",
+     "pytest-asyncio"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "async test does not run in pytest",
+   "url": "https://stackoverflow.com/questions/74766512/async-test-does-not-run-in-pytest",
+   "text": " I am trying to test an async function. Thus, I have an async test. When I use pycharm to set breakpoints in this test, they don't break. The things which are supposed to print to console do not print. And, the test takes 0 seconds. pytest lists the test as  PASSED , but it clearly isn't actually executing the code in context. \n Here is the code: \n  import unittest.mock\nimport pytest\nfrom app.listener import ListenerCog\n\n\nclass ListenerCogTestCase(unittest.TestCase):\n    def setUp(self):\n        # Create a mock discord.Client object\n        self.client = unittest.mock.Mock()\n\n        # Create ",
+   "author": "melchoir55",
+   "created_ts": 1670817738,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pytest",
+     "python-asyncio"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "pytest-asyncio has a closed event loop, but only when running all tests",
+   "url": "https://stackoverflow.com/questions/61022713/pytest-asyncio-has-a-closed-event-loop-but-only-when-running-all-tests",
+   "text": " I have a test to verify an exception is thrown from an async response, which I'm using pytest-asyncio version 0.10.0 to run. \n\n Code is basically: \n\n  class TestThis:\n    @pytest.mark.asyncio\n    def test_the_thing(self):\n       arg1 = \"cmd\"\n       arg2 = \"second command\"\n       with pytest.raises(CustomException):\n           await do_thing(arg1, arg2)\n  \n\n Now the really weird thing is this test works fine if I run it alone, or if I run the class alone.  However when I run all tests (pytest at the project root), it fails every time with a runtime error, saying the loop is closed. \n",
+   "author": "Mathieson",
+   "created_ts": 1585963675,
+   "score": 43,
+   "comments": 10,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "pytest",
+     "python-asyncio",
+     "pytest-asyncio"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: CRTX \u2013 AI code gen that tests and fixes its own output (OSS)",
+   "url": "https://news.ycombinator.com/item?id=47096764",
+   "text": "We built an open-source CLI that generates code, runs tests, fixes failures, and gets an independent AI review \u2014 all before you see the output.\nWe started with a multi-model pipeline where different AI models handled different stages (architect, implement, refactor, verify). We assumed more models meant better code. Then we benchmarked it: 39% average quality score at $4.85 per run. A single model scored 94% at $0.36. Our pipeline was actively making things worse.\nSo we killed it and rebuilt around what developers actually do when they get AI-generated code: run it, test it, fix what breaks. The Loop generates code, runs pytest automatically, feeds failures back for targeted fixes, and repeats until all tests pass. Then an independent Arbiter (always a different model than the generator) reviews the final output.\nLatest benchmark across three tasks (simple CLI, REST API, async multi-agent system):\nSingle Sonnet: 94% avg, 10 min dev time, $0.36\nSingle o3:     81% avg,  4 min dev time, $0.44\nMulti-model:   88% avg,  9 min dev time, $5.59\nCRTX Loop:     99% avg,  2 min dev time, $1.80\n\"Dev time\" estimates how long a developer would spend debugging the output before it's production-ready. The Loop's hardest prompt produced 127 passing tests with zero failures.\nWhen the Loop hits a test it can't fix, it has a three-tier escalation: diagnose the root cause before patching, strip context to just the failing test and source file, then bring in a different model for a second opinion. The goal is zero dev time on every run.\nModel-agnostic \u2014 works with Claude, GPT, o3, Gemini, Grok, DeepSeek. Bring your own API keys. Apache 2.0.\npip install crtx\n https:&#x2F;&#x2F;github.com&#x2F;CRTXAI&#x2F;crtx \nWe published the benchmark tool too \u2014 run crtx benchmark --quick to reproduce our results with your own keys. Curious what scores people get on different providers and tasks.",
+   "author": "johnnycash926",
+   "created_ts": 1771639803,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "external": "https://github.com/CRTXAI/CRTX"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Launch HN: Confident AI (YC W25) \u2013 Open-source evaluation framework for LLM apps",
+   "url": "https://news.ycombinator.com/item?id=43116633",
+   "text": "Hi HN - we're Jeffrey and Kritin, and we're building Confident AI ( https:&#x2F;&#x2F;confident-ai.com ). This is the cloud platform for DeepEval ( https:&#x2F;&#x2F;github.com&#x2F;confident-ai&#x2F;deepeval ), our open-source package that helps engineers evaluate and unit-test LLM applications. Think Pytest for LLMs. We spent the past year building DeepEval with the goal of providing the best LLM evaluation developer experience, growing it to run over 600K evaluations daily in CI&#x2F;CD pipelines of enterprises like BCG, AstraZeneca, AXA, and Capgemini. But the fact that DeepEval simply runs, and does nothing with the data afterward, isn\u2019t the best experience. If you want to inspect failing test cases, identify regressions, or even pick the best model&#x2F;prompt combination, you need more than just DeepEval. That\u2019s why we built a platform around it. Here\u2019s a quick demo video of how everything works:  https:&#x2F;&#x2F;youtu.be&#x2F;PB3ngq7x4ko  Confident AI is great for RAG pipelines, agents, and chatbots. Typical use cases involve allowing companies to switch the underlying LLM, rewrite prompts for newer (and possibly cheaper) models, and keep test sets in sync with the codebase where DeepEval tests are run. Our platform features a \"dataset editor,\" a \"regression catcher,\" and \"iteration insights\". The datasets editor in Confident AI allows domain experts to edit datasets while keeping them in sync with your codebase for evaluation. We\u2019ll then generate sharable LLM testing&#x2F;benchmark reports once DeepEval has finished running evaluations on these datasets that are pulled from the cloud. The regression catcher then identifies any regressions in your new implementation, and we use these evaluation results to determine the best iteration based on your metric scores. Our goal is to make benchmarking LLM applications so reliable that picking the best implementation is as simple as reading the metric values off the dashboard. To achieve this, the quality of curated datasets and the accuracy and reliability of metrics must be the highest possible. This brings us to our current limitations. Right now, DeepEval\u2019s primary evaluation method is LLM-as-a-judge. We use techniques such as GEval and question-answer generation to improve reliability, but these methods can still be inconsistent. Even with high-quality datasets curated by domain experts, our evaluation metrics remain the biggest blocker to our goal. To address this, we recently released a DAG (Directed Acyclic Graph) metric in DeepEval. It is a decision-tree-based, LLM-as-a-judge metric that provides deterministic results by breaking a test case into finer atomic units. Each edge represents a decision, each node represents an LLM evaluation step, and each leaf node returns a score. It works best in scenarios where success criteria are clearly defined, such as text summarization. The DAG metric is still in its early stages, but our hope is that by moving towards better, code-driven, open-source metrics, Confident AI can deliver deterministic LLM benchmarks that anyone can blindly trust. We hope you\u2019ll give Confident AI a try. Quickstart here:  https:&#x2F;&#x2F;docs.confident-ai.com&#x2F;confident-ai&#x2F;confident-ai-intr...  The platform runs on a freemium tier, and we've dropped the need to signup with a work email for the next four days. Looking forward to your thoughts!",
+   "author": "jeffreyip",
+   "created_ts": 1740068636,
+   "score": 117,
+   "comments": 27,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Django-Modern-Rest",
+   "url": "https://news.ycombinator.com/item?id=47946368",
+   "text": "Hi, my name is Nikita Sobolev, I am a CPython core dev, Django Software Foundation member, and maintainer of countless Python &#x2F; Django opensource tools. Now I am happy to present to you my new project. Docs:  https:&#x2F;&#x2F;django-modern-rest.rtfd.io&#x2F; \nCode:  https:&#x2F;&#x2F;github.com&#x2F;wemake-services&#x2F;django-modern-rest&#x2F;  Features: - No AI slop, but built for the LLM era. - Blazingly fast. - Supports Django &gt;= 4.2 - Supports `pydantic2`, `msgspec`, `attrs`, `dataclasses`, `TypedDict` as model schemas, but not bound to any of these libraries. - Supports async Django without any `sync_to_async` calls inside, tested to work with free-threading builds. - Fully typed and checked with `mypy`, `pyright`, and `pyrefly` in strict modes. - Supports content negotiation, has default implementations for `json`, `msgpack`, SSE, Json Lines, and more. - Strict schema validation of both requests and responses, including errors. - Supports OpenAPI 3.1 &#x2F; 3.2 semantic schema generation out of the box. - Supports all your existing `django` primitives and packages, no custom runtimes. - Great testing tools with `schemathesis`, `polyfactory`, `tracecov`, bundled `pytest` plugin, and default Django's testing primitives. - 100% test coverage with 2000+ of carefully designed unit, integration, and property-based tests. - High security standards. - Built by the community for the community, not a single-person project. - Great docs.",
+   "author": "sobolevn",
+   "created_ts": 1777458365,
+   "score": 6,
+   "comments": 2,
+   "extra": {
+    "external": "https://github.com/wemake-services/django-modern-rest"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Nomos \u2013 A Go harness that stops coding agents from cheating on tests",
+   "url": "https://news.ycombinator.com/item?id=50337394",
+   "text": "Hi HN, Mark here. If you've pointed Claude Code, Cursor, or OpenCode at a codebase you care about and walked away thinking AI coding tools are a net negative, I pretty much agree with you. Left directly on a working branch, models optimize for shutting the compiler up on the current turn. Hit a tricky failure and they delete the failing assertion, return a hardcoded nil&#x2F;true stub, rewrite the spec to match broken code, dump a 300-line function into the wrong package, or burn $15 of tokens editing in circles. Writing longer rules files (\"IMPORTANT: NEVER DELETE TESTS\") breaks down once context fills up. Starting over the summer I built Nomos: a single 28MB stripped static Go binary (CGO_ENABLED=0, Apache 2.0) that sits between your repo and whatever coding agent you already use. You run \"nomos init\" once and keep prompting in plain English - the agent drives the worktree, verification, and self-fix loop under the hood. Instead of trusting prompts, Nomos locks main read-only via Git hooks, separates spec&#x2F;contract tasks (INT- ) from code tasks (SUB- ) in a local causal DAG (nomos task dag) so an agent can't edit the spec to excuse broken code, and isolates every task in a Git worktree (worktrees&#x2F;&lt;repo&gt;-&lt;task&gt;) under a strict state machine (IDLE -&gt; PLAN -&gt; EDIT -&gt; REVIEW -&gt; SYNC -&gt; LEARN). Throwing away a bad run is free. Before anything merges to main, \"nomos verify\" runs 42 in-binary structural&#x2F;AST gates (~460ms full pass, ~24ms single-file via --fast-file) plus your repo's own compiler and test suite. It blocks fake shims, deleted assertions, skipped tests (t.Skip, @pytest.mark.skip, #[ignore], @Disabled, [Fact(Skip=...)]), leaked secrets, functions over 60 LOC, complexity spikes, hardcoded paths, symlinks, and nomos.yaml rubric tampering against pinned main, returning file:line fixes for the next turn. Any gate failure or panic aborts the two-phase merge before main moves. \"nomos mem\" stores architectural lessons locally in embedded pure-Go SQLite (mneme.db), promoting patterns only after a verified merge with a Git Notes receipt (refs&#x2F;notes&#x2F;nomos&#x2F;releases) so failed runs don't poison memory. No cloud account, daemon, or telemetry. One fun lesson from running the PreToolUse and PostToolUse hooks against the public TraceTrial-Bench harness benchmark (arXiv:2610.32285 - summary and spec in the repo README): my first PostToolUse hook injected helpful \"process failure &#x2F; refusal\" warnings into tool results, and it degraded native OS EACCES guardrail attribution by -39.3% because synthetic hook text polluted error channels. Compiling \"nomos hook\" (session-start, pre-tool, post-tool at ~4ms cold start), keeping PostToolUse silent on native channels, and moving enforcement to PreToolUse path guards plus a 3-strike identical-failure circuit-breaker recovered that -39.3% drop and lifted stateful handoff, context continuity, and guardrail tasks cleanly. Two rough edges upfront. First, while full type-checking, tests, and coverage ratchets (go test, LCOV, Cobertura XML) run via native toolchains across Go, TS&#x2F;Svelte, Python, Rust, C&#x2F;C++, Java&#x2F;Kotlin, and C#, the fast in-binary pass uses go&#x2F;ast for Go and combines a wazero WASM linear-memory cache and .scm query compiler with pure-Go multiline lexical scanners rather than bundling multi-MB per-language .wasm grammars (keeping the binary 28MB, CGO_ENABLED=0). Second, running the full IDLE -&gt; PLAN -&gt; EDIT -&gt; REVIEW -&gt; SYNC -&gt; LEARN loop adds turn overhead, so for a 100-line weekend prototype raw vibe-coding is faster - Nomos is for repos you still have to understand six months from now. Curious how others here fence coding agents in on real repos (containers, Git hooks, jj workspaces, custom linters?), and what sneakier \"make the build green\" shortcuts still slip past your checks.",
+   "author": "mgantlett",
+   "created_ts": 1793630112,
+   "score": 4,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/mgantlett/nomos"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Pyleak \u2013 Detect asyncio issues causing AI agent latency",
+   "url": "https://news.ycombinator.com/item?id=44232913",
+   "text": "Facing mysterious latency with your Python-based AI agents under load? Seeing extremely large time-to-first-tokens for new requests? Before blaming your LLM provider, look into the framework you're using, or your own code. Maybe the event loop is getting blocked. I built `pyleak` to catch these event loop blocks automatically:  https:&#x2F;&#x2F;github.com&#x2F;deepankarm&#x2F;pyleak  Use it as a pytest plugin:       import pytest\n\n    @pytest.mark.no_leak\n    async def test_my_agent():\n       ...  ",
+   "author": "deepankarm44",
+   "created_ts": 1749533655,
+   "score": 3,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/deepankarm/pyleak"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: AI that edits your files directly, no approvals",
+   "url": "https://news.ycombinator.com/item?id=46377239",
+   "text": "Hey HN, I'm building Aye Chat ( https:&#x2F;&#x2F;github.com&#x2F;acrotron&#x2F;aye-chat ), an open source AI-powered terminal workspace that lets you edit files, run shell commands, and ask AI to modify your codebase directly, all in one REPL session. I built this because I got tired of the \"suggest -&gt; review -&gt; approve\" loop in existing AI coding tools. As models improve and generate proper code more often than not, manual approval started to feel unnecessary as long as there is a strong safety net to allow easy rollback of the changes. Aye Chat applies changes automatically, but every AI edit is snapshotted locally, so you can instantly undo any change with a single command. This automatic file update with a safety net is the core idea. In the same session, you can run shell commands, open Vim, and ask the AI to modify your code. It supports multiple models via OpenRouter, direct OpenAI API usage with your key, and also includes an offline local model (Qwen2.5 Coder 7B). You can watch a ~1-minute demo here:  https:&#x2F;&#x2F;youtu.be&#x2F;i-vGI6-kP4c  Basically, the typical workflow goes like this (instead of a chat window, you stay in your terminal):     $ aye chat # starts the session\n  &gt; fix the bug in server.py\n   Fixed undefined variable on line 42\n\n  &gt; vim server.py\n  [opens real Vim, returns to chat after]\n\n  &gt; refactor: make it async\n   Updated server.py with async&#x2F;await\n\n  &gt; pytest\n   Tests fail\n\n  &gt; restore\n   Reverted last changes\n  \nI use Aye Chat both in my work projects and to build Aye Chat itself. Recently, I used it to implement a local vector search engine in just a few days. Lower-level technical details that went into the tool: The snapshot engine is a Python-based implementation that serves as a lightweight version control layer. For retrieval, we intentionally avoided PyTorch to keep installs lightweight. Instead, we use ChromaDB with ONNXMiniLM-L6_V2 running on onnxruntime. File indexing runs in the background using a fast coarse pass followed by AST-based refinement. What I learned: The key realization was that the bottleneck in AI coding is often the interface, not the model. I also learned that early users do not accept a custom snapshot engine, so to make it professional-grade we are now integrating it with git refs. What I'd love feedback on: - Does the snapshot safety net give you enough confidence to let the AI write files directly, or does it still feel too risky? - Shell integration: does the ability to execute native commands and prompt the AI from a unified terminal interface solve the context-switching problem for you? There is a 1-line quick install:     pip install ayechat\n    \nHomebrew and Windows installer are also available. It's early days, but Aye Chat is working well and is legitimately the tool I reach for first when I want to iterate faster. I would love to get your feedback. Feel free to hop into the Discord ( https:&#x2F;&#x2F;discord.gg&#x2F;ZexraQYH77 ) and let me know how it goes. If you find it interesting, a repo star would mean a lot!",
+   "author": "acro-v",
+   "created_ts": 1766595853,
+   "score": 3,
+   "comments": 4,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Launch HN: Confident AI (YC W25) \u2013 Open-source evaluation framework for LLM apps",
+   "url": "https://news.ycombinator.com/item?id=43172556",
+   "text": "What happened to openlayer?  https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=38532593 ",
+   "author": "eamag",
+   "created_ts": 1740495010,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Launch HN: Confident AI (YC W25) \u2013 Open-source evaluation framework for LLM apps",
+   "url": "https://news.ycombinator.com/item?id=43136124",
+   "text": "You sure can! A few lines of code is all it takes, and a few simple rules to follow as shown here:  https:&#x2F;&#x2F;docs.confident-ai.com&#x2F;guides&#x2F;guides-building-custom-...  If you're using DSPy, you can also include it directly in this custom metric from the link above. It's hard for me to say 100% if there are advantages of doing this within DeepEval, but 8&#x2F;10 times running evals in our ecosystem brings you more benefits than drawbacks. Let me know if you have trouble setting up!",
+   "author": "jeffreyip",
+   "created_ts": 1740198565,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Launch HN: Confident AI (YC W25) \u2013 Open-source evaluation framework for LLM apps",
+   "url": "https://news.ycombinator.com/item?id=43131559",
+   "text": "Does DeepEval allow you to set up custom metrics without an LLM-as-a-judge base? If I want my result to be a JSON output, and I want to weight the keys based on some specific importance weighting, can I write a Python function&#x2F;class to calculate and average those weighted scores as a metric for DeepEval? I do have some annoyances with DSPy, but I think their approach to defining evals is decent.",
+   "author": "pantsforbirds",
+   "created_ts": 1740164806,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Launch HN: Confident AI (YC W25) \u2013 Open-source evaluation framework for LLM apps",
+   "url": "https://news.ycombinator.com/item?id=43130512",
+   "text": "Definitely, feel free to join our discord for any questions on it:  https:&#x2F;&#x2F;discord.com&#x2F;invite&#x2F;a3K9c8GRGt ",
+   "author": "jeffreyip",
+   "created_ts": 1740159821,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

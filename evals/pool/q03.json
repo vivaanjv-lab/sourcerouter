@@ -1,0 +1,288 @@
+{
+ "id": "q03",
+ "question": "Is uv actually faster than pip for installing Python packages?",
+ "captured_at": "2026-12-15T18:54:38Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "Never thought I'd be saying this but switching over to uv from pip was ...",
+   "url": "https://www.reddit.com/r/programming/comments/1dpr61b/never_thought_id_be_saying_this_but_switching/",
+   "text": "Python needs to pick a dependency management tool that isn't pip and make it official. I thought there was a chance this would be pipenv (which still works great imo) but it never got the official adoption it was promised.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "programming",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Announcing uv: Python packaging in Rust : r/Python",
+   "url": "https://www.reddit.com/r/Python/comments/1aroork/announcing_uv_python_packaging_in_rust/",
+   "text": "TL;DR: uv is an extremely fast Python package installer and resolver, written in Rust, and designed as a drop-in replacement for pip and pip-tools workflows.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "everybody should try uv, did you try uv? : r/learnpython",
+   "url": "https://www.reddit.com/r/learnpython/comments/1dqywje/everybody_should_try_uv_did_you_try_uv/",
+   "text": "pdm is working on allowing uv as an alternative to pip, so you'll be able to get the best of both, uv with platform independence of pdm. Should be ready in a few minor releases.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "learnpython",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "uv added experimental commands for `uv add/remove` : r/Python",
+   "url": "https://www.reddit.com/r/Python/comments/1desxf4/uv_added_experimental_commands_for_uv_addremove/",
+   "text": "uv is the \"pip but blazingly fast\u2122\ufe0f because it's written in rust\" and is developed by the same folks that did ruff. In 0.2.11 they released an experimental/preview command of `uv add/remove` that adds a library to pyproject.toml. It's the first step to become a fully-fledged package manager!",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "switching over to uv from pip was definitely worth the try",
+   "url": "https://www.reddit.com/r/softwaredevelopment/comments/1dpr3pv/switching_over_to_uv_from_pip_was_definitely/",
+   "text": "I don't usually switch tools but recently moved from uv to pip and it's been great so far. Are there any cons I'm not considering?",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "softwaredevelopment",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "zpy can now use uv as a backend to replace Python's venv module and pip ...",
+   "url": "https://www.reddit.com/r/zsh/comments/1c2ezsw/zpy_can_now_use_uv_as_a_backend_to_replace/",
+   "text": "uv is also good! While in some ways less flexible than pip-tools, uv is fast, sensible, features clear and concise output, and is a practical replacement for both pip-tools and Python's venv module.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "zsh",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Switching from Pip to Uv in Python: A Comprehensive Guide",
+   "url": "https://news.ycombinator.com/item?id=45358780",
+   "text": "",
+   "author": "unripe_syntax",
+   "created_ts": 1758712527,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://blog.appsignal.com/2025/09/24/switching-from-pip-to-uv-in-python-a-comprehensive-guide.html"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Self-updating MCP server for official pip, uv, poetry and conda docs",
+   "url": "https://news.ycombinator.com/item?id=44659661",
+   "text": "",
+   "author": "keminghe",
+   "created_ts": 1753281143,
+   "score": 30,
+   "comments": 18,
+   "extra": {
+    "external": "https://github.com/KemingHe/python-dependency-manager-companion-mcp-server"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Faster pip installs: caching, bytecode compilation, and uv",
+   "url": "https://news.ycombinator.com/item?id=42796717",
+   "text": "",
+   "author": "itamarst",
+   "created_ts": 1737575077,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://pythonspeed.com/articles/faster-pip-installs/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Pip vs. uv: How Streamlit Cloud sped up app load times by 55%",
+   "url": "https://news.ycombinator.com/item?id=41588605",
+   "text": "",
+   "author": "Olshansky",
+   "created_ts": 1726721382,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://blog.streamlit.io/python-pip-vs-astral-uv/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Python's pip on steroids",
+   "url": "https://news.ycombinator.com/item?id=39479582",
+   "text": "",
+   "author": "a-s-k-af",
+   "created_ts": 1708690170,
+   "score": 3,
+   "comments": 2,
+   "extra": {
+    "external": "https://github.com/astral-sh/uv"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Pyscn \u2013 Python code quality analyzer for vibe coders",
+   "url": "https://news.ycombinator.com/item?id=45481298",
+   "text": "Hi HN! I built pyscn for Python developers in the vibe coding era.\nIf you're using Cursor, Claude, or ChatGPT to ship Python code fast, you know the feeling: features work, tests pass, but the codebase feels... messy. Common vibe coding artifacts: \u2022 Code duplication (from copy-pasted snippets) \u2022 Dead code from quick iterations \u2022 Over-engineered solutions for simple problems \u2022 Inconsistent patterns across modules pyscn performs structural analysis: \u2022 APTED tree edit distance + LSH \u2022 Control-Flow Graph (CFG) analysis \u2022 Coupling Between Objects (CBO) \u2022 Cyclomatic Complexity Try it without installation:     uvx pyscn analyze .          # Using uv (fastest)\n  pipx run pyscn analyze .     # Using pipx\n  (Or install: pip install pyscn)\n  \nBuilt with Go + tree-sitter. Happy to dive into the implementation details!",
+   "author": "d-yoda",
+   "created_ts": 1759670551,
+   "score": 136,
+   "comments": 84,
+   "extra": {
+    "external": "https://github.com/ludo-technologies/pyscn"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Pyscn \u2013 Python code quality analyzer for vibe coders",
+   "url": "https://news.ycombinator.com/item?id=45516266",
+   "text": "Thanks! I will fix the issue as soon as I can in the next version.",
+   "author": "d-yoda",
+   "created_ts": 1759931743,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Pyscn \u2013 Python code quality analyzer for vibe coders",
+   "url": "https://news.ycombinator.com/item?id=45515100",
+   "text": " https:&#x2F;&#x2F;imgur.com&#x2F;a&#x2F;382mtPr  It was linked in the TLDR newsletter on monday. (myglobalenv) steve@bird:~&#x2F;PycharmProjects&#x2F;netflow$ ls\naggregator.py       data            netflow           settings.py\nassets              database.py     notifications.py  sniper.py\nconfig.py           Dockerfile      opencode.json     start.sh\ncontext_manager.py  integration.py  __pycache__       tcpports.py\ncontext.py          largflow.py     README.md\ndashboard.py        main.py         requirements.txt\n(myglobalenv) steve@bird:~&#x2F;PycharmProjects&#x2F;netflow$ pyscn check .\n Running quality check...\n Complexity analysis failed: [INVALID_INPUT] no Python files found in the specified paths\n Dead code analysis failed: [INVALID_INPUT] no Python files found in the specified paths\n  Clone detection failed: no Python files found in the specified paths\nError: analysis failed with errors\nUsage:\n  pyscn check [files...] [flags] Flags:\n      --allow-dead-code      Allow dead code (don't fail)\n  -c, --config string        Configuration file path\n  -h, --help                 help for check\n      --max-complexity int   Maximum allowed complexity (default 10)\n  -q, --quiet                Suppress output unless issues found\n      --skip-clones          Skip clone detection Global Flags:\n  -v, --verbose   Enable verbose output -v doesnt give me anything neither.",
+   "author": "incomingpain",
+   "created_ts": 1759924280,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Pyscn \u2013 Python code quality analyzer for vibe coders",
+   "url": "https://news.ycombinator.com/item?id=45511825",
+   "text": "Yes, that's definitely something I'm looking into. I've received a few comments about AI coding integrations, so it's becoming a high priority.",
+   "author": "d-yoda",
+   "created_ts": 1759894933,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Pyscn \u2013 Python code quality analyzer for vibe coders",
+   "url": "https://news.ycombinator.com/item?id=45511809",
+   "text": "This is super insightful, thank you for sharing. It's a great list of common LLM-generated anti-patterns. I'd love to look into incorporating checks for these into pyscn. This is exactly the kind of stuff I want it to catch.",
+   "author": "d-yoda",
+   "created_ts": 1759894756,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "uv \u00b7 PyPI",
+   "url": "https://pypi.org/project/uv/",
+   "text": "uv An extremely fast Python package and project manager, written in Rust. Installing Trio 's dependencies with a warm cache. Highlights A single tool to replace pip, pip-tools, pipx, poetry, pyenv, twine, virtualenv, and more. 10-100x faster than pip. Provides comprehensive project management, with a universal lockfile. Runs scripts, with support for inline dependency metadata. Installs and ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "uv - Astral",
+   "url": "https://docs.astral.sh/uv/",
+   "text": "uv An extremely fast Python package and project manager, written in Rust. Installing Trio 's dependencies with a warm cache. Highlights A single tool to replace pip, pip-tools, pipx, poetry, pyenv, twine, virtualenv, and more. 10-100x faster than pip. Provides comprehensive project management, with a universal lockfile.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "GitHub - astral-sh/uv: An extremely fast Python package and project ...",
+   "url": "https://github.com/astral-sh/uv",
+   "text": "Includes a pip-compatible interface for a performance boost with a familiar CLI. Supports Cargo-style workspaces for scalable projects. Disk-space efficient, with a global cache for dependency deduplication. Installable without Rust or Python via curl or pip. Supports macOS, Linux, and Windows. uv is backed by Astral, the creators of Ruff and ty.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "uv vs pip: Managing Python Packages and Dependencies",
+   "url": "https://realpython.com/uv-vs-pip/",
+   "text": "Compare uv vs pip with benchmarks, speed tests, and dependency management tips. Learn which tool is best for your Python projects.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Using environments | uv - Astral",
+   "url": "https://docs.astral.sh/uv/pip/environments/",
+   "text": "If uv is installed in a Python environment, e.g., with pip, it can still be used to modify other environments. However, when invoked with python -m uv, uv will default to using the parent interpreter's environment.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "How to use pip in a uv virtual environment | pydevtools",
+   "url": "https://pydevtools.com/handbook/how-to/how-to-use-pip-in-a-uv-virtual-environment/",
+   "text": "Add pip to a uv virtual environment. Support Jupyter %pip magic and tools that require direct pip access.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

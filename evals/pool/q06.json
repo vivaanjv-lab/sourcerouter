@@ -1,0 +1,325 @@
+{
+ "id": "q06",
+ "question": "how to parse tables out of PDFs in Python",
+ "captured_at": "2026-12-15T18:54:41Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "opendatalab/MinerU",
+   "url": "https://github.com/opendatalab/MinerU",
+   "text": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+   "author": "opendatalab",
+   "created_ts": 1709196754,
+   "score": 85241,
+   "comments": 13,
+   "extra": {
+    "kind": "repo",
+    "stars": 85241,
+    "pushed_ts": 1797359283,
+    "archived": false,
+    "license": "NOASSERTION",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "PaddlePaddle/PaddleOCR",
+   "url": "https://github.com/PaddlePaddle/PaddleOCR",
+   "text": "Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDFs and LLMs. Supports 100+ languages.",
+   "author": "PaddlePaddle",
+   "created_ts": 1588934296,
+   "score": 94499,
+   "comments": 316,
+   "extra": {
+    "kind": "repo",
+    "stars": 94499,
+    "pushed_ts": 1796282058,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "opendataloader-project/opendataloader-pdf",
+   "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+   "text": "PDF Parser for AI-ready data. Open-source.",
+   "author": "opendataloader-project",
+   "created_ts": 1747115282,
+   "score": 30461,
+   "comments": 25,
+   "extra": {
+    "kind": "repo",
+    "stars": 30461,
+    "pushed_ts": 1796967877,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Java"
+   }
+  },
+  {
+   "source": "github",
+   "title": "firecrawl/pdf-inspector",
+   "url": "https://github.com/firecrawl/pdf-inspector",
+   "text": "Fast Rust library for PDF inspection, classification, and text extraction. Intelligently detects scanned vs text-based PDFs to enable smart routing decisions.",
+   "author": "firecrawl",
+   "created_ts": 1770407087,
+   "score": 20377,
+   "comments": 296,
+   "extra": {
+    "kind": "repo",
+    "stars": 20377,
+    "pushed_ts": 1796902953,
+    "archived": false,
+    "license": "MIT",
+    "language": "Rust"
+   }
+  },
+  {
+   "source": "github",
+   "title": "PPTX parser",
+   "url": "https://github.com/YamKabakov/rag-study-assistant/issues/8",
+   "text": "- [ ] python-pptx, slide by slide, including text boxes, tables and speaker notes\n- [ ] Return `(slide_number, text)`\n- [ ] If some decks exist only as PDFs, they go through the PDF parser instead\n- [ ] Tests on a generated .pptx\n\n**Done when:** a real deck parses with correct slide numbers.",
+   "author": "YamKabakov",
+   "created_ts": 1796624236,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "LinkedIn \u00b7 Day 51 \u00b7 Data Ingestion & Parsing",
+   "url": "https://github.com/chiraggandhi123/PersonalPortfolio/issues/55",
+   "text": "@chiraggandhi123 your LinkedIn draft is ready. Edit if you like, post it, then close this issue.\n\n---\n\nDay 51 of learning AI in public \ud83d\ude80\n\nToday's topic: Data Ingestion & Parsing\n\nIngestion turns raw sources (PDFs, web pages, Word files, CSVs, databases) into clean Document objects: text plus metadata. It is the least glamorous and most important RAG step: garbage in, garbage retrieved. Use LangChain loaders for common formats, a layout-aware parser (Unstructured, Docling, LlamaParse) for tables and scanned pages, clean the text, and attach source metadata to every documen\u2026\n\nWhat I covered:\n\u2022 W",
+   "author": "github-actions[bot]",
+   "created_ts": 1797185344,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "[v0.5.0] Native document parsers + optional IBM Docling worker (uv) + File Watcher",
+   "url": "https://github.com/Finfinder/MyAgent/issues/21",
+   "text": "### Phase 5 Goal\nBuild a high-performance local hybrid search engine with a clear knowledge-base management panel, available to Chats, Projects, and Agents.\n\n### Task Scope (from Implementation Plan \u2014 Phase 5, Step 2)\n- Implement native zero-Python parsers for PDF, DOCX, XLSX, PPTX, Markdown, TXT, HTML/URL, and source code (AST-aware chunking via `tree-sitter`).\n- Add an optional **IBM Docling** worker (one-click install inside an isolated `uv` environment) for complex multi-column PDFs, tables, and OCR.\n- Implement a **File Watcher** that automatically re-indexes modified files in linked fold",
+   "author": "Finfinder",
+   "created_ts": 1796259625,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Access violations and crashes in docling-parse",
+   "url": "https://github.com/docling-project/docling-parse/issues/471",
+   "text": "This comes from running the main docling package on a bunch of pdfs to convert them to markdown, where the script I use would randomly exit showing no errors on the terminal. The windows event log shows the following entries:\n\n```\nTime: 2026-11-17T10:43:04.2282494+01:00\nEvent ID: 1000\nFaulting application name: python.exe, version: 3.13.11150.1013, time stamp: 0x693308ab\nFaulting module name: pdf_parsers.cp313-win_amd64.pyd, version: 0.0.0.0, time stamp: 0x6af6d89f\nException code: 0xc0000005\nFault offset: 0x000000000083ec97\nFaulting process id: 0x7EFC\nFaulting application start time: 0x1DD7677",
+   "author": "Calorado",
+   "created_ts": 1794914611,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How to parse a pdf file and extract tables with their titles using python-camelot?",
+   "url": "https://stackoverflow.com/questions/57893229/how-to-parse-a-pdf-file-and-extract-tables-with-their-titles-using-python-camelo",
+   "text": " I am trying to parse some pdf files in order to extract some key information.There is number of tables in each pdf that contains a part of these information. So I tried to use camelot to extract tables and I got good results but I want to extract the title of each table because I want to do a mapping for each table with its title.\nCan anyone tell me how to extract the title of table from pdf using python? \n",
+   "author": "jessy",
+   "created_ts": 1568218839,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python-3.x",
+     "pdf",
+     "python-camelot"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "parse tables from a PDF document",
+   "url": "https://stackoverflow.com/questions/22621151/parse-tables-from-a-pdf-document",
+   "text": " The PDF in this link ( http://www.lenovo.com/psref/pdf/psref450.pdf ) contains a number of tables like this: \n\n   \n\n I'd like to programmatically extract the data and the structure from these tables. \n\n Things I've tried: converting the PDF to HTML using \n\n \n  Tika : Unfortunately, the tables are converted to space delimited\nparagraphs - and some of the strings contain spaces so it's\nnotpossible to split them. \n  Python's PDFMiner : returned an assertion error due to missing fonts. I suspect the HTML would have been similar to the output from\nTika,though I'll need to resolve the issue with th",
+   "author": "Alex Woolford",
+   "created_ts": 1395697205,
+   "score": 6,
+   "comments": 4,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "parsing",
+     "pdf",
+     "pdfbox",
+     "apache-tika"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How to parse pdf file using python",
+   "url": "https://stackoverflow.com/questions/9803117/how-to-parse-pdf-file-using-python",
+   "text": " \n    Possible Duplicate:  \n   Python module for converting PDF to text  \n   working on tables in pdf using python    \n \n\n\n\n I want to parse a pdf file in which there are number of tables. \nI want to extract the table contents.   \n\n I have research but I did not find any suitable module to parse the pdf file for fetch the table content. \n\n Can anyone help me in solving the same? \n",
+   "author": "user1271005",
+   "created_ts": 1332327225,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "pdf"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Parse tables in PDF file (when RAG)",
+   "url": "https://stackoverflow.com/questions/78383580/parse-tables-in-pdf-file-when-rag",
+   "text": " I'm working on an application like chatPDF by using LLM with RAG.\nI face a problem that I can't find a python library to parse one pdf file which includes some &quot;complex&quot; tables.\ne.g.\n    \n I have tried llamaIndex(SimpleDirectoryReader), and &quot;unstructured&quot; library, only obtaining the text as follows: \n \n SimpleDirectoryReader ---\n&quot;Peripheral STM32L475Vx STM32L475Rx\nFlash memory 256KB 512KB 1MB 256KB 512KB 1MB&quot; \n unstructured ---\n&quot;Peripheral STM32L475Vx STM32L475Rx Flash memory 256KB 512KB 1MB 256KB 512KB 1MB SRAM 128 KB&quot; \n \n those texts lose the structur",
+   "author": "Yong Wang",
+   "created_ts": 1714036959,
+   "score": -1,
+   "comments": 2,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "langchain",
+     "large-language-model",
+     "information-retrieval",
+     "llama-index",
+     "retrieval-augmented-generation"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Python PDF Parsing with Camelot and Extract the Table Title",
+   "url": "https://stackoverflow.com/questions/58185404/python-pdf-parsing-with-camelot-and-extract-the-table-title",
+   "text": " Camelot is a fantastic Python library to extract the tables from a pdf file as a data frame. However, I'm looking for a solution that also returns the table description text written right above the table. \n\n The code I'm using for extracting tables from pdf is this: \n\n  import camelot\ntables = camelot.read_pdf('test.pdf', pages='all',lattice=True, suppress_stdout = True)\n  \n\n I'd like to extract the text written above the table i.e  THE PARTICULARS , as shown in the image below. \n\n What should be a best approach for me to do it? appreciate any help. thank you \n\n     \n",
+   "author": "Ali Asad",
+   "created_ts": 1569935063,
+   "score": 5,
+   "comments": 2,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "pdfminer",
+     "tabula",
+     "python-camelot"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Is there a way of deleting the tables inside a PDF using Python?",
+   "url": "https://stackoverflow.com/questions/62166027/is-there-a-way-of-deleting-the-tables-inside-a-pdf-using-python",
+   "text": " Is there a way of deleting the tables inside a PDF using Python? So far I've been working with  pdfplumber  to parse through the text within the PDF, and wanted to know is there is a way to ignore or delete the text inside a the tables.  \n",
+   "author": "Luis Guillermo",
+   "created_ts": 1591163149,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "pdf"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: A labelling tool to easily extract and label Wikipedia data",
+   "url": "https://news.ycombinator.com/item?id=29595512",
+   "text": "Hi HN! I am Maria, solo founder of DataQA ( https:&#x2F;&#x2F;dataqa.ai&#x2F; ), a tool to search and label documents for various NLP tasks (e.g. entity extraction, entity linking, etc). I have worked as a data scientist and ML engineer for the better part of a decade, and over that time have specialised mainly in applications involving natural language processing (NLP). One of the key questions I have always had at the back of my mind is whether my time was well spent. Whenever I spent more time on feature engineering or trying different models, I always wondered whether I would get better return on investment by simply labelling more data. I have created DataQA to enhance exploration & labelling of documents. It is open-source and ships with the elasticsearch text search engine which I have packaged as a python package (might be topic of a future technical post), as well as a rules-based engine to do pre-labelling of documents using NLP rules. It is very easy to install with a single pip command. One of the key things I wanted to add to DataQA is an integration to Wikipedia. Even though wikipedia is the largest living repository of human knowledge in the world, I still always found it difficult to process it and create structured datasets for my specific applications. Since wiki pages are long-form articles, it is important to divide the text into smaller text chunks. A lot of the interesting data is also sometimes displayed in tables. With DataQA you can now upload a list of wikipedia page urls and the tool will extract the articles, process them and even parse the tables, so you can then label any entities you want. You can find a tutorial here:  https:&#x2F;&#x2F;towardsdatascience.com&#x2F;a-labelling-tool-to-easily-ex... . The open-source version of DataQA currently only supports csv, but I have an enterprise version with premium features such as labelling of pdfs (with understanding of tables). If you're interested in a free trial, please contact me at contact@dataqa.ai :-).",
+   "author": "mariarmestre",
+   "created_ts": 1639762965,
+   "score": 116,
+   "comments": 13,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Track Nancy Pelosi's Stock Trades (Auto-Updated)",
+   "url": "https://news.ycombinator.com/item?id=44668970",
+   "text": "Hi HN, I built  https:&#x2F;&#x2F;nancypelosistocktracker.org&#x2F;  \u2014 a site that automatically tracks and visualizes U.S. Congresswoman Nancy Pelosi\u2019s stock transactions using official House disclosure filings. *Why I built it*\nI was curious about the recurring headlines claiming \u201cPelosi\u2019s portfolio outperforms the market.\u201d The raw data is public but buried inside PDFs&#x2F;TXT bundles on the House Clerk\u2019s website. I wanted a clean, automated way to parse the disclosures, highlight trades, and show positions over time. *What it does*\n- Pulls new Periodic Transaction Reports (PTRs) from the House disclosure portal on a schedule  \n- Parses TXT&#x2F;XML files, normalizes tickers and amounts, and links the original PDFs  \n- Displays recent trades, historical totals, and sector&#x2F;position breakdowns  \n- Exposes a simple JSON endpoint so others can programmatically reuse the data *Tech stack*\n- Scraper: Python + Requests + lxml, scheduled via a small cron container on a VPS  \n- Data store: PostgreSQL for structured trades, Redis for cache  \n- Backend&#x2F;API: FastAPI  \n- Frontend: Next.js + TanStack Table for fast filtering & sorting  \n- Deployment: Docker Compose on a cheap cloud VM + Cloudflare for caching *Challenges*\n- Disclosures are inconsistent (typos, naming differences). I built ticker-mapping heuristics and a manual override table.  \n- The House site occasionally changes file structures, so I added alerting when parsing fails.  \n- Some positions are only visible in annual filings; I\u2019m still refining how to estimate \u201ccurrent holdings.\u201d *What\u2019s next*\n- Add charts for performance vs SPY&#x2F;QQQ  \n- Expand to more politicians (or let users pick who to track)  \n- Consider open-sourcing the parser if people find it useful *Feedback I\u2019d love*\n- Parser accuracy: any suggestions on better entity&#x2F;ticker matching?  \n- Front-end usability: which tables or charts are missing?  \n- Data licensing: anyone done something similar and learned the hard lessons? Site:  https:&#x2F;&#x2F;nancypelosistocktracker.org&#x2F;   \n(GitHub repo is private for now; happy to open specific parts if there\u2019s demand.) Thanks for reading \u2014 I\u2019ll be around to answer questions!",
+   "author": "virusyu",
+   "created_ts": 1753351766,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://nancypelosistocktracker.org"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: A labelling tool to easily extract and label Wikipedia data",
+   "url": "https://news.ycombinator.com/item?id=29603269",
+   "text": "The only issue here is what I mentioned in the comment above: how easy is it to read and parse the content of said website and is it legal to read the content programmatically? Do you have any website(s) in mind?",
+   "author": "mariarmestre",
+   "created_ts": 1639821247,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: A labelling tool to easily extract and label Wikipedia data",
+   "url": "https://news.ycombinator.com/item?id=29603258",
+   "text": "Thanks so much for your comment! You're right that this annotation tool can be used on any form of free-form documents found online. I tackled Wikipedia first because it was an obvious first choice and they have an API to read the html. This could be opened to other sources of data, but I also do not want this to become a scraping tool, so we would need to weigh costs&#x2F;benefits of adding new data sources. The additional cost of adding a new source is mostly about how difficult it is to read and parse the content. In the future, I could integrate with some paying sources (e.g. news publications), where people have to pay for the content they scrape & label. I have a pitch deck and I'm looking for all the things you mentioned :-). I can send the pitch deck to anyone interested.",
+   "author": "mariarmestre",
+   "created_ts": 1639821129,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: A labelling tool to easily extract and label Wikipedia data",
+   "url": "https://news.ycombinator.com/item?id=29603224",
+   "text": "Wikidata is a very complete knowledge base, but I think there is still room for a tool like this to be used on Wikipedia data. There might be missing information on Wikidata which is still found on Wikipedia (e.g. list of Bytedance products or investors is incomplete, or the number of employees is also missing from Wikidata). This tool can be used to uncover these relationships for your application, or to feed back into Wikidata if it's of public interest. It could also be that you are trying to extract data to train a named entity recognition model. In that case, you want to extract the paragraph or sentence that has the information and the label.",
+   "author": "mariarmestre",
+   "created_ts": 1639820736,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: A labelling tool to easily extract and label Wikipedia data",
+   "url": "https://news.ycombinator.com/item?id=29599262",
+   "text": "This seems to coincide with the new update on OpenAI's GPT-3 ability to reference links from searching, A new version of GPT-3 that can use a web browser to more accurately answer questions:  https:&#x2F;&#x2F;t.co&#x2F;bzaaP9XnZm ",
+   "author": "jonas_kgomo",
+   "created_ts": 1639781057,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

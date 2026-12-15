@@ -1,0 +1,371 @@
+{
+ "id": "q14",
+ "question": "postgres query not using the index",
+ "captured_at": "2026-12-15T18:55:03Z",
+ "question_type": "troubleshoot",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "reddit"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "porsager/postgres",
+   "url": "https://github.com/porsager/postgres",
+   "text": "Postgres.js - The Fastest full featured PostgreSQL client",
+   "author": "porsager",
+   "created_ts": 1574462891,
+   "score": 8773,
+   "comments": 8,
+   "extra": {
+    "kind": "repo",
+    "stars": 8773,
+    "pushed_ts": 1797294420,
+    "archived": false,
+    "license": "Unlicense",
+    "language": "JavaScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "pgvector/pgvector",
+   "url": "https://github.com/pgvector/pgvector",
+   "text": "Open-source vector similarity search for Postgres",
+   "author": "pgvector",
+   "created_ts": 1618953232,
+   "score": 24035,
+   "comments": 12,
+   "extra": {
+    "kind": "repo",
+    "stars": 24035,
+    "pushed_ts": 1797030415,
+    "archived": false,
+    "license": "NOASSERTION",
+    "language": "C"
+   }
+  },
+  {
+   "source": "github",
+   "title": "SeaQL/sea-query",
+   "url": "https://github.com/SeaQL/sea-query",
+   "text": "\ud83d\udd31 A dynamic SQL query builder for MySQL, Postgres and SQLite",
+   "author": "SeaQL",
+   "created_ts": 1608090263,
+   "score": 1791,
+   "comments": 103,
+   "extra": {
+    "kind": "repo",
+    "stars": 1791,
+    "pushed_ts": 1795823642,
+    "archived": false,
+    "license": "NOASSERTION",
+    "language": "Rust"
+   }
+  },
+  {
+   "source": "github",
+   "title": "ankane/dexter",
+   "url": "https://github.com/ankane/dexter",
+   "text": "The automatic indexer for Postgres",
+   "author": "ankane",
+   "created_ts": 1498347505,
+   "score": 2094,
+   "comments": 2,
+   "extra": {
+    "kind": "repo",
+    "stars": 2094,
+    "pushed_ts": 1796813145,
+    "archived": false,
+    "license": "MIT",
+    "language": "Ruby"
+   }
+  },
+  {
+   "source": "github",
+   "title": "dhamaniasad/awesome-postgres",
+   "url": "https://github.com/dhamaniasad/awesome-postgres",
+   "text": "A curated list of awesome PostgreSQL software, libraries, tools and resources, inspired by awesome-mysql",
+   "author": "dhamaniasad",
+   "created_ts": 1438500437,
+   "score": 12204,
+   "comments": 177,
+   "extra": {
+    "kind": "repo",
+    "stars": 12204,
+    "pushed_ts": 1796114114,
+    "archived": false,
+    "license": "CC0-1.0",
+    "language": null
+   }
+  },
+  {
+   "source": "github",
+   "title": "ankane/pghero",
+   "url": "https://github.com/ankane/pghero",
+   "text": "A performance dashboard for Postgres",
+   "author": "ankane",
+   "created_ts": 1405936562,
+   "score": 8964,
+   "comments": 5,
+   "extra": {
+    "kind": "repo",
+    "stars": 8964,
+    "pushed_ts": 1795133575,
+    "archived": false,
+    "license": "MIT",
+    "language": "Ruby"
+   }
+  },
+  {
+   "source": "github",
+   "title": "perf: Postgres query plans, indexes, connection pool sizing",
+   "url": "https://github.com/tect0nic-official/mu-ai-builders-hackathon-2026/issues/59",
+   "text": "EXPLAIN ANALYZE hot queries (incidents list, history, outbox SKIP LOCKED); add indexes; pgx pool sizing vs 2 pods; no N+1.",
+   "author": "TajwarSaiyeed",
+   "created_ts": 1796378678,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Improve Postgres & Neo4j query performance (N+1 graph query, missing FK indexes, held connections)",
+   "url": "https://github.com/N1CK99925/LoreSpring/issues/50",
+   "text": "## Summary\n\nI reviewed how the backend queries Postgres (SQLAlchemy plus the LangGraph checkpointer plus LightRAG's PG storages) and Neo4j (our `GraphService` plus LightRAG's `Neo4JStorage`). Below are the problems found, ranked by impact, with a proposed fix for each. Line numbers refer to `main` @ `e4a8fe7`.\n\n---\n\n## Neo4j\n\n### 1. \ud83d\udd34 `get_graph_data` runs the edges query once for every node (N+1, plus a crash path)\n`app/graph_db/neo4j.py:82-91`: the `edges_result = await session.run(...)` call is indented **inside** the `async for record in nodes_result` loop.\n- With 200 nodes, `GET /graph` f",
+   "author": "N1CK99925",
+   "created_ts": 1796727728,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "[ztd-query-postgres fuzz] behavior: ef943d3661c2",
+   "url": "https://github.com/k-kinzal/ztd-query-php/issues/1643",
+   "text": "<!-- ztd-query-postgres-fuzz:behavior:ef943d3661c2954f5c6ee44dd330bf7806cc742e65d7961c72e259f4d2aa2751 -->\n\nPHP-Fuzzer found a contract violation in the behavior target.\n\nCommit: 1f5d210e3ebc073f6414483fce14163d2289b97e\n\nWorkflow and input artifact: https://github.com/k-kinzal/ztd-query-php/actions/runs/49436147556 (ztd-query-postgres-fuzz-behavior)\n\nRun from packages/ztd-query-postgres after extracting the artifact:\n\n```sh\n\nZTD_FUZZ_FIXTURES=0 php -d memory_limit=-1 vendor/bin/php-fuzzer run-single fuzz/fuzz_behavior.php 'fuzz/corpus/behavior/AlterTableStmt-9.txt' --timeout=60\n\n```\n\nInput SHA",
+   "author": "github-actions[bot]",
+   "created_ts": 1797297197,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "perf(postgres): optimize tenant-scoped finance aging report queries",
+   "url": "https://github.com/nyeinpyaesone-ui/arima/issues/52",
+   "text": "## Context\n\nApply the Supabase `supabase-postgres-best-practices` guidance to the canonical ARIMA repository (`nyeinpyaesone-ui/arima`). This issue is based on source review of `main` at `d4fabd79ba278b5d9e7440ff973fa02b313fcdb3`; it is not a claim that a production query plan has been measured.\n\n## Confirmed source-level opportunities\n\nTarget: `rust-api/src/finance_reports.rs`, `aging_report`.\n\n- The detail query repeats the settlement-allocation aggregate in both the projected outstanding amount and the open-invoice filter.\n- The AP path adds a second correlated aggregate for supplier advanc",
+   "author": "nyeinpyaesone-ui",
+   "created_ts": 1797023126,
+   "score": 0,
+   "comments": 2,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How do you find the disk size of a Postgres / PostgreSQL table and its indexes",
+   "url": "https://stackoverflow.com/questions/2596624/how-do-you-find-the-disk-size-of-a-postgres-postgresql-table-and-its-indexes",
+   "text": " I'm coming to Postgres from Oracle and looking for a way to find the table and index size in terms of  bytes/MB/GB/etc , or even better the size for all tables.  In Oracle I had a nasty long query that looked at user_lobs and user_segments to give back an answer. \n\n I assume in Postgres there's something I can use in the  information_schema  tables, but I'm not seeing where. \n",
+   "author": "mmrobins",
+   "created_ts": 1270683473,
+   "score": 286,
+   "comments": 13,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "postgresql"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Postgres query is not using index",
+   "url": "https://stackoverflow.com/questions/44436535/postgres-query-is-not-using-index",
+   "text": " I am facing very strange behavior of postgres query. I am having a table \"p_MyTable\" which is a partition of another table. \"p_MyTable\" has around 600 million records and has index , \n\n  CREATE INDEX idx_p_MyTable_id ON MySchema.p_MyTable USING btree(IndColumn);\n  \n\n When I execute the below query it runs in no time and gives result very fast. This is the query and explain plan. \n\n      explain select max(IndColumn) from MySchema.p_MyTable ms where ent_attr_97='ABC' and ent_attr_96='EFG' and ent_attr_98='HIJ'\nand ent_date_2::date &lt;= '2017-06-01 00:00:00'::date\n\n\"Result  (cost=4.85..4.86 ro",
+   "author": "usersam",
+   "created_ts": 1496926946,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "postgresql"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Postgres query optimization (forcing an index scan)",
+   "url": "https://stackoverflow.com/questions/14554302/postgres-query-optimization-forcing-an-index-scan",
+   "text": " Below is my query. I am trying to get it to use an index scan, but it will only seq scan. \n\n By the way the  metric_data  table has 130 million rows. The  metrics  table has about 2000 rows. \n\n  metric_data  table columns: \n\n    metric_id integer\n, t timestamp\n, d double precision\n, PRIMARY KEY (metric_id, t)\n  \n\n How can I get this query to use my PRIMARY KEY index? \n\n  SELECT\n    S.metric,\n    D.t,\n    D.d\nFROM metric_data D\nINNER JOIN metrics S\n    ON S.id = D.metric_id\nWHERE S.NAME = ANY (ARRAY ['cpu', 'mem'])\n  AND D.t BETWEEN '2012-02-05 00:00:00'::TIMESTAMP\n              AND '2012-05-0",
+   "author": "Jeff",
+   "created_ts": 1359336887,
+   "score": 56,
+   "comments": 4,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "postgresql",
+     "indexing",
+     "query-optimization",
+     "postgresql-9.1",
+     "postgresql-performance"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Prevent usage of index for a particular query in Postgres",
+   "url": "https://stackoverflow.com/questions/34994081/prevent-usage-of-index-for-a-particular-query-in-postgres",
+   "text": " I have a slow query in a Postgres DB. Using  explain analyze , I can see that Postgres makes bitmap index scan on two different indexes followed by bitmap AND on the two resulting sets. \n\n Deleting one of the indexes makes the evaluation ten times faster (bitmap index scan is still used on the first index). However, that deleted index is useful in other queries. \n\n Query: \n\n  select\n  booking_id\nfrom\n  booking\nwhere\n  substitute_confirmation_token is null\n  and date_trunc('day', from_time) &gt;= cast('01/25/2016 14:23:00.004' as date)\n  and from_time &gt;= '01/25/2016 14:23:00.004'\n  and type",
+   "author": "Cimlman",
+   "created_ts": 1453729263,
+   "score": 7,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "sql",
+     "postgresql",
+     "indexing",
+     "query-optimization",
+     "postgresql-performance"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Simple Postgres query has high cost to use index",
+   "url": "https://stackoverflow.com/questions/79549058/simple-postgres-query-has-high-cost-to-use-index",
+   "text": " I have a simple postgres query that has an incredibly small cost with  set enable_seqscan = off; ,  but an incredibly high cost with the setting on.  The query is as follows:  select b.* from body as b order by b.orbital_eccentricity desc;  \n The explain is as follows: \n  set enable_seqscan = off;\nexplain select b.* from body as b order by b.orbital_eccentricity desc;\n----\nIndex Scan Backward using body_orbital_eccentricity_idx on body b  (cost=0.57..1912033501.86 rows=486411520 width=110)\n\n====\n\nset enable_seqscan = on;\nexplain select b.* from body as b order by b.orbital_eccentricity desc;\n",
+   "author": "tuskiomi",
+   "created_ts": 1743537110,
+   "score": 0,
+   "comments": 2,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "sql",
+     "postgresql"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Creating GIN index on ILIKE postgres query",
+   "url": "https://stackoverflow.com/questions/47539068/creating-gin-index-on-ilike-postgres-query",
+   "text": " I am using postgres 9.6. I store JSONB data in one column and I would improve performance of one query. In my json data I have  name  column which is text. I am querying this data using following query. \n\n  SELECT \"id\", \"body\", \"created_at\", \"updated_at\" \nFROM \"read_models\" \nWHERE ((body -&gt;&gt; 'name') ILIKE '%asd%') \nLIMIT 40 OFFSET 0;\n  \n\n Here is the analyzed result of this query: \n\n  Limit  (cost=0.00..33.58 rows=40 width=72) (actual \ntime=112.428..4071.757 rows=11 loops=1)                                                      \n|\n|   -&gt;  Seq Scan on read_models  \n(cost=0.00..2636.90 ",
+   "author": "dewastator",
+   "created_ts": 1511895797,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "postgresql",
+     "indexing",
+     "jsonb"
+    ]
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Indexing question : r/PostgreSQL",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/124d3sl/indexing_question/",
+   "text": "This is a very vague question... Adding indexes depends on what kind of queries you're doing. I will however leave you with one tip, because your table has so many columns, when you _do_ add indexes, look into partial indexing because chances are you can find some good conditions to filter.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Working with indexes on PostgreSQL (14/15) : r/PostgreSQL",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/139yc58/working_with_indexes_on_postgresql_1415/",
+   "text": "No query hints are awful in practice and are not implemented in postgres. There are ways you can affect the optimizer's behavior when compiling plans but these are all effected through session or server-level configuration parameters.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "SQL query over indexed and not-indexed columns : r/PostgreSQL",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/1c1c0ah/sql_query_over_indexed_and_notindexed_columns/",
+   "text": "Postgres will try its best to select the most efficient execution plan. It might or might not use the index. The decision is based on the index selectivity, number of records in the table, columns that you want to retrieve, etc. Let's do this simple experiment. First, I'm creating a sample table and populating it with 100 dummy records:",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "How to choose what to index. Index best practices : r/PostgreSQL",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/7lgygt/how_to_choose_what_to_index_index_best_practices/",
+   "text": "Look at your queries, and think what is the fastest way to narrow down the amount of index entries and rows visited. And make sure that the index can actually be used for those conditions, e.g. range comparisons are on the final column in the index. So for example if you have orthogonal conditions, order_date and product_id on a table of 1B entries, and both conditions will filter data down ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Best way to find queries that might benefit from indexes.",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/mw5zgf/best_way_to_find_queries_that_might_benefit_from/",
+   "text": "Best way to find queries that might benefit from indexes. As a web developer, historically the way I've created indexes is, when I add a new column which as part of the code I've just written also uses that column in a query, I add an index for that column (if appropriate of course).",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Is there any source that explains indexes really well?",
+   "url": "https://www.reddit.com/r/PostgreSQL/comments/nn1xzm/is_there_any_source_that_explains_indexes_really/",
+   "text": "\"An index makes the query fast\" is the most basic explanation of an index I have ever seen. An index is a distinct structure in the database that is built using the create index statement. It requires its own disk space and holds a copy of the indexed table data. That means that an index is pure redundancy.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "PostgreSQL",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  }
+ ]
+}

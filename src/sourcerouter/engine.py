@@ -6,11 +6,15 @@ from .trust import keywords
 from .readers import READERS
 
 
-def research(question: str, sources: list[str] | None = None, per_source: int = 6, use_memory: bool = True,
-             top: int = 8, deep: bool = True, routed: bool = False) -> dict:
-    """Research a question. `sources` restricts the readers; `routed=True` also stops the fallback to
-    the next planned sources, so a caller that knows which sources suit the question pays only for
-    those. The default stays broad on purpose: a stranger should get evidence, not an empty page."""
+def gather(question: str, sources: list[str] | None = None, per_source: int = 6, use_memory: bool = True,
+           routed: bool = False) -> dict:
+    """Read the sources for one question and hand back every raw item, unscored and unfiltered.
+
+    Split out of research() so the ranking path can be measured on its own. A ranking change is only
+    worth anything if the right page is in the pool and the ranker moves it up; when reading and
+    ranking are one function, an eval can only measure the two together, live, against sources whose
+    availability changes hour to hour (evals/relevance.py freezes a pool and grades the ranker).
+    """
     boost = {}
     if use_memory:
         try:
@@ -51,16 +55,22 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
             if r.skipped: skipped[r.source] = r.skipped
             if r.error: errors[r.source] = r.error
             if r.note: notes[r.source] = r.note
-    items = [it for r in results for it in r.items]
+    return {"qtype": qtype, "plan": plan, "results": results, "items": [it for r in results for it in r.items],
+            "skipped": skipped, "errors": errors, "notes": notes, "fallback": used_fallback}
+
+
+def rank(items: list, question: str, top: int = 8) -> dict:
+    """Score a pool of raw items and choose the ones shown, in order.
+
+    This is the whole ranking path and nothing else: trust scoring, the relevance floor, duplicate
+    and comment-family collapse, the optional model re-rank, and the per-source cap. `gather()` is
+    what puts items in the pool; `rank()` decides what a reader sees. Keeping them apart is what lets
+    evals/relevance.py hold the pool fixed and measure only the decision.
+    """
+    items = list(items)
     for it in items:
         trust.score_item(it, question)
-    if use_memory:
-        for r in results:
-            if r.items:
-                try:
-                    memory.record(qtype, r.source, len(r.items), sum(i.trust for i in r.items) / len(r.items))
-                except Exception:
-                    pass
+    scored = list(items)
     items = [i for i in items if i.trust >= 0.3 and i.extra.get('overlap', 1) >= 0.34]
     seen, uniq = set(), []
     for i in sorted(items, key=lambda i: -i.trust):
@@ -73,6 +83,31 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
     if rerank.enabled():
         items, rerank_note = rerank.rerank(question, items[:15])
     shown = evidence.assign_ids(_mix_sources(items, top))
+    return {"shown": shown, "scored": scored, "duplicates_collapsed": collapsed,
+            "comments_folded": folded, "rerank_note": rerank_note}
+
+
+def research(question: str, sources: list[str] | None = None, per_source: int = 6, use_memory: bool = True,
+             top: int = 8, deep: bool = True, routed: bool = False) -> dict:
+    """Research a question. `sources` restricts the readers; `routed=True` also stops the fallback to
+    the next planned sources, so a caller that knows which sources suit the question pays only for
+    those. The default stays broad on purpose: a stranger should get evidence, not an empty page."""
+    got = gather(question, sources, per_source, use_memory, routed)
+    qtype, plan = got["qtype"], got["plan"]
+    results, skipped, errors, notes = got["results"], got["skipped"], got["errors"], got["notes"]
+    used_fallback = got["fallback"]
+    ranked = rank(got["items"], question, top)
+    if use_memory:
+        by_source = {}
+        for i in ranked["scored"]:
+            by_source.setdefault(i.source, []).append(i.trust)
+        for source, trusts in by_source.items():
+            try:
+                memory.record(qtype, source, len(trusts), sum(trusts) / len(trusts))
+            except Exception:
+                pass
+    shown, collapsed, folded = ranked["shown"], ranked["duplicates_collapsed"], ranked["comments_folded"]
+    rerank_note = ranked["rerank_note"]
     judge_fn = None
     disagreements, dmethod = [], "heuristic"
     if len(shown) >= 2:

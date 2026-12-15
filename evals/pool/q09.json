@@ -1,0 +1,288 @@
+{
+ "id": "q09",
+ "question": "rust vs go for backend services",
+ "captured_at": "2026-12-15T18:54:50Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "Rust for backend development? : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/nn2k6t/rust_for_backend_development/",
+   "text": "Does anyone have experience using Rust for the backend? I read comments from people two years ago that said \"Rust isn't good for backend development, It wasn't built for that\". The thing is I see so many new backend products being built in Rust especially Blockchain related services which is the domain I'm in. What are your thoughts on this?",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Rust for backend : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/18v4rmc/rust_for_backend/",
+   "text": "I'm coming from JavaScript background who have been working with nodejs and react . Will it be okay to invest the time in rust specifically for backend development ? Like I can continue working with javascript but learn rust just for the backend stuff alongside.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Looking to create a backend service for a website in Rust and ...",
+   "url": "https://www.reddit.com/r/rust/comments/14loly0/looking_to_create_a_backend_service_for_a_website/",
+   "text": "A place for all things related to the Rust programming language\u2014an open-source systems language that emphasizes performance, reliability, and productivity.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "State of Rust for web backends : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/zqgo98/state_of_rust_for_web_backends/",
+   "text": "I'd like to know if many people are using Rust for Web backends. If yes, let us know the caveats, advantages, etc., you're seeing when using Rust for Web backends in prod or dev. I'm going all in on Rust for all my backends. Just a beginner though (at the moment).",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "What kind of Backend projects are developed in production using Rust ...",
+   "url": "https://www.reddit.com/r/rust/comments/112o97q/what_kind_of_backend_projects_are_developed_in/",
+   "text": "What kind of problems are you solving using rust backend at your company? Why is Rust a good choice for developing these types of applications? Any suggestions you want to share with the community for those who are seeking job or internship?",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Rust for backend. Is it recommended? : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/11dqimq/rust_for_backend_is_it_recommended/",
+   "text": "I worked both with Go and Rust for backend on similar projects and one of the most frustrating downsides of Go I have noticed in that time is extremely poor refactoring experience due to the necessary code duplication, weird hacks and poor standard library.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "The problem with Rust for back end services",
+   "url": "https://news.ycombinator.com/item?id=48267234",
+   "text": "",
+   "author": "randomint64",
+   "created_ts": 1779719098,
+   "score": 3,
+   "comments": 0,
+   "extra": {
+    "external": "https://kerkour.com/rust-backend-services-problems"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Building scalable back end services with Rust and PostgreSQL",
+   "url": "https://news.ycombinator.com/item?id=49274892",
+   "text": "",
+   "author": "speckx",
+   "created_ts": 1786551740,
+   "score": 3,
+   "comments": 0,
+   "extra": {
+    "external": "https://kerkour.com/rust-scalable-backend-services"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Hot Dev \u2013 a new backend workflow language and platform",
+   "url": "https://news.ycombinator.com/item?id=46797907",
+   "text": "Hi, I'm Curtis, the founder of Hot Dev, a new backend workflow platform. Intro Blog Post:  https:&#x2F;&#x2F;hot.dev&#x2F;blog&#x2F;introducing-hot-dev  Building modern backend systems often means wrestling with complex orchestration, scattered logging, poor observability, opaque AI integrations, and difficult developer&#x2F;devops experiences. Hot Dev is designed to solve these problems! --- Why am I building Hot Dev? As a backend developer for 25+ years, at almost every company, the backend team ends up cobbling together background utility servers and workers to process items off of queues, handle events coming into the system, run scheduled jobs and other on-demand asynchronous processes. This is more true in recent years because companies are integrating AI services into every part of their systems and workflows. The team is tasked with choosing and building up each of these services from cloud providers (AWS, Google, etc) and integrating them into applications and backend services. These tasks create a lot of development work (i.e., time and money!) spent on managing and monitoring the infrastructure instead of thinking about your problem domain and your business. Hot Dev provides a managed platform for defining and monitoring workflows at the problem-domain level--allowing you to focus on your business needs. In the same way that Vercel runs your web app for you without you having to think about AWS EC2 servers or Kubernetes, Hot Dev runs your backend workflows for you without you having to think about AWS SQS, Kafka, or ECS. Additionally, as a software developer, I care deeply about the Developer Experience and the DevOps Experience. Hot Dev is designed for a simple, streamlined developer experience...where local development matches production, and deploys are a single command: `hot deploy` Download Hot Dev today for your Mac, Linux, or Window machine at  https:&#x2F;&#x2F;hot.dev  --- FAQ: (anticipating some HN crowd questions!) Q: A new language.  Are you crazy? A: Yes, and maybe!  But, I felt like bolting on the level of traceability to existing languages created lots of boilerplate code...obscuring the problem domain.  It's definitely a trade-off, but one that I was willing to take.  Hot is a simple, functional, expression-based language with immutable data and optional&#x2F;gradual types. The language is inspired by Clojure with nods to Rust and Typescript.  I think most developers will find it easy to learn and use. The Hot language vm and the platform itself is written in Rust. Q: How do you compare to temporal, inngest, trigger.dev?\nA: \nHot Dev supports many similar features for scheduled jobs, cancellations, failing, retries, and event-driven architecture.  The primary differences are the use of the Hot Language to defined your workflows and Hot functions wrapping other API services--either your own backend APIs or other external API services. And, as mentioned at the end of the intro blog post, I'll be adding two significant features to the platform soon: \n1) Hot Box Container Execution--the ability to run an OCI container image as a Hot function\n2) MCP (Model Context Protocol) support -- turn any Hot function into an MCP Tool. Q: Is this Open Source?\nA: Not yet, but this is the plan.  I'm holding the reigns a little tight for now with the new language, but I expect the Hot language implementation to be open source within the year.  If it helps...I'm also the author of HugSQL ( https:&#x2F;&#x2F;hugsql.org ). --- If you can't tell from the video, I'm having so much fun with this! Follow Hot Dev on X  https:&#x2F;&#x2F;x.com&#x2F;hotdotdev  for updates!",
+   "author": "csummers",
+   "created_ts": 1769619105,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://hot.dev"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Is it possible to get fast Rust compiles in a Docker container?",
+   "url": "https://news.ycombinator.com/item?id=34163514",
+   "text": "Full disclosure: I'm the author of [this article](https:&#x2F;&#x2F;medium.com&#x2F;p&#x2F;28bda21dbee9), which got a ton of... mixed reviews here and elsewhere. I do greatly enjoy writing Rust. It's my go-to when developing CLI's. I just cannot get it to work for this usecase. I personally love working on projects that run full-stack locally: I find the dev feedback loop is the best. I also like to be able to just `docker-compose up` my entire project, so I tend to develop with the services inside containers. My issue with using rust for my backend right now is that the compiles in the container are so slow. They take around 1 minute for the basic actix-web project (when just compiling the project, none of the dependencies), which completely kills the feedback loop I'm looking for. I do the same exact thing with Golang and it works much, much faster: the compiles are almost unnoticeable. Is what I'm asking for impossible? When I just compile outside the container it takes not even 2 seconds. [Here's the dockerfile in question](https:&#x2F;&#x2F;gist.github.com&#x2F;d320d0bcbfe91f90c1d13364dc75daf8) (I'm on an M1 Mac, so I thought maybe using an arm container could help to skip translation) [and here's the Actix web project](https:&#x2F;&#x2F;gist.github.com&#x2F;92fa49a008f58c2f6cac897fa75b93a2) (although it's just the default starter project) To be perfectly clear: I am *not* rebuilding the container from scratch over and over. I am *compiling* the project inside the container. As in: ```\nCompiling fns v0.1.0 (&#x2F;src)\n Finished dev [unoptimized + debuginfo] target(s) in 1m 28s \n Running `target&#x2F;debug&#x2F;fns`\n``` the vast majority of the advice on the reddit post about my article was how to speed up the container builds. The container builds are not that big of a deal to me! I thought I was clear about this, but since so many people thought that was what I was talking about, it was clearly a communication error on my part. Sorry about that. I am NOT talking about the first compile. When I make a change to the code, Cargo watch triggers and recompiles. I am talking about the 1 + nth compile! TIA!",
+   "author": "anthlax",
+   "created_ts": 1672249249,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Repobeats \u2013 self-hostable GitHub activity cards in Rust",
+   "url": "https://news.ycombinator.com/item?id=49481365",
+   "text": "Hi HN, I built Repobeats, an open-source, self-hostable service that renders GitHub repository activity as embeddable SVG cards. Demo:\n https:&#x2F;&#x2F;repobeats.com&#x2F;AprilNEA&#x2F;OpenLogi  Source:\n https:&#x2F;&#x2F;github.com&#x2F;AprilNEA&#x2F;repobeats  I had been using Axiom\u2019s Repobeats, but noticed that some cards I relied on were no longer updating consistently. The original service is still online; I wanted an alternative where I could inspect and control the collection, storage, caching, and rendering pipeline. Repobeats runs as a Rust backend built with Axum and SeaORM. A repository owner opts in by installing a read-only GitHub App. The service then collects commits, issues, pull requests, and repository metadata. GitHub installation tokens are short-lived and are never stored. The generated cards support multiple themes, sizes, and time ranges, and use ETags and cache headers for browser&#x2F;CDN caching. For self-hosting, SQLite is enough for a small single-instance deployment. PostgreSQL is supported for multi-instance deployments, with optional Redis caching in addition to the in-process cache. One important constraint: repositories must explicitly opt in by installing the GitHub App. Cards are public once connected. This also applies to aggregate activity collected from private repositories, so private repository owners should only connect repositories whose aggregate activity they are comfortable exposing. The project is still early, and I\u2019d especially appreciate feedback on: - the GitHub App installation and opt-in flow - the usefulness and design of the generated SVG - deployment and refresh scheduling across multiple replicas",
+   "author": "AprilNEA",
+   "created_ts": 1787936205,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://repobeats.com/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Fontofweb \u2013 Discover Fonts Used on a Website or Websites Using Font(s)",
+   "url": "https://news.ycombinator.com/item?id=44144451",
+   "text": "Hey HN,\nI've been working on fontofweb.com on and off for the past 4 years, and I'm keen to share it with you. It lets you type in the URL of any website and see exactly how the fonts are used: all the weights, line heights, and sizes. A big plus is that it doesn't require a Chrome extension, unlike a lot of other tools in this space. You can also search for a specific font and find websites using it. For example, check out sites using Inter:  https:&#x2F;&#x2F;fontofweb.com&#x2F;w&#x2F;inter . This reverse font search even supports looking for multiple fonts at once, like here\u2019s an example with Inter and Space Mono:  https:&#x2F;&#x2F;fontofweb.com&#x2F;w&#x2F;inter&#x2F;space-mono . My goal with Font of Web is to build up a comprehensive database of font usage across the web. By collecting and analyzing this data, I believe we can uncover some valuable trends, such as: * Common font pairings * Popular heading fonts over time * Market share of commercial fonts * Top font foundries based on actual usage I originally built a version of this four years ago and was surprised by how much organic interest it received. I\u2019ve now rebuilt the tool from scratch, moving away from browserless.io \u2014 which was quite expensive \u2014 to an invisible iframe approach with a proxied URL to handle CORS (it\u2019s a straightforward solution, and I\u2019m rather surprised it isn\u2019t discussed more often). This change has completely eliminated all costs related to web scraping. Here's the Tech Stack: * Remix + HeroUI + Tailwind * Rust Backend in Axum * Authentication with OTP email and Google social auth (via openidconnect) * Sqlite running on the same VPS as the API service * $5&#x2F;mo VPS * Cloudflare CDN * Cloudflare R2 for storage * Zeptomail for emails (very cheap and reliable, highly recommend!) * Simple Analytics:  https:&#x2F;&#x2F;dashboard.simpleanalytics.com&#x2F;fontofweb.com  * Logging: Journalctl :) There are currently 275 websites in the database, and I'm working on increasing this. Stats are available at:  https:&#x2F;&#x2F;api.fontofweb.com&#x2F;stats . While the main site doesn't need an extension, for more robust searching and to help with Cloudflare-protected sites, there\u2019s a chrome extension available. There's also a public API for domains that have already been checked. For instance:  https:&#x2F;&#x2F;api.fontofweb.com&#x2F;report?domain=apple.com&path=&#x2F; . There's also RSS feed I\u2019ve got no idea why you would need this directly, but I'm using it because Pinterest allows you to automatically populate boards with an RSS.  https:&#x2F;&#x2F;api.fontofweb.com&#x2F;rss  Appreciate your thoughts and feedback",
+   "author": "sim04ful",
+   "created_ts": 1748701258,
+   "score": 70,
+   "comments": 23,
+   "extra": {
+    "external": "https://fontofweb.com"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Fontofweb \u2013 Discover Fonts Used on a Website or Websites Using Font(s)",
+   "url": "https://news.ycombinator.com/item?id=44153292",
+   "text": "Heads up that hashes cannot be read from the server.",
+   "author": "kinduff",
+   "created_ts": 1748806907,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Fontofweb \u2013 Discover Fonts Used on a Website or Websites Using Font(s)",
+   "url": "https://news.ycombinator.com/item?id=44152834",
+   "text": "Wow, what websites are you trying",
+   "author": "sim04ful",
+   "created_ts": 1748802725,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Fontofweb \u2013 Discover Fonts Used on a Website or Websites Using Font(s)",
+   "url": "https://news.ycombinator.com/item?id=44152025",
+   "text": "Fixed: instead of debouncing, i'm using location.hash, no network requests since hash arguments are ignored in urls. I can't believe I was making a network request per keystroke, textbook example.",
+   "author": "sim04ful",
+   "created_ts": 1748795382,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Fontofweb \u2013 Discover Fonts Used on a Website or Websites Using Font(s)",
+   "url": "https://news.ycombinator.com/item?id=44151819",
+   "text": "Doesn't work, fails to generate a report repeatedly.",
+   "author": "pepa65",
+   "created_ts": 1748793700,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "How I build a Rust backend service - World Without Eng",
+   "url": "https://worldwithouteng.com/articles/how-i-build-a-rust-backend-service/",
+   "text": "Most backend services, whether they're serving REST APIs or processing jobs, need to talk to a data store. For my Rust services, I've worked primarily with DynamoDB and Postgres.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Building scalable backend services with Rust and PostgreSQL",
+   "url": "https://kerkour.com/rust-scalable-backend-services",
+   "text": "While Rust is not as productive as Go and its legendary standard library to write backend service, Rust&#39;s rich type system, compiler-enforced correctness and zero-cost abstraction make it a great",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Top 5 Rust Frameworks (2025) - DEV Community",
+   "url": "https://dev.to/masteringbackend/top-5-rust-frameworks-2025-3jnc",
+   "text": "It is an all-in-one Rust course for learning backend engineering with Rust. This comprehensive course is designed for Rust developers seeking proficiency in Rust. Top 5 Rust Frameworks I will list the top 5 best Rust frameworks to learn this year by evaluating them based on popularity, GitHub stars, and real-world usage.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Rust for Backend Services: When It's Worth It (2027)",
+   "url": "https://thetechtrends.tech/rust-for-backend-services/",
+   "text": "A practical 2027 guide to Rust backend services \u2014 Tokio, Axum vs Actix Web, and production case studies from Discord and Cloudflare on when Rust wins.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Rust for Backend Development - Mastering Backend",
+   "url": "https://blog.masteringbackend.com/rust-for-backend-development",
+   "text": "Rust is a compelling choice for backend development, offering a unique combination of safety, performance, and concurrency support. Its growing ecosystem and passionate community make it a viable option for building robust and secure backend systems.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "When to Use Rust for Backend Development - Apriorit",
+   "url": "https://www.apriorit.com/dev-blog/develop-rust-backend",
+   "text": "Discover when to use Rust for backend development, its business benefits and use cases, and architectural approaches for building high\u2011performance systems.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

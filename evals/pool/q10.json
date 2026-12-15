@@ -1,0 +1,255 @@
+{
+ "id": "q10",
+ "question": "Next.js app router vs pages router",
+ "captured_at": "2026-12-15T18:54:53Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "App router or pages router? : r/nextjs",
+   "url": "https://www.reddit.com/r/nextjs/comments/16fn1oq/app_router_or_pages_router/",
+   "text": "Sep 11, 2023\u00a0\u00b7 I started using Next 3 months ago. First I followed some Twitter/Spotify clone tutorials on YouTube that used Pages \u2026",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "nextjs",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Why do you use pages instead of app router? : r/nextjs",
+   "url": "https://www.reddit.com/r/nextjs/comments/17rq3ug/why_do_you_use_pages_instead_of_app_router/",
+   "text": "I just like using pages because each file is called by a different name (eg : Home.js, Account.js ) as opposed to App Router, where \u2026",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "nextjs",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "App route or page route? : r/nextjs",
+   "url": "https://www.reddit.com/r/nextjs/comments/147s7lb/app_route_or_page_route/",
+   "text": "Jun 12, 2023\u00a0\u00b7 App router. While page routes are still supported, this is primarily just to allow developers to transition to app routes at \u2026",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "nextjs",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Pages vs App Router : r/nextjs",
+   "url": "https://www.reddit.com/r/nextjs/comments/14salra/pages_vs_app_router/",
+   "text": "Jul 6, 2023\u00a0\u00b7 Next.is\u2019s app router is simply an implementation of the new version of react, it was not the nextjs team\u2019s decision to rely \u2026",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "nextjs",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "App or Pages Router : r/nextjs",
+   "url": "https://www.reddit.com/r/nextjs/comments/1c5unax/app_or_pages_router/",
+   "text": "Apr 16, 2024\u00a0\u00b7 I have used the pages router before and am more familiar with it but when I am looking at documentation (outside \u2026",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "nextjs",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Why do people dislike the app router ? : r/nextjs",
+   "url": "https://www.reddit.com/r/nextjs/comments/1c7oi1m/why_do_people_dislike_the_app_router/",
+   "text": "Hey Next-ers, I started developing with Next after the app router was launched and my experience so far has been great. I have seen \u2026",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "nextjs",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "How to implement internationalization in a Next.js app using the Pages Router",
+   "url": "https://news.ycombinator.com/item?id=36687625",
+   "text": "",
+   "author": "thomaslindstr_m",
+   "created_ts": 1689111712,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://tacotranslate.com/blog/how-to-implement-internationalization-in-a-nextjs-application-thats-using-the-pages-router"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Next-Nexus \u2013 Optimize Next.js App Router SSR Costs with Smart Caching",
+   "url": "https://news.ycombinator.com/item?id=45547538",
+   "text": "Hi HN, I'm excited to share next-nexus, an open-source data layer library for Next.js App Router applications. The Problem:\nNext.js's SSR is great for SEO, but repeatedly performing full SSR for every user visit can lead to significant server load and increased operational costs. While search engine bots only need the first render, real users often revisit pages, making continuous full SSR inefficient. Our Solution:\nnext-nexus was built to address this. Our core philosophy is to optimize the first render on the server, and then efficiently manage subsequent data on the client using smart caching. How it helps:\nnext-nexus provides a powerful, integrated data layer that supports modern React paradigms, including RSC.     - Cost & Performance Optimization: Our intelligent rendering mechanism ensures the first render is server-optimized, while subsequent renders leverage client-side caching. This drastically reduces unnecessary server requests, cutting down server load and operational costs.\n  - Enhanced Developer Experience: Easy-to-use APIs and intuitive hooks simplify complex async data operations. It also automates data hydration (no manual HydrationBoundary setup like in some other libraries), letting developers focus on core logic.\n  - Seamless User Experience: Efficient caching strategies and automated data hydration mean users see content faster and interact with a fully responsive application immediately, without loading spinners.\n  - App Router & RSC Ready: Built from the ground up for Next.js App Router and React Server Components.\n  \nWe're passionate about making Next.js development more efficient and cost-effective. We'd love to hear your thoughts and feedback. - GitHub:  https:&#x2F;&#x2F;github.com&#x2F;next-nexus-org&#x2F;next-nexus  - Docs:  https:&#x2F;&#x2F;next-nexus.vercel.app  Thanks for checking it out!",
+   "author": "vgotu99",
+   "created_ts": 1760170808,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/next-nexus-org/next-nexus"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Pages CMS 1.0.0 \u2013 Open-Source CMS for Static Sites (Next.js, Astro...)",
+   "url": "https://news.ycombinator.com/item?id=42339341",
+   "text": "Back in March, I launched Pages CMS [1] on \"Show HN\" [2]. It\u2019s a user-friendly CMS for managing the content of static sites (or apps) on GitHub. Some people liked it, so I kept working on it. A couple of months in, I hit a wall as the initial version was a simple Vue.js app with a couple of serverless functions. So I bit the bullet, rewrote the whole thing with Next.js, and got sucked into the React&#x2F;TypeScript rabbit hole. I finally got around to releasing the new version. It's a complete rewrite, so I thought I'd post it here once more: - Built with Next.js 14 (App Router), shadcn&#x2F;ui [3], drizzle [4], and lucia [5]. I'm also using Vercel, Turso [6] and Resend [7]. - 100% free and Open Source [8], even including the \"Pro\" features I was working on (e.g. ability to invite users by email). - Better security and fine-grained GitHub permissions. - Improved UX: Notion-like editor, better repo search, etc. - A hundred other things, big and small, have been added or fixed. Hope some find it useful. And maybe a few even feel like contributing. There is a list of features on the roadmap that I could use some help with (e.g. 3rd party file storage, analytics and build integration, etc). --- [1]:  https:&#x2F;&#x2F;pagescms.org&#x2F;  [2]:  https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=39467132  [3]:  https:&#x2F;&#x2F;ui.shadcn.com&#x2F;  [4]:  https:&#x2F;&#x2F;orm.drizzle.team&#x2F;  [5]:  https:&#x2F;&#x2F;lucia-auth.com&#x2F;  [6]:  https:&#x2F;&#x2F;turso.tech&#x2F;  [7]:  https:&#x2F;&#x2F;resend.com&#x2F;  [8]:  https:&#x2F;&#x2F;github.com&#x2F;pages-cms&#x2F;pages-cms ",
+   "author": "hunvreus",
+   "created_ts": 1733489475,
+   "score": 6,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/pages-cms/pages-cms/discussions/128"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: CharacterTest.app\u2013Scientific character matching using Big Five and LLMs",
+   "url": "https://news.ycombinator.com/item?id=46630880",
+   "text": "Hi HN, I\u2019ve always felt that traditional \"Which character are you\" quizzes were too static\u2014relying on rigid branching logic and simple scoring that often yields predictable, low-accuracy results. To solve this, I built CharacterTest.app. Instead of simple keyword matching, it uses an LLM-powered engine to perform semantic personality mapping. We decode user responses into the Big Five (OCEAN) and MBTI dimensions, then calculate proximity within a high-dimensional trait database covering 2,000+ characters across 100+ universes. Technical Stack: Framework: Next.js (App Router) with SSR for sub-second page loads and SEO. AI Logic: Custom prompting architecture to prevent \"personality bleed\" and ensure multi-language consistency (supporting EN, JP, KR). Privacy: No signup required for basic tests. I believe in \"value first, data later.\" I\u2019m particularly curious about your thoughts on the mapping accuracy and the latency of the AI matching process. Would love to hear your feedback!",
+   "author": "echoadam",
+   "created_ts": 1768475415,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://www.charactertest.app/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Almostnode \u2013 Run Node.js, Next.js, and Express in the Browser",
+   "url": "https://news.ycombinator.com/item?id=46924751",
+   "text": "Hey HN, I built almostnode. It's a library that gives you a Node.js-like environment inside the browser. It includes:                                                                                                                                          \n- A virtual filesystem with POSIX-compatible API                                                                                                      \n- 40+ shimmed Node.js modules (fs, path, http, crypto, stream, etc.)\n- A package manager that installs real npm packages client-side\n- Built-in Next.js (App Router) and Vite dev servers with HMR\n- Service worker bridge that makes virtual servers accessible via real URLs The main use cases are interactive code playgrounds, live documentation, and AI coding agents that need to execute code client-side without provisioning a sandbox server. It's not a WebContainers replacement, no real TCP&#x2F;IP or native modules. Think of it as the lightweight alternative when you just need a demo or playground running from a static HTML page. It's experimental and definitely has bugs. Would love feedback, especially on the module shims and framework support. GitHub:  https:&#x2F;&#x2F;github.com&#x2F;macaly&#x2F;almostnode ",
+   "author": "PetrBrzyBrzek",
+   "created_ts": 1770479176,
+   "score": 3,
+   "comments": 1,
+   "extra": {
+    "external": "https://almostnode.dev/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Open-Source Shadcn Dashboard and Landing Page(Next.js/React,Tailwind)",
+   "url": "https://news.ycombinator.com/item?id=45412415",
+   "text": "We're excited to share shadcn-dashboard-landing-template \u2013 a complete, open-source template for building robust admin dashboards and professional landing pages using shadcn&#x2F;ui, Tailwind CSS, and available in both Next.js and Vite&#x2F;React versions. The Problem We're Solving:\nEvery SaaS, internal tool, or web application eventually needs a polished admin interface and a compelling landing page. Developers often spend countless hours building these from scratch, or resort to expensive, opinionated, or overly complex templates. This leads to wasted development time, inconsistent UIs, and slower launch cycles. Our Solution:\nWe've developed a production-ready template that acts as a solid foundation, allowing developers to jumpstart their projects with a modern, accessible, and highly customizable UI. Key Features:\n- Comprehensive Admin Dashboard: Includes common patterns like data tables, forms with validation, charts&#x2F;data visualization, user management layouts, and complex grid structures.\n- Professional Landing Page: Features hero sections, feature showcases, pricing tiers, testimonials, and calls to action.\n- Built with shadcn&#x2F;ui: Leverages the current best-in-class component library for beautiful, accessible, and headless UI primitives.\n- Utility-First Styling with Tailwind CSS: Ensures easy customization and consistent design system implementation.\n- Framework Flexibility: Available in both Next.js (App Router ready) and Vite + React versions.\n- Fully Responsive: Designed mobile-first to look great on all devices.\n- Dark&#x2F;Light Mode Support: Theming is built-in. Why shadcn&#x2F;ui?\nWe chose shadcn&#x2F;ui because it offers unstyled, re-usable components that you own. This gives developers maximum flexibility and control, avoiding vendor lock-in while still providing an excellent developer experience. It beautifully complements Tailwind CSS for a highly customizable and performant stack. Live Demos:\nDashboard Demo:  https:&#x2F;&#x2F;shadcnstore.com&#x2F;templates&#x2F;dashboard&#x2F;shadcn-dashboard... \nLanding Page Demo:  https:&#x2F;&#x2F;shadcnstore.com&#x2F;templates&#x2F;dashboard&#x2F;shadcn-dashboard...  Repository:\nGitHub:  https:&#x2F;&#x2F;github.com&#x2F;silicondeck&#x2F;shadcn-dashboard-landing-temp...  We believe this project can save countless hours for startups and developers looking to quickly ship high-quality UIs. We're actively maintaining it and welcome contributions and feedback from the community.",
+   "author": "monavb",
+   "created_ts": 1759145230,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/silicondeck/shadcn-dashboard-landing-template"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Almostnode \u2013 Run Node.js, Next.js, and Express in the Browser",
+   "url": "https://news.ycombinator.com/item?id=46990237",
+   "text": "wow this is nice, its have a potential to be the open source version of webcontainers",
+   "author": "abbayosua",
+   "created_ts": 1770911129,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Layouts and Pages - Next.js",
+   "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+   "text": "Next.js uses file-system based routing, meaning you can use folders and files to define routes. This page will guide you through how to create layouts and pages, and link between them. Creating a page A page is UI that is rendered on a specific route. To create a page, add a page file inside the app directory and default export a React component. For example, to create an index page (/):",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Pages Router - Next.js",
+   "url": "https://nextjs.org/docs/pages",
+   "text": "The Pages Router uses an intuitive file-system router to map each file to a route. ... It's still supported in newer versions of Next.js, but we recommend migrating to the new App Router to leverage React's latest features.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Routing - Next.js",
+   "url": "https://nextjs.org/docs/pages/building-your-application/routing",
+   "text": "Learn the fundamentals of routing for front-end applications with the Pages Router.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "App Router vs Pages Router in Next.js \u2014 a deep, practical guide",
+   "url": "https://dev.to/shyam0118/app-router-vs-pages-router-in-nextjs-a-deep-practical-guide-341g",
+   "text": "Next.js has revolutionized React development with its powerful routing systems. Over the years, it has evolved from the traditional Pages Router to the modern App Router, each offering unique advantages for different use cases. In this comprehensive guide, we'll explore both routing systems, their differences, and help you decide which one to use for your next project. The Page Router (Legacy ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Routing in Next.js - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/reactjs/next-js-routing/",
+   "text": "Next.js Routing is a built-in file-based routing system that automatically maps URLs to files and folders in the app directory, making navigation simple, fast, and efficient without requiring additional routing libraries. Uses file-based routing through the app/ directory. Supports static, dynamic, nested, and advanced routing.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Next.js Pages - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/nextjs/nextjs-pages/",
+   "text": "The Next.js Pages are the components used to define routes in the next application. Next.js uses a file-based routing system that automatically maps files in the pages directory to application routes, supporting static, dynamic, and nested routes for efficient web development.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

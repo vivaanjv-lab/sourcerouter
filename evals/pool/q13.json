@@ -1,0 +1,306 @@
+{
+ "id": "q13",
+ "question": "eslint flat config error on upgrade",
+ "captured_at": "2026-12-15T18:54:59Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "antfu/eslint-config",
+   "url": "https://github.com/antfu/eslint-config",
+   "text": "Anthony's ESLint config preset",
+   "author": "antfu",
+   "created_ts": 1563392138,
+   "score": 6285,
+   "comments": 61,
+   "extra": {
+    "kind": "repo",
+    "stars": 6285,
+    "pushed_ts": 1792739540,
+    "archived": false,
+    "license": "MIT",
+    "language": "JavaScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "prettier/eslint-config-prettier",
+   "url": "https://github.com/prettier/eslint-config-prettier",
+   "text": "Turns off all rules that are unnecessary or might conflict with Prettier.",
+   "author": "prettier",
+   "created_ts": 1485720478,
+   "score": 5893,
+   "comments": 8,
+   "extra": {
+    "kind": "repo",
+    "stars": 5893,
+    "pushed_ts": 1796726544,
+    "archived": false,
+    "license": "MIT",
+    "language": "JavaScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "microsoft/vscode-eslint",
+   "url": "https://github.com/microsoft/vscode-eslint",
+   "text": "VSCode extension to integrate eslint into VSCode",
+   "author": "microsoft",
+   "created_ts": 1445945918,
+   "score": 1972,
+   "comments": 79,
+   "extra": {
+    "kind": "repo",
+    "stars": 1972,
+    "pushed_ts": 1797276896,
+    "archived": false,
+    "license": "MIT",
+    "language": "TypeScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "vuetifyjs/eslint-plugin-vuetify",
+   "url": "https://github.com/vuetifyjs/eslint-plugin-vuetify",
+   "text": "\ud83e\uddfc Version upgrade automation eslint plugin",
+   "author": "vuetifyjs",
+   "created_ts": 1561226831,
+   "score": 132,
+   "comments": 2,
+   "extra": {
+    "kind": "repo",
+    "stars": 132,
+    "pushed_ts": 1790265385,
+    "archived": false,
+    "license": "NOASSERTION",
+    "language": "JavaScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "francoismassart/eslint-plugin-tailwindcss",
+   "url": "https://github.com/francoismassart/eslint-plugin-tailwindcss",
+   "text": "ESLint plugin for Tailwind CSS usage",
+   "author": "francoismassart",
+   "created_ts": 1616529572,
+   "score": 2068,
+   "comments": 37,
+   "extra": {
+    "kind": "repo",
+    "stars": 2068,
+    "pushed_ts": 1787730449,
+    "archived": false,
+    "license": "MIT",
+    "language": "TypeScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "BenoitZugmeyer/eslint-plugin-html",
+   "url": "https://github.com/BenoitZugmeyer/eslint-plugin-html",
+   "text": "An ESLint plugin to extract and lint scripts from HTML files.",
+   "author": "BenoitZugmeyer",
+   "created_ts": 1428267081,
+   "score": 460,
+   "comments": 18,
+   "extra": {
+    "kind": "repo",
+    "stars": 460,
+    "pushed_ts": 1796611924,
+    "archived": false,
+    "license": "ISC",
+    "language": "JavaScript"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Upgrade: ESLint v9 flat config \u2192 latest",
+   "url": "https://github.com/SwiftChainn/SwiftChain_Frontend/issues/1077",
+   "text": "### \ud83d\udcc1 Implementation Directory\n`package.json, eslint.config.mjs`\n\n### \ud83c\udfaf Goal\nUpgrade ESLint to the latest v9, keep the flat config, and remove any deprecated rules flagged by the new release.\n\n### \ud83d\udccb Requirements\n- Bump `eslint` to latest v9.\n- Review `eslint.config.mjs` for deprecated rules.\n- Run `pnpm run lint` and fix new errors.\n\n### \ud83d\udd27 Technical Scope\nESLint, Linting\n\n### \ud83c\udf3f Branch\n```bash\ngit checkout -b upgrade/eslint-latest\n```\n\n### \u2705 Acceptance Criteria\n- Lint must pass with latest ESLint v9 flat config.\n- Strict Layered Architecture: Implement using the Component -> Hook -> Service pat",
+   "author": "johdanike",
+   "created_ts": 1795493806,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Migrate ESLint config to flat config to support ESLint 10",
+   "url": "https://github.com/croutonn/graphql-codegen-plugin-typescript-swr/issues/301",
+   "text": "## Background\n\nESLint 10 removed support for the legacy eslintrc format entirely (`ESLINT_USE_FLAT_CONFIG=false` no longer works). Because this repository only has `.eslintrc.js`, the ESLint 10 upgrade in #290 fails before linting starts:\n\n```\nESLint: 10.15.0\nESLint couldn't find an eslint.config.* file.\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.*.\n```\n\nThe `--ext` flag used in the `test:lint` / `fix:lint` scripts is also not supported with flat config.\n\nIn addition, several lint dependencies do not support ESLint 10 (peer dependency warnings from #290):\n\n| Packag",
+   "author": "eitoball",
+   "created_ts": 1795212122,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "maintenance: upgrade ESLint to v9 and migrate flat config",
+   "url": "https://github.com/toursbysara/ralph-loop-antigravity/issues/1",
+   "text": "## Objective\nUpgrade the development lint toolchain from ESLint 8.57.1 to ESLint 9.x and migrate configuration to the supported flat-config format.\n\n## Context\nThe final CI raw log for run 46259748380 reports `eslint@8.57.1` as deprecated. Dependency tracing shows ESLint is a development-only root dependency used with `@typescript-eslint/eslint-plugin@8.74.0` and `@typescript-eslint/parser@8.74.0`.\n\n## Scope\n- Assess ESLint 9 compatibility with the current TypeScript ESLint packages.\n- Replace legacy `.eslintrc.json` configuration with an ESLint 9-compatible flat config.\n- Preserve current lin",
+   "author": "toursbysara",
+   "created_ts": 1795954071,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Upgrade tooling: drop Lerna, ESLint 9 flat config, Node 22 types, plan @solana/kit",
+   "url": "https://github.com/cryptuon/switchboard/issues/9",
+   "text": "## Context\n\nTooling and libraries are behind and `npm audit` reports high-severity advisories, so the audit step in `.github/workflows/ci.yml` is report-only for now.\n\n- **Lerna 7** is only used for `lerna run`; `lerna bootstrap` (removed in v7) was the postinstall until c5dc5dd. npm workspaces already link packages.\n- **ESLint 8** is end-of-life; ESLint 9 uses flat config (`eslint.config.js`).\n- **`@solana/web3.js` 1.x** is the legacy client; Solana now publishes `@solana/kit`. web3.js 1.x is what pulls in `rpc-websockets` and the ESM-only `uuid@14` that needed a Jest `moduleNameMapper` worka",
+   "author": "dipankar",
+   "created_ts": 1797267288,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How to use eslint flat config for vue with typescript?",
+   "url": "https://stackoverflow.com/questions/78348933/how-to-use-eslint-flat-config-for-vue-with-typescript",
+   "text": " I am trying to upgrade to eslint 9 on an existing project.\nI use vue3 and typescript 5 as well as prettier. \n The issue lies with the new flat config which I haven't used before. I have figured it out that I should be using a different plugin, specifically this one  https://eslint.vuejs.org/user-guide/ , but it only seems to serve javascript .vue files and not typescript ones. \n How can I write eslint.config.js in order to work with vue3, typescript and eslint 9 ? \n This is what I have tried: \n  import eslint from &quot;@eslint/js&quot;;\nimport tseslint from &quot;typescript-eslint&quot;;\nimp",
+   "author": "Vectoras",
+   "created_ts": 1713456868,
+   "score": 17,
+   "comments": 2,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "typescript",
+     "vue.js",
+     "eslint",
+     "eslint-flat-config"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Update ESLint to flat config for Angular v18 app causes problems with prettier",
+   "url": "https://stackoverflow.com/questions/78782788/update-eslint-to-flat-config-for-angular-v18-app-causes-problems-with-prettier",
+   "text": " I'm in the process of updating an Angular workspace with multiple applications from 17 to 18 and code and styling (in m2 mode) work. However, the ESLint configuration now uses the flat config and also several packages are changed between Angular 17 and 18 when adding the ESLint schematic. \n To prevent future problems I also want to upgrade the ESLint packages and configuration but I encounter some problems when using prettier and VSCode (will post another question for this). \n For prettier I followed the docs to get the following ESLint JSON configuration: \n  {\n  &quot;root&quot;: true,\n  &qu",
+   "author": "Kees de Bruin",
+   "created_ts": 1721728553,
+   "score": 4,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "angular",
+     "eslint",
+     "prettier"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Next.js ESLint presets not compatible with ESLint 9 + Nx 22 flat-config \u2014 what is the correct way to support Next.js linting?",
+   "url": "https://stackoverflow.com/questions/79826037/next-js-eslint-presets-not-compatible-with-eslint-9-nx-22-flat-config-what-i",
+   "text": " Recently we upgraded to Nx 22 and ESLint 9, which broke a lot of linting across the repo because the old .eslintrc-style configs and Next.js presets aren\u2019t compatible with flat-config. \n I spent quite a bit of time digging through the issues and ended up: \n \n  removing the deprecated Next.js presets that no longer work under ESLint 9 \n \n  migrating everything to a fully flat config \n \n  adding missing plugins (React Hooks etc.) \n \n  fixing imports that pointed to configs that no longer existed \n \n  stabilizing the ESLint + Nx project graph \n \n  restoring lint across 25 projects \n \n \n After al",
+   "author": "Olean",
+   "created_ts": 1763682559,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "frontend",
+     "eslint",
+     "nomachine-nx",
+     "best-practices"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Your application tried to access @babel/preset-env, but it isn't declared in your dependencies; this makes the require call ambiguous and unsound",
+   "url": "https://stackoverflow.com/questions/79393469/your-application-tried-to-access-babel-preset-env-but-it-isnt-declared-in-you",
+   "text": " Recently I started updating the dependencies of my react application (that hasn't been touched in several years). I also upgraded from yarn 4.1.0 to 4.6.0. I also added  nodeLinker: pnp  to my .yarnrc.yml file. Now i get this error when starting the application with &quot;yarn start&quot;: \n  src\\useMyHook.ts\n  Line 0:  Parsing error: Your application tried to access @babel/preset-env, but it isn't declared in your dependencies; this makes the require call ambiguous and unsound.        \n\nRequired package: @babel/preset-env (via &quot;@babel\\preset-env&quot;)\nRequired by: app\\ui\\\n\nRequire stac",
+   "author": "Tirca Mihnea",
+   "created_ts": 1738060406,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "javascript",
+     "reactjs",
+     "node.js",
+     "typescript",
+     "yarnpkg-v2"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "AWS-Amplify DataStoreStateError: Tried to execute DataStore.query() while DataStore was \"Stopping\"",
+   "url": "https://stackoverflow.com/questions/74314691/aws-amplify-datastorestateerror-tried-to-execute-datastore-query-while-datast",
+   "text": " JavaScript Framework\nReact Native \n Amplify APIs\nDataStore \n Amplify Categories\napi \n Environment information\nDetails\nDescribe the bug\nDataStoreStateError: Tried to execute DataStore.query() while DataStore was &quot;Stopping&quot;.\nThis can only be done while DataStore is &quot;Started&quot; or &quot;Stopped&quot;. To remedy:\nEnsure all calls to stop() and clear() have completed first.\nIf this is not poss... \n Hi, I have an amplify project to host backend for react-native mobile app. Suddenly it stopped to work. Any call to the data store will receive the message i mentioned above. \n Our wor",
+   "author": "yosef Mardini",
+   "created_ts": 1667553651,
+   "score": 2,
+   "comments": 2,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "amazon-web-services",
+     "aws-appsync",
+     "aws-amplify",
+     "aws-datastore"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "react native app failed to run on emulator \"Unfortunately app has stopped'",
+   "url": "https://stackoverflow.com/questions/58788454/react-native-app-failed-to-run-on-emulator-unfortunately-app-has-stopped",
+   "text": " I created a React native app using the command \" react-native init test2 \"(didn't edit the app) \n\n \u2022The app was built without an error  \n\n \n   \u2022 But when I run it on the emulator the app crashes by giving the error\n  Unfortunately test2 has stopped \n  \n   \n     \u2022 I get an error message in the Run section(shown below) \n   \n \n\n     \n\n  Error message in the run section\u25cc\u032c \n    \n\n  11/10 16:53:06: Launching 'app' on myavd.\n$ adb shell am start -n \"com.test2/com.test2.MainActivity\" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER\nConnected to process 3770 on device 'emulator-5554'.",
+   "author": "Venda",
+   "created_ts": 1573387349,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "android-studio",
+     "android-emulator",
+     "react-native"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Keek, the fastest growing social video site, is looking for a Senior Linux Admin",
+   "url": "https://news.ycombinator.com/item?id=5104916",
+   "text": "We're hiring! Join a fast-paced social media startup.  Keek is looking for a Senior Linux Systems Administrator to help support our rapid growth. Keek is the easiest way to share video updates with friends, family and the world.\nUpload video status updates (\"keeks\") using your webcam or the Keek app for Android and iPhone. Reply back with text or video comments (\"keekbacks\"), push your keeks to other social media networks or embed them into your blog or website. It's a fun new way to meet people and share your life. Primary responsibilities: - Install, upgrade, and maintain large scale Linux server environment.\n- Provide capacity planning and performance tuning.\n- Routine monitoring, maintenance, and upgrades.\n- Troubleshooting and problem solving large, complex multi-level issues.\n- Provide on-site technical support for operating systems and related systems hardware/software (including scheduled on-call support)\n- Rebuilding the plane while it's in the air. Skills / Qualifications: Required: - 7 or more years of senior systems administration experience.\n- Experience managing large scale, high growth, high availability multi-server environments.\n- In-depth knowledge of security concepts and IT practices.\n- Familiarity with some or all of following technologies:  CentOS, PHP, nginx, MongoDB, Redis, Elasticsearch, Varnish.\n- Must have a proactive approach to system maintenance.\n- Strong written and verbal communication skills. Nice to have: - Experience configuring firewalls and load balancer technologies.\n- Networking experience, including architecture, maintenance, and scaling.\n- Kernel tuning experience.\n- Experience with splunk, nagios, cacti, and other common monitoring tools.\n- Experience administrating video streaming server environments. Location:  Yonge and Eglinton (Toronto, ON, Canada) Send resumes to hr@keek.com.",
+   "author": "nasalgoat",
+   "created_ts": 1358970681,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "external": ""
+   }
+  }
+ ]
+}

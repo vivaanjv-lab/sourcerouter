@@ -1,0 +1,276 @@
+{
+ "id": "q07",
+ "question": "how to reduce Docker image size for Python apps",
+ "captured_at": "2026-12-15T18:54:42Z",
+ "question_type": "code",
+ "routing": [
+  "github",
+  "stackoverflow",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "github",
+   "title": "GoogleContainerTools/distroless",
+   "url": "https://github.com/GoogleContainerTools/distroless",
+   "text": "\ud83e\udd51  Language focused docker images, minus the operating system.  ",
+   "author": "GoogleContainerTools",
+   "created_ts": 1492552958,
+   "score": 23361,
+   "comments": 12,
+   "extra": {
+    "kind": "repo",
+    "stars": 23361,
+    "pushed_ts": 1797292335,
+    "archived": false,
+    "license": "Apache-2.0",
+    "language": "Starlark"
+   }
+  },
+  {
+   "source": "github",
+   "title": "zyddnys/manga-image-translator",
+   "url": "https://github.com/zyddnys/manga-image-translator",
+   "text": "Translate manga/image \u4e00\u952e\u7ffb\u8bd1\u5404\u7c7b\u56fe\u7247\u5185\u6587\u5b57 https://cotrans.touhou.ai/ https://greasyfork.org/en/scripts/437569-cotrans-manga-image-translator-regular-edition",
+   "author": "zyddnys",
+   "created_ts": 1613617403,
+   "score": 10775,
+   "comments": 142,
+   "extra": {
+    "kind": "repo",
+    "stars": 10775,
+    "pushed_ts": 1797225399,
+    "archived": false,
+    "license": "GPL-3.0",
+    "language": "Python"
+   }
+  },
+  {
+   "source": "github",
+   "title": "in28minutes/devops-master-class",
+   "url": "https://github.com/in28minutes/devops-master-class",
+   "text": "Devops Tutorial for Beginners - Learn Docker, Kubernetes, Terraform, Ansible, Jenkins and Azure Devops",
+   "author": "in28minutes",
+   "created_ts": 1579491990,
+   "score": 3010,
+   "comments": 27,
+   "extra": {
+    "kind": "repo",
+    "stars": 3010,
+    "pushed_ts": 1725982353,
+    "archived": false,
+    "license": null,
+    "language": "Java"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Provide a slimmer docker image to reduce deployment time",
+   "url": "https://github.com/Azure/static-web-apps/issues/878",
+   "text": "**Is your feature request related to a problem? Please describe.**\r\nThe Azure static web app deployment relies on pulling a 1.98GB docker image from `mcr.microsoft.com/appsvc/staticappsclient:stable`. This image takes roughly 40s to download on a GitHub-hosted runner. As a result, many deployments of static web apps take >1m in total time (assuming changes to the static content are relatively minimal). Since GitHub actions billing rounds up to the nearest minute, many of these deployments cost 2m of billable time. If a smaller image was provided, then deployments into static web apps should ta",
+   "author": "ajraczkowski",
+   "created_ts": 1660251825,
+   "score": 6,
+   "comments": 11,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "docker support",
+   "url": "https://github.com/JudgePeach/math-question-bank/issues/27",
+   "text": "need a dockerfile and usage or an official image with CI test passed. better give an choice of postgresql",
+   "author": "Arlen-LT",
+   "created_ts": 1795874235,
+   "score": 0,
+   "comments": 2,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "Reduce journald writes to solid state storage",
+   "url": "https://github.com/home-assistant/operating-system/issues/5261",
+   "text": "This issue tracks the work to reduce how much journald writes to storage, which is a concern on solid state drives, most notable on non-replaceable eMMC. Original report of excessive writes on Green that started this is in #5252.\n\n## How we measure\n\nThe scripts are under Reproducing at the end. A test container logs 1.5 lines/s through Docker's journald driver. The line is a typical Zigbee2MQTT `info` message. We read the sectors written to the data partition (`/sys/class/block/<dev>/stat`) and divide by the number of log lines. Numbers are \"KB written per log line\". At 1.5 lines/s, 1 KB per l",
+   "author": "sairon",
+   "created_ts": 1796741927,
+   "score": 1,
+   "comments": 3,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "github",
+   "title": "feat(workspaces): reproducible environment blueprints and versioned prebuilds",
+   "url": "https://github.com/bestagentkits/cloud-harness-mcp/issues/686",
+   "text": "## Goal\nReduce repeated setup time and increase reproducibility across agents/runtimes and projects. Let an owner define a versioned environment once, safely prebuild it, then create isolated workspaces from an immutable revision. Start with current Docker executor; provider-neutral interfaces should leave room for TOSE (#20) and other environments (#419), not require them.\n\n## Baseline\nMain v2.4.0 has workspace_open, repository/toolkit caches, managed package plans/releases and environment secrets; workspace executor image and dependency-access policy are controlled by runner. Dev has multi-r",
+   "author": "zuey-cloud-harness[bot]",
+   "created_ts": 1795958456,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "kind": "issue",
+    "state": "open"
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Reducing docker image size: multistage build or other suggestions",
+   "url": "https://stackoverflow.com/questions/78010583/reducing-docker-image-size-multistage-build-or-other-suggestions",
+   "text": " I am trying to deploy my Django app with docker. This is my original docker file \n  FROM python:3.10.5-slim\n\nENV DockerHOME = /app\n\nWORKDIR $DockerHOME\n\nCOPY requirements.txt .\n\nRUN pip install --upgrade pip\n\nCOPY . $DockerHOME\n\nRUN pip install --nocache-dir -r requirements.txt\n\nEXPOSE 8000\n\nCMD [&quot;python&quot;, &quot;manage.py&quot;, &quot;runserver&quot;]\n  \n After it build however, the image size was 300MB which was too big. I then tried doing a multi stage build as follow (which according to google can help reduce the image size significantly): \n  FROM python:3.10.5-slim as base\n\nENV ",
+   "author": "Photon",
+   "created_ts": 1708130382,
+   "score": 2,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "django",
+     "docker",
+     "dockerfile",
+     "docker-multi-stage-build"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Optimizing docker image size",
+   "url": "https://stackoverflow.com/questions/57855557/optimizing-docker-image-size",
+   "text": " I am building a docker image for my python app using the base image  python:3.5-slim-buster .  \n\n I am running the below command inside the  Dockerfile : \n\n  RUN pip install --no-cache-dir -r requirements.txt  which has  torch  library in the requirements file. \n\n After building the image it is having a size of  2.29 GB . But if I build the image without torch inside the requirements file, it has only ~900 MB. \n\n when I manually run the image and check inside the container: \n\n The torch ( /usr/local/lib/python3.5/site-packages/torch ) directory is  1.3GB . \n\n So even if I do a multistage buil",
+   "author": "Tom",
+   "created_ts": 1568037583,
+   "score": 1,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "python",
+     "docker",
+     "pytorch"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "How to reduce my Tensorflow docker image?",
+   "url": "https://stackoverflow.com/questions/78346868/how-to-reduce-my-tensorflow-docker-image",
+   "text": " I have a Dash app running fine locally. The app uses tensorflow and ultralytics to detect some events on a graph using yolo8. I am trying to deploy this app to a server inside a docker container. The first image I built was based on the  tensorflow:latest-gpu  docker image. The resulting image size was 19,5 Gb. removing the -gpu tag helped reduce the size to 14Gb. Then I tried building from a python image (3.11.0). The python based image was 13Gb. \n How can I further reduce the size of my image? 13Gb is a lot considering that my dash app folder containing the assets is about 6Mb. \n Here are m",
+   "author": "The Governor",
+   "created_ts": 1713437726,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "docker",
+     "tensorflow",
+     "plotly-dash"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Python Package and Docker's image Huge size",
+   "url": "https://stackoverflow.com/questions/78816545/python-package-and-dockers-image-huge-size",
+   "text": " I am using these packages \n  langchain-core\nlangchain-community\nlangchain\npypdf\ngradio\nlangchain_huggingface\nlangchain-chroma\nlangchain_groq\npython-dotenv \n  \n to develop one python app i build dockers image from these dependencies and its size was 10GB which is huge i have just one code file no other file except why these packages are increasing size upto 10 GB help me if i am missing something these are my code imports for which i have installed these packages \n  import gradio as gr\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\nfrom langchain_chroma import Chroma\nimport",
+   "author": "Husnain Izhar",
+   "created_ts": 1722431419,
+   "score": -1,
+   "comments": 1,
+   "extra": {
+    "accepted": false,
+    "tags": [
+     "python",
+     "docker",
+     "size"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Docker Image > 1GB in size from python:3.8.3-alpine",
+   "url": "https://stackoverflow.com/questions/68659216/docker-image-1gb-in-size-from-python3-8-3-alpine",
+   "text": " I'm pretty new to docker and, although I've read lots of articles, tutorials and watched YouTube videos, I'm still finding that my image size is in excess of 1 GB when the alpine image for Python is only about 25 MB (if I'm reading this correctly!). \n I'm trying to work out how to make it smaller (if in fact it needs to be). \n  [Note: I've been following tutorials to create what I have below. Most of it makes sense .. but some of it feels like voodoo]  \n  Here is my Dockerfile:  \n  FROM python:3.8.3-alpine\n\nENV PYTHONDONTWRITEBYTECODE 1\nENV PYTHONUNBUFFERED 1\n\nRUN mkdir -p /home/app\n\nRUN addg",
+   "author": "Darren",
+   "created_ts": 1628122072,
+   "score": 10,
+   "comments": 3,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "django",
+     "docker",
+     "docker-compose",
+     "dockerfile",
+     "digital-ocean"
+    ]
+   }
+  },
+  {
+   "source": "stackoverflow",
+   "title": "Workflow for building python wheels in a multistage dockerfile with pipenv",
+   "url": "https://stackoverflow.com/questions/74211215/workflow-for-building-python-wheels-in-a-multistage-dockerfile-with-pipenv",
+   "text": " In order to keep final docker image small, my usual approach to building python projects with binary dependencies is to build the pinned dependencies in a first stage and copy them to a final stage lacking the building toolchains. Broadly: \n  FROM python:3 as builder\nRUN apt-get install -y libfoo-dev libbar-dev\nCOPY constraints.txt /\nRUN pip wheel \\\n  --constraint /constraints.txt \\\n  --wheel-dir /wheels \\\n  python-foo pyBar\n\nFROM python:3-slim\nRUN apt-get install -y libfoo libbar\nCOPY requirements.txt constraints.txt /\nCOPY --from=builder /wheels /wheels\nRUN pip install \\\n  --requirement /re",
+   "author": "N1ngu",
+   "created_ts": 1666801743,
+   "score": 0,
+   "comments": 1,
+   "extra": {
+    "accepted": true,
+    "tags": [
+     "docker",
+     "dockerfile",
+     "pipenv",
+     "docker-multi-stage-build",
+     "binary-reproducibility"
+    ]
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: Tips to Reduce Docker Image Sizes",
+   "url": "https://news.ycombinator.com/item?id=23395492",
+   "text": "What are some of the most common and advanced tips to reduce docker image sizes? For Rails app, for python app. For docker images in general?",
+   "author": "idiotb",
+   "created_ts": 1591127308,
+   "score": 1,
+   "comments": 2,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: Tips to Reduce Docker Image Sizes",
+   "url": "https://news.ycombinator.com/item?id=23396421",
+   "text": "For docker images in general: the best way is to do multi-stage builds [0][1]. You will need to (re)write your Docker files to use this. A quick-and-dirty way that doesn't require rewriting is just to use the experimental --squash flag[1] (i.e. add: --experimental --squash) when running docker (you can also turn on --experimental permanently by putting \n{ \"experimental\": true } into docker's &#x2F;etc&#x2F;docker&#x2F;daemon.json file. And, on a Mac, you can open the Docker app and there's a checkbox to turn on experimental features and then you can just use --squash in the terminal). Anecdotally, I had a 4.67GB docker file that --squash reduced to a little over 1GB. However, a rewrite of the docker file to do a multi-stage build took that 4.67GB file down to just under 0.5GB. P.S. Pro-tip: if you want to speed up your docker builds, if you're using 18.06 or higher, you can use use buildkit [2]. Again, anecdotally, on a 6-core Macbook from 2019 I think I got a 30% speedup or so -- your mileage may vary (a colleague with an 8-core machine I think got a 50% speedup -- it's been a while, so these percentages may be a bit off, but you get the idea). It was also an experimental feature early on, so you needed to have experimental features turned on (as described above with --squash). With later versions you don't need to do that -- check your version's documentation. Anyway, you can either set an environment variable to use it  i.e. export DOCKER_BUILDKIT=1 or you can set this permanently by adding: {\"features\":{\"buildkit\": true}} to &#x2F;etc&#x2F;docker&#x2F;daemon.json [0]  https:&#x2F;&#x2F;blog.logrocket.com&#x2F;reduce-docker-image-sizes-using-m...  [1]  https:&#x2F;&#x2F;docs.docker.com&#x2F;develop&#x2F;develop-images&#x2F;multistage-bu...  [2]  https:&#x2F;&#x2F;www.giantswarm.io&#x2F;blog&#x2F;container-image-building-with... ",
+   "author": "qohen",
+   "created_ts": 1591132664,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: Tips to Reduce Docker Image Sizes",
+   "url": "https://news.ycombinator.com/item?id=23396101",
+   "text": " https:&#x2F;&#x2F;hackernoon.com&#x2F;tips-to-reduce-docker-image-sizes-876...   https:&#x2F;&#x2F;rollout.io&#x2F;blog&#x2F;reduce-docker-image-size&#x2F;   https:&#x2F;&#x2F;phoenixnap.com&#x2F;kb&#x2F;docker-image-size   https:&#x2F;&#x2F;www.codeproject.com&#x2F;Articles&#x2F;1133826&#x2F;tips-to-reduce-... ",
+   "author": "mtmail",
+   "created_ts": 1591130770,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

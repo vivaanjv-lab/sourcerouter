@@ -477,6 +477,48 @@ The delta is real but read it carefully: two of the five are the verdict refusin
 no answer, and the other three are ranking movement I have not isolated to a single change. The eval is
 the instrument, not a proof of any one commit.
 
+### Does the evidence contain the answer? (relevance instrument)
+
+Neither instrument above can see relevance. The graded eval is satisfied by a list that mentions the
+question's words, and the quality judge is a coarse model score on nine questions. So `evals/relevance.py`
+grades the thing itself: for seventeen of the twenty questions, a person wrote down the page that
+actually answers it, with a phrase from the answer and a note on how that phrase was checked
+(`evals/relevance.jsonl`), and the pool of results for every question is frozen on disk (`evals/pool/`).
+The instrument then re-ranks that frozen pool with the checkout's own `engine.rank`.
+
+It is offline, takes about a second, needs no key, and returns the same number every time. Two numbers
+come out of it and they fail in different places:
+
+| measure | this build, pool frozen 2026-12-16 | what it grades |
+|---|---|---|
+| answer in the pool | **11/17** | the readers, and the query they were sent |
+| answer in the shown top 1 | 5/17 | the ranker |
+| answer in the shown top 3 | 9/17 | the ranker |
+| answer in the shown top 5 | 9/17 | the ranker |
+| MRR (gold in pool) | 0.636 | ordering, among the cases the readers found |
+| nDCG@5 (gold in pool) | 0.545 | ordering with graded labels |
+
+Read them together. Six of the seventeen answers never reach the pool at all, and no ranker can show
+what the readers did not bring back: that is a routing and query problem, not a scoring one. Two more
+are in the pool and never make the shown list.
+
+```bash
+make relevance                        # this checkout, against the frozen pool, no network
+make relevance-capture                # re-freeze the pool from the live sources (network)
+SRC=/path/to/old/src make relevance-baseline   # the same instrument against an older checkout
+```
+
+What keeps the number honest, and what it cannot do:
+
+- The pool is a snapshot of what the sources returned on the capture date. It says nothing about
+tomorrow; re-capture and re-label rather than trusting an old pool.
+- The labels are one person's judgment about which page answers the question, written down with the
+phrase that was checked and how. They are open to disagreement, and two questions are deliberately
+absent: q19 and q20 are unanswerable by design, and q06 was left out because no page in its pool states
+a Python answer.
+- It cannot credit a better answer that no source returned, and it does not grade the written answer
+that a calling model produces from the evidence. Those are different instruments.
+
 `demos/eval.py` is the older live smoke test (15 questions, "did 3+ results come from 2+ source
 types"), kept because it is cheap and it still catches a source going dark.
 

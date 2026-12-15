@@ -1,0 +1,288 @@
+{
+ "id": "q19",
+ "question": "what is the exact --frobnicate flag in Playwright 12.4",
+ "captured_at": "2026-12-15T18:55:17Z",
+ "question_type": "general",
+ "routing": [
+  "web",
+  "reddit",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "web",
+   "title": "Fast and reliable end-to-end testing for modern web apps | Playwright",
+   "url": "https://playwright.dev/",
+   "text": "Playwright enables reliable web automation for testing, scripting, and AI agents. One API to drive Chromium, Firefox, and WebKit \u2014 in your tests, your scripts, and your agent workflows.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "--exact flag not forwarded to Playwright on find role #402",
+   "url": "https://github.com/vercel-labs/agent-browser/issues/402",
+   "text": "Bug --exact on find role doesn't forward exact: true to Playwright's getByRole, causing strict mode violations when multiple elements partially match.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Releases \u00b7 microsoft/playwright \u00b7 GitHub",
+   "url": "https://github.com/microsoft/playwright/releases",
+   "text": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. - Releases \u00b7 microsoft/playwright",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Locators | Playwright",
+   "url": "https://playwright.dev/docs/locators",
+   "text": "Locators Introduction Locator s are the central piece of Playwright's auto-waiting and retry-ability. In a nutshell, locators represent a way to find element (s) on the page at any moment. Quick Guide These are the recommended built-in locators. page.getByRole () to locate by explicit and implicit accessibility attributes. page.getByText () to locate by text content. page.getByLabel () to ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Playwright selecting element with text= or hastext with exact match",
+   "url": "https://stackoverflow.com/questions/72006542/playwright-selecting-element-with-text-or-hastext-with-exact-match",
+   "text": "Playwright selecting element with text= or hastext with exact match Ask Question Asked 4 years, 7 months ago Modified 1 year, 6 months ago",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "automation - How to give Fixed wait in playwright without any condition ...",
+   "url": "https://stackoverflow.com/questions/74920905/how-to-give-fixed-wait-in-playwright-without-any-condition-like-we-had-in-cypres",
+   "text": "To give a fixed wait in Playwright without using any conditions, you can use the page.waitForTimeout method. This method will pause the script for a specified amount of time before continuing.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "reddit",
+   "title": "Playwright framework best practices/structure?",
+   "url": "https://www.reddit.com/r/QualityAssurance/comments/1248csz/playwright_framework_best_practicesstructure/",
+   "text": "Playwright makes this a lot easier than traditional Selenium frameworks/assert libraries, where your assertElementIsRed should just be a single line, like await expect (locator).toHaveClass ('red') or something, so it doesn't necessarily need to be in a function.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "QualityAssurance",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Does Playwright's UI mode make Debug mode obsolete?",
+   "url": "https://www.reddit.com/r/webdev/comments/164i4kf/does_playwrights_ui_mode_make_debug_mode_obsolete/",
+   "text": "I have traditionally debugged Playwright tests by running them using the --debug flag, however I have just discovered the --ui flag which seems like the debug feature on steroids. On the face of it, it seems to do the same and more, so should I regard the --debug flag as deprecated now, or does it still offer something unique?",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "webdev",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "how to get element locator without using the Playwright extension",
+   "url": "https://www.reddit.com/r/Playwright/comments/1bu1b5r/how_to_get_element_locator_without_using_the/",
+   "text": "Has anyone figured out a way to get an element's locator on a page without having to use the playwright vscode extension to hover over elements one at a time? I want to be able to get the playwright locator programmatically by providing the html.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Playwright",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Playwrights new Locator.or () method : r/QualityAssurance",
+   "url": "https://www.reddit.com/r/QualityAssurance/comments/1311d4x/playwrights_new_locatoror_method/",
+   "text": "New version of Playwright has been released! In this video, we'll explore the new Locator.or () method added as part of the latest update to Playwright v1.33. With this feature, you can easily create a locator that matches either of two locators, which is incredibly useful for conditional dialogs and external A/B testing scenarios where you have no control over which version you'll encounter ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "QualityAssurance",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Even when I flag this exact question, the learn option ...",
+   "url": "https://www.reddit.com/r/quizlet/comments/12iob2y/even_when_i_flag_this_exact_question_the_learn/",
+   "text": "1.5K subscribers in the quizlet community. Quizlet: flash cards and online learning",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "quizlet",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Playwrights who kept re-writing their plays. : r/Theatre",
+   "url": "https://www.reddit.com/r/Theatre/comments/7oovv4/playwrights_who_kept_rewriting_their_plays/",
+   "text": "I'm currently doing dramaturgical research into Lillian Hellman and specifically her play The Children's Hour. She wrote the play and kept re-writing it throughout her life, most dramatically changing it during the McCarthy era and then back to more closely resemble the original 1934 text. The 50s version has ALOT of stage directions probably because she directed it herself. Anyways, I'm ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Theatre",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Bytesalt \u2013 AI that finds bugs Playwright tests miss",
+   "url": "https://news.ycombinator.com/item?id=48746576",
+   "text": "Hey! I built Bytesalt and excited to share it here. Every engineering team I've been part of has had the same problem. Playwright (or similar) scripts pass, yet critical bugs showed up when real users used our software. I don't think this is because Playwright is inherently bad - it is doing its job perfectly well - testing exactly what we told it to test. The problem is - real world bugs happen because we didn't think to test a particular path - think a support widget covering the checkout button on smaller screen phones, or a race condition when clicking through buttons in a particular order. These kind of things need real humans to test software - but that is too expensive, slow and doesn't scale, especially with the pace of software development today. With Bytesalt - you can describe what you want in plain English (for example- \"Test the checkout flow on mobile\") and Bytesalt fans out the work across parallel AI agents that simulate real users. Each agent explores the app with a different lens such as - functional QA, UX&#x2F;Visual, usability, accessibility and security. Finally an agent collects all the results and produces a final bug report. It has a web interface for humans as well as a CLI that can be integrated with CI&#x2F;CD tools or used by coding agents. You can try it on bytesalt.com (free tier - no credit card). A simple prompt, for example - \"Test  https:&#x2F;&#x2F;www.craigslist.org  for usability on an iPhone. Check only above the fold. Report a single issue and stop. Do not explore.\" Would love to hear any feedback. What would make this useful for your workflow? What's missing?",
+   "author": "deepankvora",
+   "created_ts": 1782913080,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://bytesalt.com"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Open-Source AI Test Conductor with Playwright/Puppeteer",
+   "url": "https://news.ycombinator.com/item?id=42115323",
+   "text": "Hey HN, This weekend our team created Playwright-AI. It's a tool that hooks Anthropic's computer use model into Playwright (on top of Puppeteer) to execute browser tests from natural language test cases. ai(\u201dTest users can create a new project.\u201d) Why tho? Testing Sucks! We wanted to see if we could just feed test cases in natural language to AI and it would test them exactly as a human would do. Writing E2E UI tests is super brittle, you change `sign in` button to say `login` and everything breaks\u2026! If you've written UX E2E tests in a large org I'm sure you will know this pain well. We were inspired by zerostep.com Fully Open-Source: MIT-licensed, free to use, and open for contributions. This is just the initial version, and we're eager to learn and make it even better, based on community feedback.",
+   "author": "andyjtyler",
+   "created_ts": 1731418243,
+   "score": 1,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/andytyler/playwright-ai"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: ProofShot \u2013 Give AI coding agents eyes to verify the UI they build",
+   "url": "https://news.ycombinator.com/item?id=47499672",
+   "text": "I use AI agents to build UI features daily. The thing that kept annoying me: the agent writes code but never sees what it actually looks like in the browser. It can\u2019t tell if the layout is broken or if the console is throwing errors. So I built a CLI that lets the agent open a browser, interact with the page, record what happens, and collect any errors. Then it bundles everything \u2014 video, screenshots, logs \u2014 into a self-contained HTML file I can review in seconds.     proofshot start --run \"npm run dev\" --port 3000\n  # agent navigates, clicks, takes screenshots\n  proofshot stop\n  \nIt works with whatever agent you use (Claude Code, Cursor, Codex, etc.) \u2014 it\u2019s just shell commands. It's packaged as a skill so your AI coding agent knows exactly how it works. It's built on agent-browser from Vercel Labs which is far better and faster than Playwright MCP. It\u2019s not a testing framework. The agent doesn\u2019t decide pass&#x2F;fail. It just gives me the evidence so I don\u2019t have to open the browser myself every time. Open source and completely free. Website:  https:&#x2F;&#x2F;proofshot.argil.io&#x2F; ",
+   "author": "jberthom",
+   "created_ts": 1774338406,
+   "score": 161,
+   "comments": 106,
+   "extra": {
+    "external": "https://github.com/AmElmo/proofshot"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Webctl \u2013 Browser automation for agents based on CLI instead of MCP",
+   "url": "https://news.ycombinator.com/item?id=46616481",
+   "text": "Hi HN, I built webctl because I was frustrated by the gap between curl and full browser automation frameworks like Playwright. I initially built this to solve a personal headache: I wanted an AI agent to handle project management tasks on my company\u2019s intranet. I needed it to persist cookies across sessions (to handle SSO) and then scrape a Kanban board. Existing AI browser tools (like current MCP implementations) often force unsolicited data into the context window\u2014dumping the full accessibility tree, console logs, and network errors whether you asked for them or not. webctl is an attempt to solve this with a Unix-style CLI: - Filter before context: You pipe the output to standard tools. webctl snapshot --interactive-only | head -n 20 means the LLM only sees exactly what I want it to see. - Daemon Architecture: It runs a persistent background process. The goal is to keep the browser state (cookies&#x2F;session) alive while you run discrete, stateless CLI commands. - Semantic targeting: It uses ARIA roles (e.g., role=button name~=\"Submit\") rather than fragile CSS selectors. Disclaimer: The daemon logic for state persistence is still a bit experimental, but the architecture feels like the right direction for building local, token-efficient agents. It\u2019s basically \"Playwright for the terminal.\"",
+   "author": "cosinusalpha",
+   "created_ts": 1768401280,
+   "score": 134,
+   "comments": 38,
+   "extra": {
+    "external": "https://github.com/cosinusalpha/webctl"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Index \u2013 New Open Source browser agent",
+   "url": "https://news.ycombinator.com/item?id=43773720",
+   "text": "Hey HN, Robert from Laminar (lmnr.ai) here. We built Index - new SOTA Open Source browser agent. It reached 92% on WebVoyager with Claude 3.7 (extended thinking). o1 was used as a judge, also we manually double checked the judge. At the core is same old idea - run simple JS script in the browser to identify interactable elements -&gt; draw bounding boxes around them on a screenshot of a browser window -&gt; feed it to the LLM. What made Index so good: 1. We essentially created browser agent observability. We patched Playwright to record the entire browser session while the agent operates, simultaneously tracing all agent steps and LLM calls. Then we synchronized everything in the UI, creating an unparalleled debugging experience. This allowed us to pinpoint exactly where the agent fails by seeing what it \"sees\" in session replay alongside execution traces. 2. Our detection script is simple but extremely good. It's carefully crafted via trial and error. We also employed CV and OCR. 3. Agent is very simple, literally just a while loop. All power comes from carefully crafted prompt and ton of eval runs. Index is a simple python package. It also comes with a beautiful CLI. pip install lmnr-index playwright install chromium index run We've recently added o4-mini, Gemini 2.5 Pro and Flash. Pro is  extremely good and fast . Give it a try via CLI. You can also use index via serverless API. ( https:&#x2F;&#x2F;docs.lmnr.ai&#x2F;index-agent&#x2F;api&#x2F;getting-started ) Or via chat UI -  https:&#x2F;&#x2F;lmnr.ai&#x2F;chat . To learn more about browser agent observability and evals check out open-source repo ( https:&#x2F;&#x2F;github.com&#x2F;lmnr-ai&#x2F;lmnr ) and our docs ( https:&#x2F;&#x2F;docs.lmnr.ai&#x2F;tracing&#x2F;browser-agent-observability ).",
+   "author": "skull8888888",
+   "created_ts": 1745424671,
+   "score": 98,
+   "comments": 45,
+   "extra": {
+    "external": "https://github.com/lmnr-ai/index"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Browser AI agent platform designed for reliability",
+   "url": "https://news.ycombinator.com/item?id=44827216",
+   "text": "We\u2019re very excited to share something we\u2019ve been building. Notte  https:&#x2F;&#x2F;www.notte.cc&#x2F;  is a full-stack browser agent platform built to reliably automate a wide range of workflows. Browser agents aren\u2019t new, but what is still hard is covering real-world flows reliably. The inspiration for Notte was to make a full-featured platform that bridges the agent reliability gap.  We\u2019ve packaged everything via a singe API for ease of use: - Site Interactions - Observe website states, scrape data and execute actions - Structured Output - Get data in your exact format with Pydantic models - Stealth browser sessions - built-in CAPTCHA solving, proxies, and anti-detection - Hybrid workflows - Combine scripting and AI agents to reduce costs and improve reliability - Secrets vaults - Credential management to store emails, passwords, MFA tokens, SSO, etc. - Digital personas - Digital identities with unique emails, phones for account creation workflows With these tools, Notte allows you to automate difficult tasks like account creation, form filling, work on authenticated dashboards. Close compatibility with Playwright allows you to cut LLM costs and improve execution speed by mixing web automation primitives and include agents only for specific parts that require reasoning and adaptability. Here\u2019s a short YouTube demo:  https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=b1CzmfpdzaQ  If any of this sounds interesting, you can run your first agent following our quickstart on GitHub  https:&#x2F;&#x2F;github.com&#x2F;nottelabs&#x2F;notte . Or play around with our free plan through our Notte Console:   https:&#x2F;&#x2F;console.notte.cc&#x2F;  We\u2019d love to hear if there\u2019s anything else required before you\u2019d try or trust it on your own workflows :)",
+   "author": "ogandreakiro",
+   "created_ts": 1754586741,
+   "score": 76,
+   "comments": 40,
+   "extra": {
+    "external": "https://github.com/nottelabs/notte"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: ProofShot \u2013 Give AI coding agents eyes to verify the UI they build",
+   "url": "https://news.ycombinator.com/item?id=47598318",
+   "text": "cool project. i built something similar but for the terminal side \u2014 virtui ( https:&#x2F;&#x2F;github.com&#x2F;honeybadge-labs&#x2F;virtui ). it lets agents drive terminal apps via pty, take screenshots, send keystrokes, and record everything as asciicast. basically the same idea as proofshot but for tui&#x2F;cli apps instead of browser ui. been using it to have agents prove their work actually when submitting prs.",
+   "author": "rotemtam",
+   "created_ts": 1775032070,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: ProofShot \u2013 Give AI coding agents eyes to verify the UI they build",
+   "url": "https://news.ycombinator.com/item?id=47578308",
+   "text": "Can you use this on claude code remote environments?",
+   "author": "ashlance",
+   "created_ts": 1774897185,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: ProofShot \u2013 Give AI coding agents eyes to verify the UI they build",
+   "url": "https://news.ycombinator.com/item?id=47573206",
+   "text": "I find that incredibly buggy. Literally 50%+ of the time CC complains it can\u2019t connect to the MCP. When it does work it can be magical, but my success rate is tiny. I\u2019m not going to restart all my chrome windows every time I turn around because CC can\u2019t talk to it for some unknown reason, especially since I\u2019ve restarted Chrome before and CC still couldn\u2019t connect. There should be a a better way to restart just the MCP.",
+   "author": "joshstrange",
+   "created_ts": 1774872419,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: ProofShot \u2013 Give AI coding agents eyes to verify the UI they build",
+   "url": "https://news.ycombinator.com/item?id=47570359",
+   "text": "Thanks! Yeah Claude Code\u2019s native browser is getting better. ProofShot is agent-agnostic though \u2014 works with Cursor, Codex, any agent that can run shell commands. And the proof bundle you get at the end (viewer.html with video + timeline + errors) is what I actually review, not the raw screenshots.",
+   "author": "jberthom",
+   "created_ts": 1774844297,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

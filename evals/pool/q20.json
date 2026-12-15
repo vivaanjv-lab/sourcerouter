@@ -1,0 +1,112 @@
+{
+ "id": "q20",
+ "question": "zorbatrix deploy pipeline retry policy",
+ "captured_at": "2026-12-15T18:55:26Z",
+ "question_type": "general",
+ "routing": [
+  "web",
+  "reddit",
+  "hn"
+ ],
+ "fallback": [],
+ "skipped": {
+  "hn": "no Hacker News stories matched: asked 2 of 5 terms: 'zorbatrix pipeline'"
+ },
+ "errors": {},
+ "items": [
+  {
+   "source": "web",
+   "title": "Activity retries in Microsoft Fabric Data Factory",
+   "url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-retries",
+   "text": "To set up retry behavior for an activity: Select the activity on the pipeline canvas. In the General tab of the properties pane, select the Enable retries checkbox to turn on retry functionality. Set the Retry field to the number of retry attempts. Enter a value between 1 and 1000. Default value is 1. Under Retry interval type, select Fixed or Increasing Delay to control how the wait time ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Retry resilience strategy | Polly",
+   "url": "https://www.pollydocs.org/strategies/retry",
+   "text": "The retry reactive resilience strategy re-executes the same callback method if its execution fails. Failure can be either an Exception or a result object indicating unsuccessful processing.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "RetryPolicy Class (Azure.Core.Pipeline) - Azure for .NET Developers",
+   "url": "https://learn.microsoft.com/en-us/dotnet/api/azure.core.pipeline.retrypolicy?view=azure-dotnet",
+   "text": "Represents a policy that can be overridden to customize whether or not a request will be retried and how long to wait before retrying.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Retry | Buildkite Documentation",
+   "url": "https://buildkite.com/docs/pipelines/configure/retry",
+   "text": "The anchor (&retry_policy) in the example defines the retry configuration, and the alias (*retry_policy) applies it to each step. Updating the anchor updates every step that references it. You can also generate steps programmatically using dynamic pipelines for more advanced retry configuration patterns.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Azure pipeline - How to specify auto retry on failure builds",
+   "url": "https://stackoverflow.com/questions/66910269/azure-pipeline-how-to-specify-auto-retry-on-failure-builds",
+   "text": "In Jenkins CI, there's a plugin to \"Retry build after failure\", where we can specify number of times we want the build to auto trigger when job fails. Does something similar in Azure Devops, where the pipeline will auto trigger when build fails?",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "How to set a retry for a pipeline - Stack Overflow",
+   "url": "https://stackoverflow.com/questions/71998351/how-to-set-a-retry-for-a-pipeline",
+   "text": "I have a pipeline with a call to an Azure function in. In order to property wait for completion of the function and handle any errors, I have additional tasks that monitor the functions status. If the Function fails, I would like it to retry, however no errors are raised from the Azure Function activity if a 500 is returned, this is handled in an additional activity. I want to put a retry on ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "reddit",
+   "title": "How do you guys handle rollbacks with automated CI/CD pipelines?",
+   "url": "https://www.reddit.com/r/devops/comments/eid1ak/how_do_you_guys_handle_rollbacks_with_automated/",
+   "text": "The most important thing, is the return to a known good state first, which means to redeploying the previous successful deployment artifact first. It should be an automated process, with data migrations forward and backwards compatible for at least one release.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "devops",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "rollback in case of deployment failure : r/devops",
+   "url": "https://www.reddit.com/r/devops/comments/1bk2jfi/rollback_in_case_of_deployment_failure/",
+   "text": "rollback in case of deployment failure have you ever encountered a deployment failure despite thorough testing and preparation in your CI/CD pipeline? How do you tackle the challenge of restoring the previous stable version of the application in such cases? (as change is already committed to main)",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "devops",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  }
+ ]
+}
