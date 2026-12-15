@@ -38,6 +38,45 @@ IDENT = re.compile(r"[+#._/]|^-|\d")
 MAX_PLAIN = 8   # terms kept before anything else has to compete
 MAX_TERMS = 10  # hard ceiling, so a query never grows past what an ANDing index can match
 
+# The ask and the answer do not share a vocabulary. "What is the best way to make my python script
+# faster" is answered by pages about performance, profiling and speed; a search for the asker's own
+# words returns pages that merely contain them. Measured 2026-12-16 on the frozen pool: that question
+# pulled twenty-two results and none of them was about Python performance - a status page generator, a
+# file-type explainer, python.org - while "python script performance" returned profiling guides and
+# Stack Overflow's "How do I profile a Python script". So a question that states a quality it wants
+# gets one word the answers use for it. One word, hand-picked, and only for asks that have a settled
+# vocabulary; nothing here rewrites the question's own terms.
+INTENT = (
+    (re.compile(r"\b(faster|fastest|speed|speeds|speeding|slow|slower|slowest|performance|lag|laggy)\b", re.I),
+     "performance"),
+    (re.compile(r"\b(smaller|small|size|bloat|bloated|huge|large|heavy)\b", re.I), "size"),
+    (re.compile(r"\b(cheaper|cheapest|cheap|cost|costs|expensive|price|pricing|bill|billing)\b", re.I),
+     "cost"),
+    (re.compile(r"\b(safer|safe|secure|security|vulnerab\w*|exploit\w*|breach\w*)\b", re.I), "security"),
+    (re.compile(r"\b(reliable|reliability|flaky|stable|stability|robust|robustness)\b", re.I), "reliability"),
+    (re.compile(r"\b(cleaner|simpler|readable|maintainable|maintainability|refactor\w*|messy)\b", re.I),
+     "refactor"),
+)
+
+
+def intent_terms(query: str, limit: int = 1) -> list[str]:
+    """The vocabulary the answers use for what the question asks for, if it asks for a quality.
+
+    A flag, a version or an error string already pins the question to its answer, so nothing is added
+    when the question carries one: "--no-sandbox in Playwright 1.44" must not become "--no-sandbox in
+    Playwright 1.44 performance". Only asks that are vague about the thing they want get a word."""
+    if IDENT.search(query) and not re.search(r"\b(faster|slow|smaller|cheaper|cleaner|simpler|reliable)\b", query, re.I):
+        return []
+    out = []
+    for pattern, term in INTENT:
+        if term in out:
+            continue
+        if pattern.search(query):
+            out.append(term)
+            if len(out) >= limit:
+                break
+    return out
+
 
 def _is_year(core: str) -> bool:
     """Bare years and year ranges ("2026", "2025-2026") narrow a search to nothing."""
@@ -65,6 +104,7 @@ def build(query: str, suffix: str = "", max_plain: int = MAX_PLAIN, max_terms: i
     words = terms(query, max_plain, max_terms)
     if not words:                                     # everything was noise: ask as asked
         words = query.split()[:max_plain]
+    words = words + [t for t in intent_terms(query) if t.lower() not in {w.lower() for w in words}]
     if max_chars is not None:
         budget = max_chars - len(suffix)
         while words and len(" ".join(words)) > budget:
@@ -101,6 +141,7 @@ def relaxations(query: str, max_plain: int = MAX_PLAIN, max_terms: int = MAX_TER
     drop flags and punctuation: HN's index answers nothing at all for "--no-sandbox" while GitHub
     needs it, so the two cannot share one query."""
     full = terms(query, max_plain, max_terms) or query.split()[:max_plain]
+    full = full + [t for t in intent_terms(query) if t.lower() not in {w.lower() for w in full}]
     ranked = [full[i] for i in sorted(range(len(full)), key=lambda i: (-rank(full[i]), i))]
     plain = [w for w in ranked if re.fullmatch(r"[A-Za-z0-9]{2,}", w.strip(".,;:!?()[]{}<>\"'"))]
     out, seen = [], set()
