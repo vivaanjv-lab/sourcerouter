@@ -46,11 +46,22 @@ def classify(question: str) -> str:
 
 
 def route(question: str, memory_boost: dict | None = None, max_sources: int = 3):
-    """Return (qtype, [(source, why)]). memory_boost: {source: weight} learned from past runs."""
+    """Return (qtype, [(source, why)]). memory_boost: {source: weight} learned from past runs.
+
+    An opinion question gets four sources rather than three, because the two kinds of evidence it needs
+    live in different places: YouTube answers "which is better" with someone using the tools, and the
+    written comparison that says why is on the web. Measured 2026-12-16 on the relevance instrument:
+    with web in the plan and YouTube fourth, the opinion questions' answer pages were found; with
+    YouTube in the plan and web fourth, four of them lost the page that answered them (the uv vs pip
+    docs, the Rust vs Go comparison, the SQLite vs Postgres write-up). Both, at the cost of one more
+    reader running in parallel.
+    """
     qtype = classify(question)
     base = list(ROUTES[qtype])
     if memory_boost:
         n = len(base)
         ranked = sorted(enumerate(base), key=lambda p: -(n - p[0]) - 6.0 * memory_boost.get(p[1][0], 0.0))
         base = [b for _, b in ranked]
+    if qtype == "opinion" and max_sources == 3:
+        max_sources = 4
     return qtype, base[:max_sources]

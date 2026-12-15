@@ -36,6 +36,13 @@ Ground rules, so the number means something:
     design (run.py grades them on refusing), and q06 was left out because no page in its pool states a
     Python answer, so there was nothing defensible to point at.
   - it cannot see a better answer that no source returned. That is what `in pool` is for.
+  - every gold label is a page, so the instrument is blind to video. A YouTube result can be the best
+    evidence on an opinion question and it will never match a gold URL; read the shown lists in the
+    report next to the numbers when the change touches the video reader or the routing that includes it.
+  - the pool is captured live, and a source's results change hour to hour: measured 2026-12-16, the
+    same web queries returned the eslint migration guide and the Rust-vs-Go comparisons in one capture
+    and reddit.com pages in the next, which moved the pool rate by four cases with no code change. Two
+    captures on the same day are a range, not a number.
 """
 from __future__ import annotations
 

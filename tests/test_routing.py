@@ -91,7 +91,7 @@ def test_an_opinion_question_runs_youtube_and_keeps_web_next_in_line():
     the third slot and web moves to fourth, still reachable when a routed source comes back empty."""
     qtype, plan = router.route("which AI coding agent is best for autonomous multi-step work")
     assert qtype == "opinion"
-    assert [s for s, _ in plan] == ["reddit", "hn", "youtube"]
+    assert [s for s, _ in plan] == ["reddit", "hn", "youtube", "web"]
     order = [s for s, _ in router.ROUTES["opinion"]]
     assert order.index("youtube") < order.index("web")
 
@@ -105,9 +105,9 @@ def test_the_response_says_when_the_plan_was_wrong(monkeypatch):
     from sourcerouter.models import Item
     q = "which AI coding agent is best for autonomous multi-step work"
     calls = []
-    good = Item("web", "Comparing AI coding agents in practice", "https://example.com/agents",
+    good = Item("github", "Comparing AI coding agents in practice", "https://github.com/x/y/issues/1",
                 text="ai coding agent comparison autonomous work claude grok", score=120)
-    _install(monkeypatch, calls, {"web": [good]})
+    _install(monkeypatch, calls, {"github": [good]})   # a source the opinion plan does not include
     res = engine.research(q, use_memory=False, deep=False)
-    assert "web" in res["plan_wrong"]
+    assert "github" in res["plan_wrong"]
     assert "sources=[" in res["plan_wrong"]

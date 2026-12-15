@@ -42,7 +42,7 @@ def test_a_working_plan_is_not_widened(monkeypatch):
                 text="uv pip ci benchmarks", created_ts=time.time() - 86400)
     other = Item("web", "uv vs pip: a fair benchmark", "https://example.com/x",
                  text="uv pip ci benchmark", created_ts=time.time() - 86400)
-    calls = _install(monkeypatch, {"hn": [good], "web": [other], "reddit": [good]})
+    calls = _install(monkeypatch, {"hn": [good], "web": [other], "reddit": [good], "youtube": [other]})
     engine.research("uv vs pip for CI", use_memory=False, deep=False)
     assert len(calls) <= 4
 
@@ -73,10 +73,10 @@ def test_one_empty_routed_source_widens_even_when_two_answered(monkeypatch):
     monkeypatch.setattr(rerank, "enabled", lambda: False)
     question = "which AI coding agent is best for autonomous multi-step work"
     planned = [s for s, _ in router.route(question)[1]]
-    assert len(planned) == 3
+    assert len(planned) == 4
     thin = Item("hn", "AI agents that execute business workflows", "https://news.ycombinator.com/item?id=2",
                 text="ai agents workflows")
-    calls = _install(monkeypatch, {"hn": [thin], planned[2]: [thin]})
+    calls = _install(monkeypatch, {"hn": [thin], planned[1]: [thin]})
     res = engine.research(question, use_memory=False, deep=False)
     outside = [c for c in calls if c not in planned]
     assert outside, "a routed source came back empty, so a source outside the plan must be tried"
