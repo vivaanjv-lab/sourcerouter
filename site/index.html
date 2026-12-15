@@ -84,7 +84,7 @@
   .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block;
     box-shadow:0 0 0 4px rgba(143,214,180,.13)}
   h1{font-size:clamp(46px,8.6vw,96px);line-height:.98;letter-spacing:-.035em;font-weight:600;margin-top:26px}
-  h1 em{font-style:normal;color:var(--accent)}
+  h1 em{font-style:normal;color:var(--accent);background:linear-gradient(100deg,#8fd6b4,#e6fff5,#8fd6b4);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradslide 7s linear infinite}
   .hero p.sub{margin-top:26px;max-width:640px;font-size:17.5px;line-height:1.66;color:var(--dim)}
   .hero p.sub b{color:var(--fg);font-weight:500}
   .hero-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -193,9 +193,55 @@
     .pill::after{display:none}
     .proj{transition:none}
   }
+
+  /* progress (Motion Lab: Progress) */
+  .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+    background:linear-gradient(90deg,var(--accent),#d9fff0);z-index:60;pointer-events:none}
+  /* gradient text (Motion Lab: Animated Gradient Text) */
+  .grad{background:linear-gradient(100deg,#8fd6b4,#d9fff0,#8fd6b4);background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:gradslide 7s linear infinite}
+  @keyframes gradslide{to{background-position:220% 50%}}
+  /* dock (Motion Lab: Animated Dock) */
+  .dock{position:fixed;left:50%;bottom:20px;transform:translate(-50%,0);z-index:55;transition:transform .45s cubic-bezier(.19,1,.22,1),opacity .35s;display:flex;gap:6px;align-items:flex-end;
+    padding:8px;border-radius:16px;border:1px solid var(--line-2);background:rgba(15,15,21,.84);backdrop-filter:blur(14px);
+    box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .dock a{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-size:10px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,.04);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),color .25s,background .25s}
+  .dock a:hover{transform:translateY(-9px) scale(1.16);color:#0a1512;background:var(--accent)}
+  .dock.hide{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+  /* border trail (Motion Lab: Animated Border Trail) */
+  @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .trail{position:relative}
+  .trail::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+    background:conic-gradient(from var(--a,0deg),transparent 0deg,rgba(143,214,180,.95) 42deg,transparent 96deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:0;transition:opacity .4s}
+  .trail:hover::before{opacity:1;animation:trailspin 2.6s linear infinite}
+  @keyframes trailspin{to{--a:360deg}}
+  /* mobile menu (Motion Lab: Staggered Card) */
+  .menu-btn{display:none}
+  .menu{position:fixed;inset:0;z-index:45;background:rgba(10,10,14,.97);backdrop-filter:blur(10px);display:none;
+    padding:92px 24px 24px;flex-direction:column}
+  .menu.open{display:flex}
+  .menu a{font-size:26px;letter-spacing:-.02em;padding:15px 4px;border-bottom:1px solid var(--line);color:var(--fg);
+    opacity:0;transform:translateY(20px);transition:opacity .4s ease,transform .55s cubic-bezier(.19,1,.22,1)}
+  .menu.open a{opacity:1;transform:none}
+  @media (max-width:860px){
+    .dock{display:none}
+    .menu-btn{display:inline-flex;margin-left:auto;align-items:center;gap:8px;border:1px solid var(--line-2);
+      border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;color:var(--fg);background:none;cursor:pointer}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .grad{animation:none}
+    .trail:hover::before{animation:none}
+    .menu a{transition:none;opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<div class="progress" id="prog" aria-hidden="true"></div>
 <nav class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="Vivaan Vora, back to top">
@@ -215,6 +261,7 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
     <a class="pill" href="https://github.com/vivaanjv-lab" target="_blank" rel="noopener">GitHub</a>
   </div>
 </nav>
@@ -338,7 +385,7 @@
         </p>
       </div>
 
-      <aside class="facts reveal" style="--d:.16s">
+      <aside class="facts trail reveal" style="--d:.16s">
         <h3>At a glance</h3>
         <dl>
           <div><dt>Studying</dt><dd>CSE, AI and Data Science</dd></div>
@@ -372,6 +419,20 @@
     </footer>
   </div>
 </section>
+
+<div class="menu" id="menu" aria-label="Sections">
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="https://github.com/vivaanjv-lab" target="_blank" rel="noopener">GitHub</a>
+</div>
+
+<nav class="dock" aria-label="Jump to section">
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="https://github.com/vivaanjv-lab" target="_blank" rel="noopener">GH</a>
+</nav>
 <script>
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 12), {passive: true});
@@ -490,6 +551,48 @@ document.querySelectorAll('.reveal, h1, h2').forEach(el => io.observe(el));
     if (w > 0) { pos = ((pos % w) + w) % w; track.style.transform = 'translate3d(' + (-pos).toFixed(1) + 'px,0,0)'; }
     requestAnimationFrame(frame);
   })();
+})();
+
+/* scroll progress (adapted from Motion Lab: Progress) */
+(() => {
+  const bar = document.getElementById('prog');
+  if (!bar) return;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0) + ')';
+  };
+  addEventListener('scroll', update, {passive: true});
+  addEventListener('resize', update);
+  update();
+})();
+
+/* mobile menu, items stagger in (adapted from Motion Lab: Staggered Card) */
+(() => {
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  if (!btn || !menu) return;
+  const links = [...menu.querySelectorAll('a')];
+  const set = open => {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+    links.forEach((a, i) => { a.style.transitionDelay = open ? (70 + i * 55) + 'ms' : '0ms'; });
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+  links.forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+
+/* dock tucks away while scrolling down, returns on scroll up */
+(() => {
+  const dock = document.querySelector('.dock');
+  if (!dock) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - last; last = y;
+    if (y < 200) { dock.classList.remove('hide'); return; }
+    if (d > 2) dock.classList.add('hide'); else if (d < -2) dock.classList.remove('hide');
+  }, {passive: true});
 })();
 </script>
 </body>

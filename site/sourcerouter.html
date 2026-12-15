@@ -267,9 +267,25 @@
     background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
     transform:skewX(-18deg);transition:left .75s cubic-bezier(.3,.7,.2,1)}
   .ghost:hover::after{left:135%}
+
+  .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+    background:linear-gradient(90deg,var(--accent),#d9fff0);z-index:60;pointer-events:none}
+  .spot{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(320px 320px at var(--mx,50%) var(--my,30%),rgba(143,214,180,.09),transparent 70%)}
+  @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .trail{position:relative}
+  .trail::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+    background:conic-gradient(from var(--a,0deg),transparent 0deg,rgba(143,214,180,.95) 42deg,transparent 96deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:0;transition:opacity .4s}
+  .trail:hover::before{opacity:1;animation:trailspin 2.6s linear infinite}
+  @keyframes trailspin{to{--a:360deg}}
+  @media (prefers-reduced-motion:reduce){ .trail:hover::before{animation:none} }
 </style>
 </head>
 <body>
+<div class="progress" id="prog" aria-hidden="true"></div>
 
 <nav class="nav" id="nav">
   <div class="nav-in">
@@ -301,6 +317,7 @@
 
 <header class="hero" id="top">
   <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow"><span>MCP server</span><b>·</b><span>CLI</span><b>·</b><span>skill</span><b>·</b><span>MIT</span></div>
     <h1>Your agent reads the sources<br class="br-desk"> <em>before</em> it answers.</h1>
@@ -320,7 +337,7 @@
     </div>
   </div>
 
-  <div class="term-shell wrap glow">
+  <div class="term-shell wrap glow trail">
     <div class="term">
       <div class="term-bar">
         <span class="dot" style="background:#ff5f56"></span>
@@ -550,7 +567,7 @@ addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 12), {p
 for (const b of document.querySelectorAll('.copy')) {
   b.addEventListener('click', async () => {
     const el = document.querySelector(b.dataset.copy);
-    const text = el.textContent.trim();
+    const text = (el.dataset.full || el.textContent).trim();
     try { await navigator.clipboard.writeText(text); }
     catch { const r = document.createRange(); r.selectNode(el); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); getSelection().removeAllRanges(); }
     b.textContent = 'Copied';
@@ -768,6 +785,45 @@ for (const h of document.querySelectorAll('.pad h2')) {
     for (const e of es) if (e.isIntersecting) { run(e.target); seen.unobserve(e.target); }
   }, { threshold: 0.6 });
   els.forEach(el => seen.observe(el));
+})();
+
+/* scroll progress (adapted from Motion Lab: Progress) */
+(() => {
+  const bar = document.getElementById('prog');
+  if (!bar) return;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0) + ')';
+  };
+  addEventListener('scroll', update, {passive: true});
+  addEventListener('resize', update);
+  update();
+})();
+
+/* cursor spotlight (adapted from Motion Lab: Cursor Tracker) */
+(() => {
+  const spot = document.getElementById('spot');
+  if (!spot || matchMedia('(pointer: coarse)').matches) return;
+  addEventListener('pointermove', e => {
+    spot.style.setProperty('--mx', e.clientX + 'px');
+    spot.style.setProperty('--my', (e.clientY + scrollY) + 'px');
+  }, {passive: true});
+})();
+
+/* install command types itself once (adapted from Motion Lab: Typing Text) */
+(() => {
+  const el = document.getElementById('pip');
+  if (!el) return;
+  const full = el.textContent.trim();
+  el.dataset.full = full;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.textContent = '';
+  let i = 0;
+  const tick = () => { el.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 24); };
+  const io2 = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { io2.disconnect(); setTimeout(tick, 320); }
+  }, {threshold: .5});
+  io2.observe(el);
 })();
 </script>
 </body>
