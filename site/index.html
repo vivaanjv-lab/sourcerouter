@@ -290,25 +290,29 @@
 .v3lnk{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line);padding-bottom:2px}
 .v3lnk:hover{filter:brightness(1.15)}
 /* paperbot chart */
-.v3chart{display:flex;gap:clamp(6px,1.4vw,14px);margin:6px 0 10px;touch-action:none}
-.v3col{flex:1;display:flex;flex-direction:column;cursor:pointer;min-width:0}
-.v3up{height:108px;display:flex;align-items:flex-end}
-.v3dn{height:26px;display:flex;align-items:flex-start}
+.v3chartwrap{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:8px 0 12px}
+.v3yax{position:relative;height:129px;min-width:38px;text-align:right;font-family:var(--mono);font-size:9.5px;color:var(--dim-2)}
+.v3yax span:first-child{position:absolute;top:17px;right:0}
+.v3yax .v3y0{position:absolute;top:95px;right:0}
+.v3chart{display:flex;gap:clamp(6px,1.4vw,14px);touch-action:pan-y}
+.v3col{flex:1;display:flex;flex-direction:column;min-width:0;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.v3plot{position:relative;height:100px;display:flex;align-items:flex-end}
+.v3plot span{display:block;width:100%;border-radius:3px 3px 0 0;background:rgba(255,255,255,.18);transition:background .2s,height .35s}
 .v3zero{height:1px;width:100%;background:var(--line-2)}
-.v3col span{display:block;width:100%;border-radius:3px 3px 0 0;background:rgba(255,255,255,.16);transition:background .2s,height .35s}
-.v3col.neg .v3dn span{border-radius:0 0 3px 3px;background:rgba(224,176,112,.4)}
-.v3col.on .v3up span{background:var(--accent)} .v3col.neg.on .v3dn span{background:var(--warn)}
-.v3art input[type=range]{-webkit-appearance:none;appearance:none;height:3px;border-radius:3px;background:rgba(255,255,255,.16);outline:0}
-.v3art input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:0;cursor:grab}
-.v3art input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--accent);cursor:grab}
-.v3col em{font-family:var(--mono);font-size:9.5px;color:var(--dim-2);font-style:normal;text-align:center;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v3col.on em{color:var(--fg)}
+.v3dplot{position:relative;height:28px}
+.v3dplot span{display:block;width:100%;border-radius:0 0 3px 3px;background:rgba(224,176,112,.45);transition:background .2s,height .35s}
+.v3val{position:absolute;left:-8px;right:-8px;font-family:var(--mono);font-size:9.5px;font-style:normal;color:var(--dim);white-space:nowrap}
+.v3nm{font-family:var(--mono);font-size:9px;font-style:normal;color:var(--dim-2);margin-top:7px;line-height:1.2}
+.v3mval{display:none}
+.v3col.on .v3plot span{background:var(--accent)}
+.v3col.neg.on .v3dplot span{background:var(--warn)}
+.v3col.on .v3val,.v3col.on .v3nm{color:var(--accent)}
 .v3read{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 .v3read b{color:var(--fg);font-weight:500}
-.v3toggle{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
-.v3toggle button{background:none;border:0;color:var(--dim-2);font-family:var(--mono);font-size:10.5px;padding:6px 10px;cursor:pointer;letter-spacing:.04em}
-.v3toggle button.on{background:rgba(143,214,180,.1);color:var(--accent)}
-.v3cav{font-family:var(--mono);font-size:10px;color:var(--dim-2);line-height:1.6;margin-top:8px}
+.v3read .v3sel{color:var(--accent);border-left:2px solid var(--accent);padding-left:8px}
+.v3read .v3sel b{color:var(--accent)}
+.v3read .v3neg,.v3read .v3miss{color:var(--warn)}
+.v3read .v3dim{color:var(--dim-2)}
 /* vaari queue */
 .v3q{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-height:132px}
 .v3qi{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:8px 10px;transition:.22s;background:rgba(255,255,255,.015)}
@@ -326,7 +330,7 @@
 .v3tile canvas{position:absolute;inset:0;width:100%;height:100%}
 .v3tile .v3shine{position:relative;z-index:1;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#08120d;background:var(--accent);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;overflow:hidden}
 .v3tile .v3shine:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg)}
-.v3tile .v3shine:hover:after{animation:v3shine .7s ease}
+.v3tile .v3shine:hover:after,.v3tile .v3shine.shine:after{animation:v3shine .7s ease}
 @keyframes v3shine{to{left:120%}}
 .v3flip{width:100%;height:104px;perspective:600px;cursor:pointer}
 .v3flip i{position:relative;display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.8,.2,1);transform-style:preserve-3d}
@@ -346,8 +350,19 @@
   .v3meta{grid-column:2;justify-content:flex-start}
   .v3t{white-space:normal}
   .v3pg{grid-template-columns:1fr}
-  .v3chart{gap:5px}
-  .v3col em{font-size:8.5px;writing-mode:vertical-rl;text-orientation:mixed;height:52px;margin-top:4px}
+  .v3chartwrap{grid-template-columns:1fr}
+  .v3yax{display:none}
+  .v3chart{flex-direction:column;gap:0}
+  .v3col{display:grid;grid-template-columns:74px 1fr 52px;grid-template-areas:"nm plot val";align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);text-align:left}
+  .v3plot{grid-area:plot;height:12px;background:rgba(255,255,255,.08);border-radius:3px;display:block;overflow:hidden}
+  .v3plot span{width:var(--w);height:100%!important;border-radius:3px}
+  .v3col.neg .v3plot span{height:100%!important;background:var(--warn)}
+  .v3zero,.v3dplot{display:none}
+  .v3val{display:none}
+  .v3mval{display:block;grid-area:val;font-family:var(--mono);font-size:10px;font-style:normal;color:var(--fg);text-align:right}
+  .v3nm{grid-area:nm;margin:0;font-size:9.5px;color:var(--dim-2)}
+  .v3col.on{background:rgba(143,214,180,.06)}
+  .v3col.on .v3mval{color:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){ .v3b{transition:none} .v3bar i{transition:none} .v3col span{transition:none} .v3flip i{transition:none} }
 
@@ -530,7 +545,7 @@
   <div class="v3w">
     <div class="v3eyebrow">pick one &middot; it runs in this page</div>
     <h2 class="v3h2">Four projects you can actually poke.</h2>
-    <p class="v3lead">Not screenshots and not video. The panel on the left is the thing itself: trust scores from a saved sourcerouter run, the real backtest numbers, the queue rules from Vaari, three components from Motion Lab running live with a control attached.</p>
+    <p class="v3lead">Not screenshots and not video. Each panel is the thing itself: trust scores from a saved sourcerouter run, the real backtest numbers, the queue rules from Vaari, three components from Motion Lab running live with a control attached.</p>
     <div class="v3tabs" role="tablist">
       <button class="v3tab on" type="button" data-p="sr" role="tab">sourcerouter</button>
       <button class="v3tab" type="button" data-p="pb" role="tab">paperbot</button>
@@ -703,7 +718,7 @@ document.querySelectorAll('.reveal, .aperture, h1, h2').forEach(el => io.observe
 
   var META={
     sr:{name:'sourcerouter',st:'live, pip installable',
-      p:'An agent searches the web, reads what it finds, scores every result, and then tells you whether the evidence actually answers the question. The panel shows the eight results from one saved run, in the order it scored them.',
+      p:'An agent searches the web, reads what it finds, scores every result, and then tells you whether the evidence actually answers the question. It steps through the eight results of one saved run, in the order it scored them.',
       kv:[['stack','Python CLI, MCP server, Claude skill'],['state','shipped, installs from the repo'],['here','the trust scores from a real run']],
       link:['https://github.com/vivaanjv-lab/sourcerouter','github.com/vivaanjv-lab/sourcerouter']},
     pb:{name:'paperbot',st:'paper trading, on hold',
@@ -754,41 +769,57 @@ document.querySelectorAll('.reveal, .aperture, h1, h2').forEach(el => io.observe
   /* ---------- paperbot: scrubbable backtest ---------- */
   function pb(){
     var D={
-      five:{k:'last 5 years, Nifty 50 stocks, with costs',rows:[
+      five:{k:'Nifty 50 stocks, last 5 years, with costs',rows:[
         {n:'hold Nifty',v:51,w:-16},{n:'all 4 rules',v:42,w:-17},{n:'RSI 30/70',v:35,w:null},
         {n:'SMA 50/200',v:27,w:null},{n:'SMA 20/50',v:20,w:null},{n:'breakout',v:-18,w:-32}]},
       idx:{k:'Nifty 50 index, 2007 to now, per year',rows:[
-        {n:'hold Nifty',v:9.8,w:-60},{n:'above 200-day',v:6.0,w:-26},{n:'12mo mom.',v:4.2,w:-25},{n:'mean rev.',v:-0.9,w:-32}]}
+        {n:'hold Nifty',v:9.8,w:-60},{n:'above 200-day',v:6,w:-26},{n:'12-mo momentum',v:4.2,w:-25},{n:'mean reversion',v:-0.9,w:-32}]}
     };
     var cur='five', sel=0;
     stage.innerHTML='<div class="v3toggle" id="pbtog"><button type="button" data-d="five" class="on">5 years</button><button type="button" data-d="idx">since 2007</button></div>'
-      +'<div class="v3chart" id="pbchart"></div>'
+      +'<div class="v3chartwrap"><div class="v3yax"><span id="pbmax"></span><span class="v3y0">0</span></div><div class="v3chart" id="pbchart"></div></div>'
       +'<div class="v3read" id="pbread"></div>'
-      +'<div class="v3slider"><span>drag</span><input type="range" id="pbscrub" min="0" value="0" aria-label="Scrub strategies"></div>'
+      +'<div class="v3slider"><span>scrub</span><input type="range" id="pbscrub" min="0" value="0" aria-label="Scrub strategies"></div>'
       +'<p class="v3cav" id="pbcav"></p>';
+    function fmt(v){ return (v>0?'+':'') + String(v).replace('-','\u2212') + '%'; }
     function draw(){
-      var d=D[cur], max=0; d.rows.forEach(function(r){ max=Math.max(max,Math.abs(r.v),Math.abs(r.w||0)); });
+      var d=D[cur], max=0;
+      d.rows.forEach(function(r){ max=Math.max(max,Math.abs(r.v)); });
       var ch=el('pbchart'); ch.innerHTML='';
       d.rows.forEach(function(r,k){
-        var col=document.createElement('div');
+        var col=document.createElement('button');
+        col.type='button';
         col.className='v3col'+(r.v<0?' neg':'')+(k===sel?' on':'');
-        var pos=r.v>=0, mag=Math.abs(r.v)/max;
-        col.innerHTML='<div class="v3up"><span style="height:'+(pos?Math.max(5,Math.round(mag*104)):0)+'px"></span></div>'
-          +'<div class="v3zero"></div><div class="v3dn"><span style="height:'+(pos?0:Math.max(5,Math.round(mag*24)))+'px"></span></div>'
-          +'<em>'+esc(r.n)+'</em>';
-        col.addEventListener('mouseenter',function(){ sel=k; paint(); });
+        col.setAttribute('data-i',k);
+        col.setAttribute('aria-pressed',k===sel?'true':'false');
+        var w=Math.round(Math.abs(r.v)/max*100);
+        var h=Math.max(5,Math.round(Math.abs(r.v)/max*82));
+        var nh=Math.max(4,Math.round(Math.abs(r.v)/max*13));
+        var lab=fmt(r.v);
+        col.innerHTML='<div class="v3plot"><em class="v3val" style="bottom:calc('+h+'px + 3px)">'+lab+'</em>'
+          +'<span style="height:'+(r.v<0?0:h)+'px;--w:'+w+'%"></span></div>'
+          +'<div class="v3zero"></div>'
+          +'<div class="v3dplot">'+(r.v<0?'<span style="height:'+nh+'px;--w:'+w+'%"></span><em class="v3val" style="top:calc('+nh+'px + 3px)">'+lab+'</em>':'')+'</div>'
+          +'<em class="v3nm">'+esc(r.n)+'</em><em class="v3mval">'+lab+'</em>';
         col.addEventListener('click',function(){ sel=k; paint(); });
+        col.addEventListener('mouseenter',function(){ if(matchMedia('(hover:hover)').matches){ sel=k; paint(); } });
         ch.appendChild(col);
       });
+      el('pbmax').textContent=fmt(Math.round(max*10)/10);
       el('pbscrub').max=String(d.rows.length-1);
-      el('pbcav').textContent='Backtested 8 Dec 2026 on free Yahoo data, rules fixed before the run. Exit rules, sector map and costs were assumptions; today\u2019s Nifty 50 list applied to past dates, so real results would likely be worse. Simulated, no orders placed.';
+      el('pbcav').textContent='Total return and worst loss are from the 8 Dec 2026 backtest on free Yahoo data. Worst loss was recorded for three of these six strategies, so the other three say not recorded instead of showing a number. Exit rules, sector map and costs were assumptions, and today\u2019s Nifty 50 list was applied to past dates, so real results would likely be worse. Simulated, no orders placed.';
       paint();
     }
     function paint(){
       var d=D[cur], r=d.rows[sel];
-      [].forEach.call(el('pbchart').children,function(c,k){ c.classList.toggle('on',k===sel); });
-      el('pbread').innerHTML='<span><b>'+esc(r.n)+'</b></span><span>total <b>'+(r.v>0?'+':'')+r.v+'%</b></span>'
-        +'<span>worst loss <b>'+(r.w==null?'not reported':r.w+'%')+'</b></span><span>'+esc(d.k)+'</span>';
+      [].forEach.call(el('pbchart').children,function(c,k){
+        c.classList.toggle('on',k===sel);
+        c.setAttribute('aria-pressed',k===sel?'true':'false');
+      });
+      el('pbread').innerHTML='<span class="v3sel"><b>'+esc(r.n)+'</b></span>'
+        +'<span>total return <b class="'+(r.v<0?'v3neg':'')+'">'+fmt(r.v)+'</b></span>'
+        +'<span>worst loss '+(r.w==null?'<b class="v3miss">not recorded</b>':'<b>'+fmt(r.w)+'</b>')+'</span>'
+        +'<span class="v3dim">'+esc(d.k)+'</span>';
       el('pbscrub').value=String(sel);
     }
     [].forEach.call(stage.querySelectorAll('#pbtog button'),function(b){
@@ -836,7 +867,7 @@ document.querySelectorAll('.reveal, .aperture, h1, h2').forEach(el => io.observe
   function ml(){
     stage.innerHTML='<div class="v3pg">'
       +'<div class="v3tile"><canvas id="mlc"></canvas></div>'
-      +'<div class="v3tile"><button type="button" class="v3shine" id="mlb">hover me</button></div>'
+      +'<div class="v3tile"><button type="button" class="v3shine" id="mlb">press me</button></div>'
       +'<div class="v3tile"><div class="v3flip" id="mlf" role="button" tabindex="0" aria-label="Flip card"><i><b>tap to flip</b><u>a real component</u></i></div></div>'
       +'<div class="v3tile" style="display:block;padding:12px;min-height:0">'
       +'<div class="v3cav" style="margin:0 0 6px">density</div><input type="range" id="mld" min="12" max="34" value="22" style="width:100%">'
@@ -864,6 +895,8 @@ document.querySelectorAll('.reveal, .aperture, h1, h2').forEach(el => io.observe
     });
     cv.addEventListener('pointerleave',function(){ mx=my=-999; paint(); });
     el('mld').addEventListener('input',function(){ gap=+this.value; el('mln').textContent=gap+' px grid'; paint(); });
+    var mb=el('mlb');
+    if(mb) mb.addEventListener('click',function(){ mb.classList.remove('shine'); void mb.offsetWidth; mb.classList.add('shine'); setTimeout(function(){ mb.classList.remove('shine'); },720); });
     var f=el('mlf');
     function flip(){ f.classList.toggle('on'); }
     f.addEventListener('click',flip);
