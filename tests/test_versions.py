@@ -108,3 +108,23 @@ def test_a_bare_version_is_only_reported_with_a_v():
     got = versions.mentions("use v2.1 or 3.13 depending on the page")
     assert {"product": "", "version": "2.1"} in got
     assert {"product": "", "version": "3.13"} not in got
+
+
+def test_the_shapes_dev_content_uses_are_read():
+    assert versions.product_versions("Python 3.13", "Python") == ["3.13"]              # major.minor
+    assert versions.product_versions("Playwright v1.49.1", "Playwright") == ["1.49.1"]  # semver with v
+    assert versions.product_versions("Node release 22 is out", "Node") == ["22"]       # release N
+    assert versions.product_versions("uv 0.4.0 released", "uv") == ["0.4.0"]
+
+
+def test_the_things_that_look_like_versions_and_are_not():
+    assert versions.product_versions("see Python page 3.13", "Python") == []
+    assert versions.product_versions("Python costs $3.13 per seat", "Python") == []
+    assert versions.product_versions("Python 2026 roadmap", "Python") == []
+    assert versions.product_versions("Python issue #1234", "Python") == []
+    assert versions.product_versions("Python 2026-12-15 release notes", "Python") == []
+    assert versions.product_versions("Python on 192.168.1.1", "Python") == []
+
+
+def test_a_release_number_anchored_to_another_product_is_not_ours():
+    assert versions.product_versions("Node release 22, Python 3.13", "Python") == ["3.13"]

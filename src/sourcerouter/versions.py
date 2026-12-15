@@ -51,6 +51,29 @@ def _cmp(a: str, b: str) -> int:
     return (na > nb) - (na < nb)
 
 
+def _plausible(version: str, text: str, start: int) -> bool:
+    """Whether a number that looks like a version really is one, in the text around it.
+
+    The shapes dev content actually uses are semver (1.2.3), major.minor (3.13), a v prefix (v2.1) and
+    "release N". The things that look identical and are not versions: prices ($3.13), years (2026),
+    line and page numbers ("line 42", "page 3.13"), issue numbers (#1234), dates (2026-12-15) and
+    addresses (192.168.1.1)."""
+    before = text[max(0, start - 16):start].lower()
+    if "$" in before[-2:] or "#" in before[-2:]:
+        return False
+    if re.search(r"\b(page|pages|line|lines|step|steps|chapter|section|fig|figure|table|row|col|column|item|no)\.?\s*$", before):
+        return False                                   # a page, line or table number
+    parts = version.split(".")
+    if len(parts) >= 4:
+        return False                                   # an address, not a version
+    if len(parts) == 1 and len(parts[0]) == 4 and parts[0].startswith(("19", "20")):
+        return False                                   # a bare year
+    after = text[start + len(version):start + len(version) + 1]
+    if after in ("-", "/") and len(parts[0]) == 4:
+        return False                                   # the start of a date
+    return True
+
+
 def product_versions(text: str, product: str) -> list:
     """Versions of one named product, anchored to the product's name.
 
@@ -58,8 +81,15 @@ def product_versions(text: str, product: str) -> list:
     with no product next to it does not: a page number, a benchmark figure and a date all look like
     versions to a bare regex, and attributing them to the product the question names is how a tool
     starts calling a manual page stale."""
-    pat = re.compile(rf"\b{re.escape(product)}\b[^\d\n]{{0,40}}?v?(\d+(?:\.\d+){{0,3}})\b", re.I)
-    return [m.group(1) for m in pat.finditer(text or "")]
+    text = text or ""
+    # "Python 3.13", "Python is at 3.13", "Python (3.13)", "Python release 3.13", "Playwright v1.49.1"
+    pat = re.compile(rf"\b{re.escape(product)}\b[^\d\n]{{0,40}}?\b(?:release\s+|v)?(\d+(?:\.\d+){{0,3}})\b", re.I)
+    out = []
+    for m in pat.finditer(text):
+        v = m.group(1)
+        if _plausible(v, text, m.start(1)) and v not in out:
+            out.append(v)
+    return out
 
 
 def mentions(text: str, with_bare: bool = True) -> list:
