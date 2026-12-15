@@ -366,6 +366,241 @@
 }
 @media (prefers-reduced-motion:reduce){ .v3b{transition:none} .v3bar i{transition:none} .v3col span{transition:none} .v3flip i{transition:none} }
 
+/* =========================================================
+   phone layer — sized for a thumb, not shrunk from a desktop
+   ========================================================= */
+.menubtn{display:none;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 12px;
+  background:none;border:1px solid var(--line-2);border-radius:10px;color:var(--fg);cursor:pointer}
+.menubtn b{position:relative;display:block;width:15px;height:9px}
+.menubtn b::before,.menubtn b::after{content:"";position:absolute;left:0;right:0;height:1.5px;
+  background:currentColor;transition:top .25s,transform .25s}
+.menubtn b::before{top:0}
+.menubtn b::after{top:7px}
+[data-open] .menubtn b::before{top:3.5px;transform:rotate(45deg)}
+[data-open] .menubtn b::after{top:3.5px;transform:rotate(-45deg)}
+
+/* ---- index nav: a real menu ---- */
+@media (max-width:700px){
+  .bar .menubtn{display:inline-flex;margin-left:auto}
+  .bar .meta{position:fixed;left:0;right:0;top:0;margin:0;display:none;flex-direction:column;align-items:stretch;
+    gap:0;padding:62px 20px calc(18px + env(safe-area-inset-bottom));bottom:0;background:#0b0b10;z-index:59;
+    box-shadow:0 24px 48px rgba(0,0,0,.55)}
+  .bar[data-open] .meta{display:flex}
+  .bar[data-open]{background:#0b0b10;border-bottom-color:var(--line)}
+  .bar .meta a,.bar .meta a.hide-sm{display:flex;align-items:center;justify-content:space-between;min-height:54px;
+    padding:0;font-family:var(--mono);font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--fg);
+    border-bottom:1px solid var(--line)}
+  .bar .meta a:last-child{border-bottom:0}
+  .bar .meta a::after{content:"\2192";color:var(--dim-2)}
+}
+/* ---- sourcerouter nav: the same menu ---- */
+@media (max-width:860px){
+  .nav .menubtn{display:inline-flex;margin-left:auto}
+  .nav[data-open]{background:#0b0b10;border-bottom-color:var(--line)}
+  .nav-links{position:fixed;left:0;right:0;top:0;margin:0;display:none;flex-direction:column;align-items:stretch;
+    gap:0;padding:62px 20px calc(18px + env(safe-area-inset-bottom));bottom:0;background:#0b0b10;z-index:59;
+    box-shadow:0 24px 48px rgba(0,0,0,.55)}
+  .nav[data-open] .nav-links{display:flex}
+  .nav-links a{display:flex;align-items:center;justify-content:space-between;min-height:54px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--fg);border-bottom:1px solid var(--line)}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-links a::after{content:"\2192";color:var(--dim-2)}
+  .nav-in{gap:12px}
+}
+
+/* ---- tap targets, type and rhythm ---- */
+@media (max-width:700px){
+  /* every control a thumb can land on */
+  .u,.side a,.cell .links a,.flip button,.btn,.foot a,.lede a,.limit a,.step-i a,.term a,.v3lnk,.chip,.pill{
+    min-height:44px;display:inline-flex;align-items:center}
+  .cell .links{gap:18px;padding-top:2px}
+  .contact .row{gap:10px}
+  .btn{min-height:48px;padding:0 20px}
+  .ghost,.brand{min-height:44px;display:inline-flex;align-items:center}
+
+  /* headline and body scale */
+  h1.name{font-size:clamp(40px,12.4vw,58px);letter-spacing:-.035em;line-height:.94}
+  .statement{font-size:16px;line-height:1.62}
+  .sechead h2,.panel h2{font-size:clamp(23px,6.6vw,30px);line-height:1.16}
+  .v3h2{font-size:clamp(25px,7.4vw,33px);line-height:1.12}
+  .sechead p,.v3lead,.panel p,.lede{font-size:15.5px;line-height:1.65}
+  .cell p{font-size:14px;line-height:1.62}
+  .cell h3{font-size:20px}
+  .cell.lead h3{font-size:26px}
+  .mono,.kicker .t,.kicker .n,.sechead .lab,.panel .lab,.cell .tag{font-size:11px;letter-spacing:.12em}
+  .ev .top,.ev .w{font-size:11px}
+  .ev .t{font-size:13px}
+  .panel .quote{font-size:20px;line-height:1.35;padding-left:14px}
+  .row .name{font-size:19px}
+  .row .role,.row .name em{font-size:12px}
+  .limit p,.step p,.step-i .cap{font-size:14px}
+  .foot{font-size:13.5px}
+
+  /* sections stop eating half a screen */
+  .hero{padding-top:96px}
+  .hero .inner{padding-bottom:22px;gap:20px}
+  .herobottom{padding:12px 0 14px}
+  .side{gap:14px;padding-top:16px}
+  .band{padding:9px 0}
+  .sec{padding:44px 0}
+  .pad{padding:44px 0}
+  .v3sec{padding:44px 0;scroll-margin-top:64px}
+  .panel{min-height:0;padding:40px 0}
+  .contact{padding:52px 0 36px}
+  .foot{padding:36px 0 44px}
+  .sechead{grid-template-columns:1fr;gap:8px;padding-bottom:16px}
+  .sechead .lab{padding-top:0}
+  .panel .inner{grid-template-columns:1fr;gap:8px}
+  .panel .lab{padding-top:0}
+  .stack .panel{padding:40px 0}
+  .steps{margin-top:18px}
+  .step-list{grid-template-columns:1fr;gap:14px;margin-top:18px}
+  .rows{margin-top:26px}
+  .limits{margin-top:24px}
+  .install-grid{margin-top:24px}
+  .v3w{padding:0 20px}
+  .v3tabs{margin-bottom:14px}
+
+  /* replay: beats read down the page, not across it */
+  .v3ask{padding:8px 10px;gap:8px}
+  .v3ask input{font-size:16px;padding:10px 2px}
+  .v3go{min-height:44px;padding:0 16px;font-size:12.5px}
+  .v3chips{gap:8px;margin:12px 0 18px}
+  .v3chip{min-height:44px;padding:0 16px;font-size:12px}
+  .v3steps{grid-template-columns:1fr;border-bottom:0}
+  .v3steps button{min-height:52px;justify-content:flex-start;gap:12px;padding:0 16px;border-right:0;
+    border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.04em}
+  .v3steps button:last-child{border-bottom:0}
+  .v3steps button b{width:22px;height:22px;font-size:11px}
+  .v3steps button.on{border-left:2px solid var(--accent);padding-left:14px}
+  .v3view{padding:16px 14px 4px}
+  .v3ev{min-height:52px;padding:14px 0;grid-template-columns:30px 1fr;gap:8px 10px}
+  .v3ev .v3t{font-size:14px}
+  .v3cav{font-size:12px;line-height:1.6}
+  .v3ctl{gap:10px;padding:12px 14px 14px}
+  .v3ctl button{width:48px;height:48px;font-size:16px;border-radius:10px}
+  .v3ctl input[type=range],.v3slider input,.v3tile input[type=range]{
+    height:44px;background:none;touch-action:pan-y}
+  .v3ctl input[type=range]::-webkit-slider-runnable-track,.v3slider input::-webkit-slider-runnable-track{
+    height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+  .v3ctl input[type=range]::-webkit-slider-thumb,.v3slider input::-webkit-slider-thumb{
+    width:26px;height:26px;margin-top:-11px}
+  .v3ctl input[type=range]::-moz-range-track,.v3slider input::-moz-range-track{
+    height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+  .v3ctl input[type=range]::-moz-range-thumb,.v3slider input::-moz-range-thumb{width:26px;height:26px}
+  .v3beat{font-size:11.5px}
+  .v3b.on{margin-bottom:16px}
+  .v3b.on:last-child{margin-bottom:0}
+  .v3r{display:block}
+  .v3r b{display:block;min-width:0;margin-bottom:3px}
+  .v3k{font-size:11.5px}
+  .v3line,.v3r{font-size:13.5px;line-height:1.55}
+  .v3route{gap:8px}
+
+  /* lab: tabs in a 2x2 grid, rows a thumb wide, sliders draggable */
+  .v3tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .v3tab{min-height:48px;display:flex;align-items:center;justify-content:center;font-size:12px;padding:0 8px}
+  .v3stage2{gap:20px}
+  .v3art,.v3info{padding:14px}
+  .v3col{min-height:54px;padding:10px 0}
+  .v3nm{font-size:11.5px}
+  .v3mval{font-size:12px}
+  .v3read{font-size:12.5px;line-height:1.7}
+  .v3slider{margin-top:12px;gap:12px;font-size:11.5px}
+  .v3toggle{margin-bottom:14px}
+  .v3toggle button{min-height:44px;padding:0 14px;font-size:11.5px}
+  .v3btns{gap:10px}
+  .v3btns button{min-height:44px;padding:0 14px;font-size:11.5px}
+  .v3q{gap:8px}
+  .v3q>div{min-height:44px;padding:10px 12px}
+  .v3pg{gap:12px}
+  .v3tile{min-height:112px}
+  .v3tile .v3shine{min-height:48px;padding:0 18px;font-size:11.5px}
+  .v3flip{height:120px}
+  .v3lnk{min-height:44px}
+  .v3cap,.v3cav{font-size:12px}
+  .v3kv dt,.v3kv dd{font-size:12.5px}
+}
+
+/* ---- a touch screen has no hover: drop the hover-only states ---- */
+@media (hover:none){
+  .cell:hover{transform:none;border-color:var(--line)}
+  .cell:hover::before{opacity:0;animation:none}
+  .u:hover{background-size:0% 1px;color:var(--fg)}
+  .row:hover{background:transparent}
+  .row:hover .n{transform:none}
+  .row:hover .body{max-height:0;opacity:0;margin-top:0}
+  .v3ev:hover .v3t{color:inherit}
+  .v3chip:hover{color:var(--dim);border-color:var(--line);background:none}
+  .v3tab:hover{color:var(--dim);border-color:var(--line)}
+  .flip button:hover{border-color:var(--line-2);color:var(--fg)}
+  .btn:hover{transform:none}
+  .v3go:hover{filter:none}
+}
+
+/* ---- no blur filters on phones: they stutter on mid-range Android ---- */
+@media (max-width:860px){
+  .bar,.bar.solid,.nav,.nav.solid,.nav.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .bar.solid{background:rgba(10,10,14,.97)}
+}
+
+/* ---- leftovers the first sweep found ---- */
+@media (max-width:700px){
+  .copy{min-height:44px;min-width:48px;padding:0 12px;font-size:11.5px}
+  .cmd{min-height:52px}
+  .cmd code{font-size:12px;line-height:1.55}
+  .v3ask input{min-height:44px}
+  .cell .links a{padding:0 8px;margin:0 -8px}
+  .lede a,.lede div a,.step a,.limit a,.step-i a,.foot a,.honest a,.term-cap a{
+    min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+  .term pre{overscroll-behavior-x:contain}
+  .term{position:relative}
+  .term::after{content:"";position:absolute;right:1px;top:44px;bottom:1px;width:26px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(10,10,14,.85));border-radius:0 12px 12px 0}
+}
+
+/* ---- landing hero: the headline leads on a phone, the verdict card follows ---- */
+@media (max-width:700px){
+  .verdict{order:0;margin-top:22px}
+  h1{font-size:clamp(31px,8.4vw,40px)}
+  .eyebrow{font-size:10.5px;letter-spacing:.1em;gap:8px;flex-wrap:wrap}
+  .hero{padding-bottom:18px}
+  .term-shell{margin-top:20px}
+  .term-cap{font-size:12px;line-height:1.6}
+  .install .cmd{font-size:12px}
+  .hero-note{font-size:12px;line-height:1.6}
+}
+
+/* ---- the density slider was the one control still using the browser default ---- */
+.v3tile input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:none;outline:0}
+.v3tile input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgba(255,255,255,.16)}
+.v3tile input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;
+  border-radius:50%;background:var(--accent);border:0}
+.v3tile input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.16)}
+.v3tile input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--accent)}
+@media (max-width:700px){
+  .v3tile input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-11px}
+  .v3tile input[type=range]::-moz-range-thumb{width:26px;height:26px}
+}
+@media (max-width:700px){
+  #how .lede a,#limits .lede a,#install .lede a,#sources .lede a,#evidence .lede a{
+    min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+}
+
+/* full-height menu sheet: no page scrolling behind it */
+html.navopen,html.navopen body{overflow:hidden}
+@media (max-width:700px){
+  .bar .meta,.nav-links{justify-content:flex-start}
+}
+/* the bar stays above the menu sheet, so the close button is always visible */
+.bar .who,.bar .menubtn,.nav .brand,.nav .menubtn{position:relative;z-index:61}
+@media (max-width:860px){ .nav[data-open],.bar[data-open]{z-index:70} }
+/* no blur on a phone, so the sticky bars must be opaque or text bleeds through */
+@media (max-width:860px){
+  .bar.solid,.bar.scrolled,.nav.solid,.nav.scrolled{background:#0b0b10!important}
+  section[id],div[id].pad,main[id]{scroll-margin-top:74px}
+}
+
 </style>
 </head>
 <body>
@@ -377,6 +612,7 @@
 </style>
 <header class="bar" id="bar">
   <span class="who">Vivaan Vora</span>
+  <button class="menubtn" type="button" aria-expanded="false" aria-label="Menu"><b aria-hidden="true"></b></button>
   <nav class="meta">
     <a href="#work">Work</a>
     <a href="#about" class="hide-sm">About</a>
@@ -635,7 +871,7 @@ addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > 14), {p
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   size(); paint();
   addEventListener('resize', () => { cancelAnimationFrame(raf); raf = 0; size(); paint(); });
-  if (reduce || coarse) return;
+  if (reduce) return;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY - scrollY; kick(); }, {passive: true});
   addEventListener('pointerleave', () => { mx = -1; my = -1; kick(); });
 })();
@@ -933,6 +1169,28 @@ document.querySelectorAll('.reveal, .aperture, h1, h2').forEach(el => io.observe
     addEventListener('resize',chk);
     setTimeout(chk,500); setTimeout(chk,1800);
   })();
+})();
+
+</script>
+<script>
+(function(){
+  var heads=[].slice.call(document.querySelectorAll('.bar,.nav'));
+  heads.forEach(function(h){
+    var btn=h.querySelector('.menubtn'); if(!btn) return;
+    var panel=h.querySelector('.meta,.nav-links');
+    function set(open){
+      if(open){h.setAttribute('data-open','');}else{h.removeAttribute('data-open');}
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.setAttribute('aria-label',open?'Close menu':'Menu');
+      document.documentElement.classList[open?'add':'remove']('navopen');
+    }
+    set(false);
+    btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!h.hasAttribute('data-open'));});
+    if(panel)[].forEach.call(panel.querySelectorAll('a'),function(a){a.addEventListener('click',function(){set(false);});});
+    document.addEventListener('click',function(e){if(h.hasAttribute('data-open')&&!h.contains(e.target))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)set(false);});
+    addEventListener('resize',function(){if(innerWidth>860)set(false);});
+  });
 })();
 
 </script>
