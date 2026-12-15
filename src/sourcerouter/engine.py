@@ -72,7 +72,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
     rerank_note = ""
     if rerank.enabled():
         items, rerank_note = rerank.rerank(question, items[:15])
-    shown = evidence.assign_ids(items[:top])
+    shown = evidence.assign_ids(_mix_sources(items, top))
     judge_fn = None
     disagreements, dmethod = [], "heuristic"
     if len(shown) >= 2:
@@ -186,6 +186,34 @@ def _collapse_near_duplicates(items: list) -> tuple[list, int]:
         kept.append(it)
         seen.append(it)
     return kept, collapsed
+
+
+PER_SOURCE_CAP = 3      # one source may take at most this many of the shown results
+
+
+def _mix_sources(items: list, top: int, per_source: int = PER_SOURCE_CAP) -> list:
+    """No single source takes the whole list, when others answered too.
+
+    Measured 2026-12-15: "FastAPI background tasks vs Celery" routed to reddit, hn and web; all three
+    answered, and the top five were all web, so the report said one source type answered and a reader
+    never saw the discussion. Ranking by trust alone lets a source with many similar pages crowd out a
+    source with one good result, and the tool's promise is evidence from several places.
+
+    A source past the cap is left out of the shown list rather than pushed to the bottom, because a
+    list sorted by trust would put it back at the top of its own source and crowd the others out again.
+    When only one source answered there is no cap: the list fills as it always did.
+    """
+    if len({i.source for i in items}) <= 1:
+        return items[:top]
+    picked, counts = [], {}
+    for it in items:
+        if len(picked) >= top:
+            break
+        if counts.get(it.source, 0) >= per_source:
+            continue
+        picked.append(it)
+        counts[it.source] = counts.get(it.source, 0) + 1
+    return sorted(picked, key=lambda i: -i.trust)
 
 
 COMMENT_PREFIX = "Comment on:"

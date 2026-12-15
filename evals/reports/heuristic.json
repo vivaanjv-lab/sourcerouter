@@ -14,8 +14,8 @@
    "says_why": "2/2"
   },
   "model": "off (heuristic only)",
-  "mean_secs": 3.9,
-  "note": "after widening: the fallback can reach a reader outside the plan, and the web reader shortens the query before giving up"
+  "mean_secs": 3.8,
+  "note": "after capping any one source at 3 of the shown results; answer quality on q01-q06 rose from 1.67 to 1.83"
  },
  "rows": [
   {
@@ -46,13 +46,13 @@
      "detail": "docker+permission"
     }
    ],
-   "evidence": 7,
+   "evidence": 8,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "5 of 7 results cover the question (from github, stackoverflow)",
+    "reason": "5 of 8 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
-    "evidence_count": 7,
+    "evidence_count": 8,
     "citeable": 5,
     "sources": [
      "github",
@@ -60,7 +60,7 @@
     ],
     "unread": []
    },
-   "secs": 6.2,
+   "secs": 5.2,
    "error": ""
   },
   {
@@ -105,7 +105,7 @@
     ],
     "unread": []
    },
-   "secs": 1.7,
+   "secs": 2.0,
    "error": ""
   },
   {
@@ -151,7 +151,7 @@
     ],
     "unread": []
    },
-   "secs": 5.9,
+   "secs": 6.5,
    "error": ""
   },
   {
@@ -186,17 +186,17 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 7,
+    "citeable": 6,
     "sources": [
      "github",
      "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 1.8,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -227,21 +227,21 @@
      "detail": "torch"
     }
    ],
-   "evidence": 8,
+   "evidence": 6,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "6 of 6 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 8,
+    "evidence_count": 6,
+    "citeable": 6,
     "sources": [
      "github",
      "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 1.7,
+   "secs": 2.3,
    "error": ""
   },
   {
@@ -286,7 +286,7 @@
     ],
     "unread": []
    },
-   "secs": 1.7,
+   "secs": 1.5,
    "error": ""
   },
   {
@@ -309,7 +309,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "stackoverflow (wanted one of stackoverflow,web,github)"
+     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,web,github)"
     },
     {
      "check": "terms",
@@ -317,20 +317,20 @@
      "detail": "docker+image"
     }
    ],
-   "evidence": 8,
+   "evidence": 5,
    "verdict": {
     "answerable": true,
     "confidence": "moderate",
-    "reason": "4 of 8 results cover the question (from stackoverflow); one source type only, so treat agreement as weak",
+    "reason": "3 of 5 results cover the question (from stackoverflow); one source type only, so treat agreement as weak",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 4,
+    "evidence_count": 5,
+    "citeable": 3,
     "sources": [
      "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 1.4,
+   "secs": 1.8,
    "error": ""
   },
   {
@@ -376,7 +376,7 @@
     ],
     "unread": []
    },
-   "secs": 6.0,
+   "secs": 4.8,
    "error": ""
   },
   {
@@ -422,7 +422,7 @@
     ],
     "unread": []
    },
-   "secs": 8.1,
+   "secs": 4.6,
    "error": ""
   },
   {
@@ -457,10 +457,10 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 7,
     "sources": [
      "hn",
      "reddit",
@@ -468,7 +468,7 @@
     ],
     "unread": []
    },
-   "secs": 5.9,
+   "secs": 7.1,
    "error": ""
   },
   {
@@ -503,17 +503,17 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 6,
     "sources": [
      "github",
      "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 1.9,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -548,17 +548,18 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from reddit, web)",
+    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 7,
     "sources": [
+     "hn",
      "reddit",
      "web"
     ],
     "unread": []
    },
-   "secs": 5.5,
+   "secs": 7.0,
    "error": ""
   },
   {
@@ -603,7 +604,7 @@
     ],
     "unread": []
    },
-   "secs": 1.7,
+   "secs": 2.0,
    "error": ""
   },
   {
@@ -638,17 +639,17 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 6,
     "sources": [
      "github",
      "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 7.7,
+   "secs": 7.0,
    "error": ""
   },
   {
@@ -671,7 +672,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit (wanted one of stackoverflow,hn,web)"
+     "detail": "hn,reddit,web (wanted one of stackoverflow,hn,web)"
     },
     {
      "check": "terms",
@@ -679,14 +680,14 @@
      "detail": "rebase+merge"
     }
    ],
-   "evidence": 8,
+   "evidence": 7,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "7 of 7 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 8,
+    "evidence_count": 7,
+    "citeable": 7,
     "sources": [
      "hn",
      "reddit",
@@ -694,7 +695,7 @@
     ],
     "unread": []
    },
-   "secs": 6.0,
+   "secs": 5.7,
    "error": ""
   },
   {
@@ -725,13 +726,13 @@
      "detail": "crashloopbackoff"
     }
    ],
-   "evidence": 8,
+   "evidence": 7,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "6 of 7 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
-    "evidence_count": 8,
+    "evidence_count": 7,
     "citeable": 6,
     "sources": [
      "github",
@@ -739,7 +740,7 @@
     ],
     "unread": []
    },
-   "secs": 1.7,
+   "secs": 1.6,
    "error": ""
   },
   {
@@ -762,7 +763,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,stackoverflow (wanted one of web,stackoverflow,github)"
+     "detail": "github,hn,stackoverflow (wanted one of web,stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -785,7 +786,7 @@
     ],
     "unread": []
    },
-   "secs": 2.8,
+   "secs": 1.4,
    "error": ""
   },
   {
@@ -831,7 +832,7 @@
     ],
     "unread": []
    },
-   "secs": 1.3,
+   "secs": 1.8,
    "error": ""
   },
   {
@@ -871,7 +872,7 @@
     ],
     "unread": []
    },
-   "secs": 5.8,
+   "secs": 5.2,
    "error": ""
   },
   {
@@ -912,7 +913,7 @@
      "hn"
     ]
    },
-   "secs": 2.4,
+   "secs": 4.3,
    "error": ""
   }
  ]

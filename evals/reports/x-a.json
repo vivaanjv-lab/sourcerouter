@@ -1,0 +1,472 @@
+{
+ "summary": {
+  "tag": "x-a",
+  "cases": 10,
+  "passed": 10,
+  "skipped": 0,
+  "pass_rate": 1.0,
+  "per_check": {
+   "type": "10/10",
+   "answerable": "10/10",
+   "source": "10/10",
+   "terms": "10/10"
+  },
+  "model": "off (heuristic only)",
+  "ran_at": "2026-12-15T13:24:35Z"
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "question": "docker permission denied while trying to connect to the docker daemon socket",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "troubleshoot (wanted troubleshoot)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "docker+permission"
+    }
+   ],
+   "evidence": 6,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "5 of 6 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 6,
+    "citeable": 5,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 7.8,
+   "error": ""
+  },
+  {
+   "id": "q02",
+   "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "sandbox+playwright"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "3 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 3,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.9,
+   "error": ""
+  },
+  {
+   "id": "q03",
+   "question": "Is uv actually faster than pip for installing Python packages?",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of web,hn,reddit,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "uv+pip"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "reddit",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 6.3,
+   "error": ""
+  },
+  {
+   "id": "q04",
+   "question": "pandas SettingWithCopyWarning how do I fix it",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "settingwithcopywarning"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "7 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 7,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 3.1,
+   "error": ""
+  },
+  {
+   "id": "q05",
+   "question": "ModuleNotFoundError No module named torch after pip install",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "torch"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.8,
+   "error": ""
+  },
+  {
+   "id": "q06",
+   "question": "how to parse tables out of PDFs in Python",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,github,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "pdf+table"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "2 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 2,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 2.0,
+   "error": ""
+  },
+  {
+   "id": "q07",
+   "question": "how to reduce Docker image size for Python apps",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "stackoverflow (wanted one of stackoverflow,web,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "docker+image"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "moderate",
+    "reason": "4 of 8 results cover the question (from stackoverflow); one source type only, so treat agreement as weak",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 4,
+    "sources": [
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.8,
+   "error": ""
+  },
+  {
+   "id": "q08",
+   "question": "SQLite vs Postgres for a small side project",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "reddit,web (wanted one of hn,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "sqlite+postgres"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "reddit",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 5.5,
+   "error": ""
+  },
+  {
+   "id": "q09",
+   "question": "rust vs go for backend services",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "rust+go"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "reddit",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 5.7,
+   "error": ""
+  },
+  {
+   "id": "q10",
+   "question": "Next.js app router vs pages router",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of web,hn,reddit)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "router"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "reddit",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 5.6,
+   "error": ""
+  }
+ ]
+}

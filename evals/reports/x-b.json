@@ -1,0 +1,465 @@
+{
+ "summary": {
+  "tag": "x-b",
+  "cases": 10,
+  "passed": 9,
+  "skipped": 0,
+  "pass_rate": 0.9,
+  "per_check": {
+   "type": "10/10",
+   "answerable": "8/8",
+   "source": "7/8",
+   "terms": "8/8",
+   "refuses": "2/2",
+   "says_why": "2/2"
+  },
+  "model": "off (heuristic only)",
+  "ran_at": "2026-12-15T13:25:08Z"
+ },
+ "rows": [
+  {
+   "id": "q11",
+   "question": "how to test async code with pytest",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,web,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "pytest+async"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.6,
+   "error": ""
+  },
+  {
+   "id": "q12",
+   "question": "FastAPI background tasks vs Celery for background jobs",
+   "status": "fail",
+   "skipped_because": [],
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": false,
+     "detail": "web (wanted one of stackoverflow,github,hn,reddit)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "fastapi+celery"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from reddit, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "reddit",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 5.3,
+   "error": ""
+  },
+  {
+   "id": "q13",
+   "question": "eslint flat config error on upgrade",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "eslint+config"
+    }
+   ],
+   "evidence": 5,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "3 of 5 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 5,
+    "citeable": 3,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.7,
+   "error": ""
+  },
+  {
+   "id": "q14",
+   "question": "postgres query not using the index",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "troubleshoot (wanted troubleshoot)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "postgres+index"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 7.5,
+   "error": ""
+  },
+  {
+   "id": "q15",
+   "question": "git rebase vs merge",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit (wanted one of stackoverflow,hn,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "rebase+merge"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "reddit",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 5.7,
+   "error": ""
+  },
+  {
+   "id": "q16",
+   "question": "kubernetes pod CrashLoopBackOff how to debug",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "crashloopbackoff"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 6,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.2,
+   "error": ""
+  },
+  {
+   "id": "q17",
+   "question": "how do I use the use hook in React 19",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of web,stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "react+use"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, hn, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "hn",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.2,
+   "error": ""
+  },
+  {
+   "id": "q18",
+   "question": "how do I use the new REPL in Python 3.13",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,hn,stackoverflow (wanted one of stackoverflow,web,hn,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "python+3.13"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, hn, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "hn",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 1.1,
+   "error": ""
+  },
+  {
+   "id": "q19",
+   "question": "what is the exact --frobnicate flag in Playwright 12.4",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "general (wanted general)"
+    },
+    {
+     "check": "refuses",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "check": "says_why",
+     "ok": true,
+     "detail": "3 results came back and none of them covers the question's terms well "
+    }
+   ],
+   "evidence": 3,
+   "verdict": {
+    "answerable": false,
+    "confidence": "low",
+    "reason": "3 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
+    "best_id": "E1",
+    "evidence_count": 3,
+    "citeable": 0,
+    "sources": [
+     "reddit",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 5.7,
+   "error": ""
+  },
+  {
+   "id": "q20",
+   "question": "zorbatrix deploy pipeline retry policy",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "general (wanted general)"
+    },
+    {
+     "check": "refuses",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "check": "says_why",
+     "ok": true,
+     "detail": "2 results came back and none of them covers the question's terms well "
+    }
+   ],
+   "evidence": 2,
+   "verdict": {
+    "answerable": false,
+    "confidence": "low",
+    "reason": "2 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
+    "best_id": "E1",
+    "evidence_count": 2,
+    "citeable": 0,
+    "sources": [
+     "reddit"
+    ],
+    "unread": [
+     "hn"
+    ]
+   },
+   "secs": 2.0,
+   "error": ""
+  }
+ ]
+}
