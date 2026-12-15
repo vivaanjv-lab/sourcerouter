@@ -1,0 +1,288 @@
+{
+ "id": "v02",
+ "question": "what is the best way to make my python script faster",
+ "captured_at": "2026-12-15T18:58:22Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "What was your most fun/clever personal script? : r/Python",
+   "url": "https://www.reddit.com/r/Python/comments/zxebe2/what_was_your_most_funclever_personal_script/",
+   "text": "The official Python community for Reddit! Stay up to date with the latest news, packages, and meta information relating to the Python programming language. --- If you have questions or are new to Python use r/LearnPython MembersOnline \u2022 4vrf ADMIN MOD",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Cool scripts that help you with your daily life : r/Python",
+   "url": "https://www.reddit.com/r/Python/comments/wsp4bn/cool_scripts_that_help_you_with_your_daily_life/",
+   "text": "The official Python community for Reddit! Stay up to date with the latest news, packages, and meta information relating to the Python programming language. --- If you have questions or are new to Python use r/LearnPython MembersOnline \u2022 [deleted] ADMIN MOD",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "What are some of the best things you have automated using Python?",
+   "url": "https://www.reddit.com/r/learnpython/comments/1cx9esx/what_are_some_of_the_best_things_you_have/",
+   "text": "For now, it uses Python 3 (Version 3.11), and the environment includes the following packages: BeautifulSoup, urllib3, requests, pyyaml. I'm super interested in knowing what cool/useful python scripts you guys made to automate anything personal or business related.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "learnpython",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "What are some of your python scripts that might be useful to ...",
+   "url": "https://www.reddit.com/r/learnpython/comments/adtwla/what_are_some_of_your_python_scripts_that_might/",
+   "text": "Subreddit for posting questions and asking for general advice about your python code.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "learnpython",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "What's the best automation you've done with Python?",
+   "url": "https://www.reddit.com/r/Python/comments/b5pyj5/whats_the_best_automation_youve_done_with_python/",
+   "text": "The official Python community for Reddit! Stay up to date with the latest news, packages, and meta information relating to the Python programming language. --- If you have questions or are new to Python use r/LearnPython MembersOnline \u2022 easy-bartender ADMIN MOD",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "What python automation have you created that you use for ...",
+   "url": "https://www.reddit.com/r/Python/comments/t2cnr5/what_python_automation_have_you_created_that_you/",
+   "text": "The official Python community for Reddit! Stay up to date with the latest news, packages, and meta information relating to the Python programming language. --- If you have questions or are new to Python use r/LearnPython MembersOnline \u2022 iseetreesofgreen_ ADMIN MOD",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "Python",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Streamlit: Turn a Python script into an interactive data analysis tool",
+   "url": "https://news.ycombinator.com/item?id=21158487",
+   "text": "",
+   "author": "danicgross",
+   "created_ts": 1570202112,
+   "score": 470,
+   "comments": 65,
+   "extra": {
+    "external": "https://towardsdatascience.com/coding-ml-tools-like-you-code-ml-models-ddba3357eace"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: My Single-File Python Script I Used to Replace Splunk in My Startup",
+   "url": "https://news.ycombinator.com/item?id=37600019",
+   "text": "My immediate reaction to today's news that Splunk was being acquired was to comment in the HN discussion for that story: \"I hated Splunk so much that I spent a couple days a few months ago writing a single 1200 line python script that does absolutely everything I need in terms of automatic log collection, ingestion, and analysis from a fleet of cloud instances. It pulls in all the log lines, enriches them with useful metadata like the IP address of the instance, the machine name, the log source, the datetime, etc. and stores it all in SQlite, which it then exposes to a very convenient web interface using Datasette. I put it in a cronjob and it's infinitely better (at least for my purposes) than Splunk, which is just a total nightmare to use, and can be customized super easily and quickly. My coworkers all prefer it to Splunk as well. And oh yeah, it's totally free instead of costing my company thousands of dollars a year! If I owned CSCO stock I would sell it-- this deal shows incredibly bad judgment.\" I had been meaning to clean it up a bit and open-source it but never got around to it. However, someone asked today in response to my comment if I had released it, so I figured now would be a good time to go through it and clean it up, move the constants to an .env file, and create a README. This code is obviously tailored to my own requirements for my project, but if you know Python, it's extremely straightforward to customize it for your own logs (plus, some of the logs are generic, like systemd logs, and the output of netstat&#x2F;ss&#x2F;lsof, which it combines to get a table of open connections by process over time for each machine-- extremely useful for finding code that is leaking connections!). And I also included the actual sample log files from my project that correspond to the parsing functions in the code, so you can easily reason by analogy to adapt it to your own log files. As many people pointed out in responses to my comment, this is obviously not a real replacement for Splunk for enterprise users who are ingesting terabytes a day from thousands of machines and hundreds of sources. If it were, hopefully someone would be paying me $28 billion for it instead of me giving it away for free! But if you don't have a huge number of machines and really hate using Splunk while wasting thousands of dollars, this might be for you.",
+   "author": "eigenvalue",
+   "created_ts": 1695313604,
+   "score": 313,
+   "comments": 79,
+   "extra": {
+    "external": "https://github.com/Dicklesworthstone/automatic_log_collector_and_analyzer"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Tinystatus: A tiny status page generated by a Python script",
+   "url": "https://news.ycombinator.com/item?id=41452339",
+   "text": "",
+   "author": "harsxv",
+   "created_ts": 1725496825,
+   "score": 205,
+   "comments": 47,
+   "extra": {
+    "external": "https://github.com/harsxv/tinystatus"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "This file's a Win Executable, PDF, Java executable (or Python script), and HTML",
+   "url": "https://news.ycombinator.com/item?id=4326164",
+   "text": "",
+   "author": "Swizec",
+   "created_ts": 1343860788,
+   "score": 198,
+   "comments": 20,
+   "extra": {
+    "external": "http://code.google.com/p/corkami/downloads/detail?name=CorkaMIX.zip"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "I just want to run this one Python script",
+   "url": "https://news.ycombinator.com/item?id=29147087",
+   "text": "",
+   "author": "teddyh",
+   "created_ts": 1636359351,
+   "score": 145,
+   "comments": 113,
+   "extra": {
+    "external": "https://www.die-welt.net/2021/11/i-just-want-to-run-this-one-python-script/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "BeGoneAds \u2013 A Python script that blocks ads by installing common hosts files",
+   "url": "https://news.ycombinator.com/item?id=20147381",
+   "text": "",
+   "author": "anned20",
+   "created_ts": 1560179247,
+   "score": 129,
+   "comments": 92,
+   "extra": {
+    "external": "https://github.com/anned20/begoneads"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: I just want to run this one Python script",
+   "url": "https://news.ycombinator.com/item?id=29195397",
+   "text": "Great! Except that apparently, you can have neither of those packages installed.",
+   "author": "jfrunyon",
+   "created_ts": 1636680869,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: I just want to run this one Python script",
+   "url": "https://news.ycombinator.com/item?id=29178694",
+   "text": "If you\u2019re not using PyPi (think a corporate Nexus install or a private repo) then locking can be slow. But that\u2019s not necessarily Poetry\u2019s fault, it\u2019s that those private servers don\u2019t expose the complete pypi JSON api. Uhh, I\u2019m struggling to think of anything else. It makes requirements.txt based projects feel barbaric and that will make you feel bad working with them?",
+   "author": "orf",
+   "created_ts": 1636570189,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: I just want to run this one Python script",
+   "url": "https://news.ycombinator.com/item?id=29178303",
+   "text": "What are the drawbacks of Poetry?",
+   "author": "iamcreasy",
+   "created_ts": 1636568735,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: I just want to run this one Python script",
+   "url": "https://news.ycombinator.com/item?id=29174225",
+   "text": "No, I\u2019m pretty sure MS-DOS used \"rem\" (for \u201cremark\u201d) to do comments. Colons, \u201c:\u201d, in batch files were, IIRC, for  labels , i.e. targets for \u201cgoto\u201d statements.",
+   "author": "teddyh",
+   "created_ts": 1636549716,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Welcome to Python.org",
+   "url": "https://www.python.org/",
+   "text": "Python is a versatile and easy-to-learn language that lets you work quickly and integrate systems more effectively. Download Python, read the documentation, browse the jobs board, and join the community of Python programmers.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "How to Run Your Python Scripts and Code",
+   "url": "https://realpython.com/run-python-scripts/",
+   "text": "Learn how to run Python scripts from the command line, REPL, IDEs, and file managers on Windows, Linux, and macOS. Master all execution approaches.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "How to Run a Python Script - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/python/how-to-run-a-python-script/",
+   "text": "A Python script is a file containing Python code saved with the .py extension. It can be executed using the Python interpreter through the command line, interactive mode, text editors, or IDEs.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Download Python | Python.org",
+   "url": "https://www.python.org/downloads/",
+   "text": "The official home of the Python Programming Language",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Online Python - IDE, Editor, Compiler, Interpreter",
+   "url": "https://www.online-python.com/",
+   "text": "Online Python IDE Build, run, and share Python code online for free with the help of online-integrated python's development environment (IDE). It is one of the most efficient, dependable, and potent online compilers for the Python programming language. It is not necessary for you to bother about establishing a Python environment in your local.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Python Tutorial - W3Schools",
+   "url": "https://www.w3schools.com/python/",
+   "text": "Python is a popular programming language. Python can be used on a server to create web applications. Python is easy to learn - You will enjoy it!",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

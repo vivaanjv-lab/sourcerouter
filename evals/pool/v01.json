@@ -1,0 +1,224 @@
+{
+ "id": "v01",
+ "question": "which AI coding agent is best for autonomous multi-step work: Claude Code, Grok, or something else",
+ "captured_at": "2026-12-15T18:58:15Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {
+  "web": "no web results matched: asked 8 of 10 terms: 'AI coding agent autonomous multi-step Claude Code Grok' (6 came back, none mentioned the query)"
+ },
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "Built a Multi-Agent Editorial Team for Novel Writing with Claude Code ...",
+   "url": "https://www.reddit.com/r/ClaudeAI/comments/1pd7847/built_a_multiagent_editorial_team_for_novel/",
+   "text": "Final Solution: Claude Code Skills + Subagents Current architecture: 7 Reviewer Agents \u2192 Each provides feedback from a unique perspective 1 Revision Agent \u2192 Synthesizes reviews + references planning docs The revision agent offers three options: Apply all feedback Selective application Summary of reviewer consensus only Current Workflow 1.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "ClaudeAI",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Code Review system using Multi AI-Agent Orchestration in ...",
+   "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1ca6m0f/code_review_system_using_multi_aiagent/",
+   "text": "Code Review system using Multi AI-Agent Orchestration in Generative AI Resources And Tips r/learnmachinelearning \u2022 3 mo. ago",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "ChatGPTCoding",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "I created a working autonomous AI coding agent in 25 lines of code",
+   "url": "https://www.reddit.com/r/OpenAI/comments/164trmn/i_created_a_working_autonomous_ai_coding_agent_in/",
+   "text": "I made a very simple autonomous agent that uses OpenAI's APIs and executes commands on your machine. You can use it to: write code fix bugs process files and do all sorts of things on the command line It works but it's far from perfect. It's only 25 lines of code, so it's easy to see how it works and hack around with it. Have a play! I wrote it as an experiment, as part of putting this blog ...",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "OpenAI",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "How I code 10x faster with Claude : r/ChatGPTCoding",
+   "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1cw7te2/how_i_code_10x_faster_with_claude/",
+   "text": "I've tried many of these ai coding extensions for vsCode and the Cursor code editor and none of them have been very useful. I always go back to the separate chat interface ChatGPT/Claude have. Prompt engineering Vague instructions will product vague output from the llm.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "ChatGPTCoding",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "How to implement Claude based Agents ? : r/LangChain",
+   "url": "https://www.reddit.com/r/LangChain/comments/1bq1rgj/how_to_implement_claude_based_agents/",
+   "text": "However all my agents are created using the function create_openai_tools_agent (). Reading the documentation, it seems that the recommended Agent for Claude is the XML Agent. However this documentation is referring to Claude 2 instead of Claude 3. It's also assuming that the model is a LLM and not a Chatbot. That seems weird.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "LangChain",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "How I code 10x faster with Claude : r/ClaudeAI",
+   "url": "https://www.reddit.com/r/ClaudeAI/comments/1cw7h43/how_i_code_10x_faster_with_claude/",
+   "text": "I've tried many of these ai coding extensions for vsCode and the Cursor code editor and none of them have been very useful. I always go back to the separate chat interface ChatGPT/Claude have. Prompt engineering Vague instructions will product vague output from the llm.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "ClaudeAI",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "AI Agents That Execute Business Workflows (Claude Code for ERP)",
+   "url": "https://news.ycombinator.com/item?id=46955034",
+   "text": "TL;DR: Built an ERP where AI agents execute workflows like procurement and invoice processing. Uses Cases (workspaces) and Tasks (sessions) like Claude Code. Agent completes one task, automatically triggers the next. Mac app live, looking for early users. Mac App: https:&#x2F;&#x2F;apps.apple.com&#x2F;be&#x2F;app&#x2F;swiftly-ai-native-erp&#x2F;id6755155607?mt=12 TestFlight: https:&#x2F;&#x2F;testflight.apple.com&#x2F;join&#x2F;aYc16FmA THE PROBLEM After 8 years implementing ERPs across Europe, I kept seeing the same issue: ERP systems store data but can't execute processes. Employees still manually click through forms for invoicing, procurement, onboarding. WHAT WE BUILT AI agents that execute multi-step business workflows autonomously. Example: Vendor Procurement     Case: \"Source Steel Pipes - Q1 2026\"\n  \n  Task 1: Research Suppliers \u2192 finds 3 vendors\n  Task 2: Compare Pricing \u2192 creates comparison\n  Task 3: Negotiate \u2192 drafts proposal, waits for approval\n  Task 4: Create PO \u2192 auto-triggered after approval\n  \nEach task has specific instructions. Status changes trigger next tasks. You approve key decisions. Everything is auditable. HOW IT'S DIFFERENT Workflow engines (Zapier): Rigid rules that break\nRPA tools: Brittle scripts\nAI chatbots: Just answer questions Swiftly: End-to-end execution with approval gates WHAT'S INCLUDED Full ERP&#x2F;CRM underneath: AP&#x2F;AR, Projects, Time Tracking, Contracts, Inventory, Customer Management. The AI workflow layer sits on top. Tech: SwiftUI apps, Swift&#x2F;Vapor backend, PostgreSQL, Anthropic Claude. We are looking to expand to all 8 major AI providers:\nAnthropic, OpenAI, Google Gemini, Perplexity, xAI Grok, Cohere, Mistral, DeepSeek WHAT WE NEED We have our first paying customer. Looking for: - Early users willing to define 2-3 workflows with us\n- Feedback on the Case&#x2F;Task system\n- SMEs (1-10 employees) in service businesses 7-day free trial. \u20ac10&#x2F;seat&#x2F;month after. Links: Production: https:&#x2F;&#x2F;apps.apple.com&#x2F;be&#x2F;app&#x2F;swiftly-ai-native-erp&#x2F;id6755155607?mt=12 Beta: https:&#x2F;&#x2F;testflight.apple.com&#x2F;join&#x2F;aYc16FmA Question: What business workflow would you want an AI agent to execute end-to-end?",
+   "author": "mrswiftly",
+   "created_ts": 1770694539,
+   "score": 4,
+   "comments": 0,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Decispher \u2013 persistent engineering context and memory for coding agents",
+   "url": "https://news.ycombinator.com/item?id=49509142",
+   "text": "Hello HN, I'm Ali, building Decispher. The problem we're working on is that coding agents repeatedly rediscover context that already exists inside an engineering organization. A developer working on a feature can combine information from previous PRs, Jira tickets, Slack discussions, ownership boundaries, architectural decisions and their own experience. Coding agents usually start with a prompt and a repository, then spend tokens searching for that same context\u2014or miss it entirely. Decispher is a context and memory layer for engineering agents. It currently has three parts: 1) Context Engine Engineering context is usually fragmented across systems. Decispher connects records from engineering platforms and combines related fragments into context units that agents can retrieve for a task. For example, context around a component might include previous PRs, related issues, architectural decisions, ownership information and implementation history. We also built Branch Story, which records an AI coding session and turns its execution into a structured handoff on the PR: Prompt \u2192 plan \u2192 actions \u2192 result. 2) Memory Plane The Memory Plane stores persistent context at the user, team and project levels. This includes working preferences and engineering conventions. Teams can also create reusable memory sets for example frontend, payments-backend, or project-specific sets and inject the relevant memory based on the task. On LongMemEval, our current system reaches: a) 89% accuracy on the oracle split using GPT-4.1-mini as extractor and reader\nb) 81% on LongMemEval -S dataset (89% with frontier models)\nc) 38\u00d7 median token reduction I'm happy to share more details about how we measure retrieval quality and token reduction. 3) Worker Agent Decispher also has an autonomous worker agent that uses the Context Engine and Memory Plane while working on a task. It can take work from sources such as Jira and Slack, retrieve relevant context and ownership information, and ask the humans involved when the available context is insufficient instead of guessing. Those answers can then become available as context for future work. The Context Engine, Memory Plane and Worker Agent can be used independently. Setup npx decispher init This connects a repository and configures the agent integration. npx decispher link This links your decispher account to your repo. Decispher works with MCP compatible agents, with specific integrations for Claude, Codex, Grok Build and Cursor. We also have a VS Code&#x2F;OpenVSX extension for viewing context and writing handoffs. Notes: a) The Context Engine does not clone source code; it reads and writes through the GitHub API.\nb) The Worker Agent uses an isolated sandbox with no network route out except through an allowlisted proxy.\nc) Worker sandboxes are destroyed after a run.\nd) Raw messages and text are encrypted at rest and automatically purged. Sessions are currently purged 7 days after merge or 30 days after last activity, with configurable retention. We also have an MIT-licensed open-source project called Decision Guardian for surfacing ADR context on PRs. The Context Engine is available now. Memory and the Worker Agent are rolling out gradually. I'm especially interested in feedback and we are also looking for design partners. Happy to answer. Ali This is a follow-up to my previous Show HN post:  https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=48762112  The major additions since then are the Memory Plane, LongMemEval results, Worker Agent sandboxing and Branch Story for AI-generated work on PRs.",
+   "author": "iamalizaidi",
+   "created_ts": 1788180832,
+   "score": 5,
+   "comments": 0,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Backplane \u2013 An AI Development Environment for Hardware",
+   "url": "https://news.ycombinator.com/item?id=50528196",
+   "text": "We made Backplane to actually use Fable, Astra, etc. as real electrical engineers! It incorporates KiCad + your favorite harness (Claude Code, Codex, OpenCode, Grok) to accelerate hardware development. You can use it \"autonomously\" or work alongside the agent, making changes or comments to redirect the agent as it works. Also has some slick skills for schematic editing, BOM management. Hardware is in its \"tab to accept changes\"&#x2F;copilot era rather than its agentic era imo.",
+   "author": "i2cjak",
+   "created_ts": 1794897662,
+   "score": 5,
+   "comments": 1,
+   "extra": {
+    "external": "https://backplaneworks.com/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Usplus.ai \u2013 Build an AI-Native Company with Agents in your Org Chart",
+   "url": "https://news.ycombinator.com/item?id=47202102",
+   "text": "Hey HN,\nI'm the founder of usplus.ai (@UsplusAIdotcom), and I've been building this for a while now in San Diego.\nThe core idea: What if you could form a startup where AI agents aren't just tools\u2014they're actual team members from day one? usplus.ai lets you create a virtual \"Lab\" with an org chart that includes both humans and AI agents assigned to real roles (CEO&#x2F;Strategy Lead, Product Manager, CTO, CMO, Growth Hacker, Legal Advisor, etc.).\nKey features right now: Autonomous AI agents (powered by GPT-4o, Grok, Claude, Gemini, etc.) with 58 native skills (260+ actions) and access to 1,000+ SaaS tools via Composio (e.g., GitHub, Figma, HubSpot, Stripe, Gmail, Salesforce, Jira). No-code workflow automation: Describe multi-step processes in English \u2192 agents build loops, conditions, scheduling, and execute real work (content creation, market research, campaign analysis, code gen, etc.). Multi-Agent War Room: Agents collaborate in turn-taking sessions, recruit specialists dynamically, and handle complex tasks with approval gates.\nPre-built advisors (Idea Validator, Product Architect, etc.) that you can customize and @mention in chats&#x2F;projects. Full startup lifecycle support: From idea validation to MVP building, marketing, crowdfunding prep, and income generation.\nEarly access is invite-based\u2014invite 3 friends for a free year of premium. It's built on a similar premise to openClaw but extended for enterprise&#x2F;startup use, with focus on agentic autonomy (planning, acting, adapting) rather than just chat. I'd love feedback: Does assigning AI to org roles feel useful, or gimmicky?\nHow are you structuring AI agents in your own work&#x2F;startups?\nAny must-have skills&#x2F;tools missing?\nBugs, UX pain points, or wild ideas for workflows? Try it out (free tier available):  https:&#x2F;&#x2F;usplus.ai  Thanks for any thoughts, critiques, or war stories\u2014building this solo has been a ride, and HN feedback has shaped a lot already. Looking forward to your takes!",
+   "author": "usplusAI",
+   "created_ts": 1772324124,
+   "score": 2,
+   "comments": 1,
+   "extra": {
+    "external": "https://usplus.ai/"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Mkdnsite \u2013 Markdown-native web server for humans (HTML) and agents (md)",
+   "url": "https://news.ycombinator.com/item?id=47606946",
+   "text": "# What? Introducing mkdnsite (\"markdown site\") - an open source Markdown-native web server that serves HTML to humans and raw Markdown to agents. No build step required. Runs on Bun&#x2F;Node&#x2F;Deno, as an OS-specific standalone executable, or as a Docker container. Possibly the easiest way to go from Markdown files to functional website in the new agentic era. Features: - Runtime-only, zero build - Content negotiation means HTML for browsers and Markdown for agents - Supports GitHub-Flavored Markdown rendering - Mermaid diagrams, KaTeX math, embedded Chart.js charts, syntax highlighting all included - Full-text search for humans, MCP tools for agents - Customizable UI theming with auto-support for light&#x2F;dark modes - Pull Markdown files directly from a GitHub repo See official docs at  https:&#x2F;&#x2F;mkdn.site  # Why? Back in February, I saw Cloudflare's announcement of \"Markdown for Agents\" ( https:&#x2F;&#x2F;blog.cloudflare.com&#x2F;markdown-for-agents&#x2F; ). At the time, I thought \"so I'm writing my API docs or blog in Markdown and converting it to HTML for a website, only to have Cloudflare turn it back into Markdown for AI&#x2F;agent consumption\". This seemed odd to me. I'm a Node.js developer but had recently been building projects on Bun because of the \"batteries included\" features, like cross-compilation of standalone executables (similar to Go), that Node.js lacked natively (yes, I'm aware of Node SEA, but it's messy&#x2F;complicated and `bun build --compile` is not). Then, when I found `Bun.markdown`, something clicked for me - building a web server that converts Markdown to HTML at runtime should be super easy. And agents actually want Markdown, so why not combine the two ideas? Humans like writing Markdown (well, at least, I do) and agents like reading Markdown (less verbose, easier to grok, fewer tokens). Add to this the fact that we can now use AI to write software, and my side project was born. Is Markdown-to-HTML a new concept? Absolutely not. It's pretty old and well-established. But what I think is new is the ability to do everything at runtime (no build step required) and the built-in support for AI agents. mkdnsite has content negotiation, automated llms.txt, an MCP server, and support for agent headers. # How? I worked with Claude to refine the idea and come up with basic requirements&#x2F;specs and then had Claude build me a scaffolded project. I started the project on March 7. The following Friday, I configured my first set of OpenClaw agents on my personal machine and set them up to use Slack. From that point on, I spent most evenings and every weekend building mkdnsite and a hosted service (at  https:&#x2F;&#x2F;mkdn.io ) by logging ideas as issues in GitHub and talking with my \"team lead\" agent on Slack to pick up the work and implement features. mkdnsite v1.0.0 was released on March 16. The current version is v1.4.1 released March 28. Almost every line of code was written by AI, either via an autonomous OpenClaw agent or via individual Claude Code sessions. # So what? Just looking for some honest feedback. Is this useful? Is it dumb? Is there another tool that offers the same combination of features (I looked and couldn't find one)? I am not downplaying SSGs at all. I quite like Astro. And I love GitHub Pages. I just think there's room for an easier&#x2F;simpler solution. Please try it out and let me know what you think. Thanks.",
+   "author": "nexdrew",
+   "created_ts": 1775080052,
+   "score": 6,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/mkdnsite/mkdnsite"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: Is anyone running multi/always-on agents that don't cost a fortune?",
+   "url": "https://news.ycombinator.com/item?id=50391647",
+   "text": "Yesterday a few interesting links appeared on hacker news about always-on [1] and multi-agent setups [2]. Some of those points resonate with what we're experiencing with our current approach of running agents and sub-agents locally. - We are delegating complex and long running tasks to agents more and more. Being able to run those overnight seems like a logical next step in efficiency, because at the moment we are stopping the local agents every evening and restarting them in the morning. - A setup with decentralized multi-agent system with shared context is 5.5x faster than Claude code + native subagents. It takes 29.3 minutes (2% of agent time waiting) versus 162.7 minutes (44% of agent time waiting). [3] This aligns with our feeling that locally running agents are often \"doing nothing\" while waiting on test results, each other, and so on - The possibility to monitor \"input channels\" (e.g. chat channels, e-mail inboxes...) and have agents act autonomously on those seems like something that could help us out as well. This all sounds amazing, but we're unsure how others are currently doing this and what those cost. We currently mainly power our needs via subscription-based contracts (e.g. claude (code) pro&#x2F;max, chatgpt plus&#x2F;pro ...) - Is anyone running such multi-agent or always-on agent systems? - Do you host it yourself, or do you use existings solutions like grok bots or claude remote control sessions or claude routines? - Can you make this work with subscriptions, or do you use API pricing, or even self-hosted LLMs? How do the costs compare with running local agents? - How are the results? Is it an improvement? [1] Stanford CS146S: How always-on agents work Lecture: https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=L1OBRtfPS34 Slides: https:&#x2F;&#x2F;drive.google.com&#x2F;file&#x2F;d&#x2F;1b8WiBk_lcB3ue-jZMLijSUMLj6SDiF6Z&#x2F;view [2] CMU 11-768 AI Agents: https:&#x2F;&#x2F;www.cmu-agents.com&#x2F;#&#x2F;schedule [3] Decentralized Multi-Agent Systems with Shared Context (figure 3, page 3): https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2606.10662",
+   "author": "abejora",
+   "created_ts": 1793968814,
+   "score": 6,
+   "comments": 6,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: Is anyone running multi/always-on agents that don't cost a fortune?",
+   "url": "https://news.ycombinator.com/item?id=50515266",
+   "text": "I tried Claude routines, but you have to write everything in a textarea, and there's no remote access. I built my own routines \"on steroids\"  https:&#x2F;&#x2F;github.com&#x2F;Danilqa&#x2F;kombinat . (It works with my subscription plan, obviously :D) Everything is described in markdowns, and they run from your git repo. I basically use remote access to create new routines from my mobile phone, and they're pulled automatically. It works with Claude and Codex, has dashboard, webhooks etc. I run them on my Mac, always connected to a charger in my bedroom.",
+   "author": "dsitdikov",
+   "created_ts": 1794817094,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: Is anyone running multi/always-on agents that don't cost a fortune?",
+   "url": "https://news.ycombinator.com/item?id=50409997",
+   "text": "I run about 45 scheduled agents for marketing and engineering across multiple products. Most of them are not always-on, they are scheduled jobs. Some run mornings,some hourly. That covers most of what I wanted from always on and many of them have some type of event listener that can trigger a run as needed (like background research on a client signup). The part that took the work was shared state. We used GPTree for the knowledge engine. Every routine reads and writes from the same knowledge and anything public or high risk gets an approval card to continue.",
+   "author": "naw103",
+   "created_ts": 1794105710,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: Is anyone running multi/always-on agents that don't cost a fortune?",
+   "url": "https://news.ycombinator.com/item?id=50408637",
+   "text": "Try  https:&#x2F;&#x2F;opencheese.dev  I'm using it for couple of months and it's very positive experience.  Cheap claude, codex, gemini, deepseek and uncensored models. They also have some free models. I use deepseek agents and minimax 3.1 flash a lot here.",
+   "author": "morisblake",
+   "created_ts": 1794090406,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Ask HN: Is anyone running multi/always-on agents that don't cost a fortune?",
+   "url": "https://news.ycombinator.com/item?id=50392974",
+   "text": "agent-swarm.dev is open source&#x2F;MIT exactly meant for these scenarios. Particularly interesting for you, our lasts posts on how we handle to have efficient dreaming focused on reducing costs. tl;dr: there's a self-driven process generating more effective and efficient prompts, code, and potentially select systemone models to tackle the cost problems. We have companies using the system that we understand have stayed 'flat' in token consumption but with increasing workloads (ie. more workflows running). Hope it helps!",
+   "author": "harlequinetcie",
+   "created_ts": 1793976518,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

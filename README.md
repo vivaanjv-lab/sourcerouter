@@ -516,6 +516,8 @@ tomorrow; re-capture and re-label rather than trusting an old pool.
 phrase that was checked and how. They are open to disagreement, and two questions are deliberately
 absent: q19 and q20 are unanswerable by design, and q06 was left out because no page in its pool states
 a Python answer.
+- The on-topic labels for the three vague questions are a judgment too, and a coarse one: a page about
+Python performance that does not happen to fix this person's script still counts as on topic.
 - It cannot credit a better answer that no source returned, and it does not grade the written answer
 that a calling model produces from the evidence. Those are different instruments.
 

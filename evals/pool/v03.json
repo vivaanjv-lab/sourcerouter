@@ -1,0 +1,275 @@
+{
+ "id": "v03",
+ "question": "should I rewrite my side project in Rust",
+ "captured_at": "2026-12-15T18:58:24Z",
+ "question_type": "opinion",
+ "routing": [
+  "reddit",
+  "hn",
+  "web"
+ ],
+ "fallback": [],
+ "skipped": {},
+ "errors": {},
+ "items": [
+  {
+   "source": "reddit",
+   "title": "Awesome Rewrite It In Rust - A curated list of replacements ...",
+   "url": "https://www.reddit.com/r/rust/comments/nm96n1/awesome_rewrite_it_in_rust_a_curated_list_of/",
+   "text": "New software in Rust, even when they replace older ones, are almost never just rewrites. Creative developers aren't interested in rewriting working programs just for the sake of winning a few % in perfs, they have a different approach in usage too.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Codebase that works fine, but I want to rewrite it now : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/18i4iza/codebase_that_works_fine_but_i_want_to_rewrite_it/",
+   "text": "However, a while after that, I had got into Rust and after using Rust for a few side projects here and there, I went to update the API as some bugs had shown up and found myself wanting to scrap it and rewrite the entire thing in Rust because I started to prefer Rust over Go.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "What would you rewrite in Rust? : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/11051xl/what_would_you_rewrite_in_rust/",
+   "text": "The existing code suffers problems and could benefit from a rewrite in any language. The risks of a rewrite (such as comparability breaking Bugs or conceptual security issues) are less then the risks of the status quo. There is a sufficiently large group of people with both domain and rust knowledge to maintain the rewrite long term.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Looking for a Rust side project : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/17b51d3/looking_for_a_rust_side_project/",
+   "text": "Looking for a Rust side project Hi Rustaceans I'm a veteran developer (C, then C++, then Java) looking to do something useful in Rust (Open Source, obviously), as a side project (not looking for a job).",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "What are you rewriting in rust? : r/rust",
+   "url": "https://www.reddit.com/r/rust/comments/14vp1vz/what_are_you_rewriting_in_rust/",
+   "text": "I got loads of free time, i like rust. And I thought, let's rewrite something in rust as a hobby. I can't be the only one? What are you rewriting in rust? Id like some ideas. What u wish had written in rust?",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "rust",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "reddit",
+   "title": "Rewrite everything in rust : r/programming",
+   "url": "https://www.reddit.com/r/programming/comments/62a23r/rewrite_everything_in_rust/",
+   "text": "Rewriting a project in any language is a bad idea. If we're assuming the context is to replace the primary/production copy, then I might be inclined to agree. But if the goal is more... for learning, like a side project, then I would completely encourage the rewriting of everything in the language of your choice.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {
+    "subreddit": "programming",
+    "via": "web-search snippet (no votes/comments available)"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Han \u2013 A Korean programming language written in Rust",
+   "url": "https://news.ycombinator.com/item?id=47381382",
+   "text": "A few weeks ago I saw a post about someone converting an entire C++ codebase to Rust using AI in under two weeks. That inspired me \u2014 if AI can rewrite a whole language stack that fast, I wanted to try building a programming language from scratch with AI assistance. I've also been noticing growing global interest in Korean language and culture, and I wondered: what would a programming language look like if every keyword was in Hangul (the Korean writing system)? Han is the result. It's a statically-typed language written in Rust with a full compiler pipeline (lexer \u2192 parser \u2192 AST \u2192 interpreter + LLVM IR codegen). It supports arrays, structs with impl blocks, closures, pattern matching, try&#x2F;catch, file I&#x2F;O, module imports, a REPL, and a basic LSP server. This is a side project, not a \"you should use this instead of Python\" pitch. \nFeedback on language design, compiler architecture, or the Korean keyword choices is very welcome.  https:&#x2F;&#x2F;github.com&#x2F;xodn348&#x2F;han ",
+   "author": "xodn348",
+   "created_ts": 1773523653,
+   "score": 208,
+   "comments": 116,
+   "extra": {
+    "external": "https://github.com/xodn348/han"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Slate, a C to Rust Transpiler for multiple targets",
+   "url": "https://news.ycombinator.com/item?id=50655536",
+   "text": "Hey HN, For the past half year I've been working on Slate, my C to Rust transpiler. Slate parses C code as gcc&#x2F;clang&#x2F;msvc would, and then translates code to rust. The best supported \"flavor\" as I call them is clang, with clang flavor I've been able to translate the Linux kernel (built for x86_64 defconfig) and booted the built vmlinux to a busybox shell. Code is here:  https:&#x2F;&#x2F;github.com&#x2F;takashiidobe&#x2F;slate-linux . Same for projects like Cpython:  https:&#x2F;&#x2F;github.com&#x2F;takashiidobe&#x2F;slate-python , and SQLite:  https:&#x2F;&#x2F;github.com&#x2F;takashiidobe&#x2F;slate-sqlite . For an example of a multi-target build, I translated zlib to all targets slate supports with 9 features:  https:&#x2F;&#x2F;github.com&#x2F;takashiidobe&#x2F;slate-zlib . Since the entire stack is written in Rust, I compiled to wasm and have a fully client side compiler-explorer esque demo as well:  https:&#x2F;&#x2F;slate.takashiidobe.com&#x2F; . I wanted slate to be easy to use, and also emit code that a dev would want to maintain. It's one binary (cargo +nightly install slate-c2rust --locked), and comes with a subcommand to set up sysroots (for cross-target builds). Instead of supporting only the clang ecosystem (as many existing transpilers do), I wrote my own C parser stack so I can emulate the three major C compilers for multiple targets, and do things like keep comments, do rewrites based on where functions&#x2F;macros&#x2F;definitions come from with header tracking, and also handle flags differently based on compiler. There are currently a couple dozen rewrites, like removing muts, lifting pointers to higher level types, solving gotos, improving inline asm, etc, Slate aims to support all of modern C, including compiler extensions, like all builtins, intrinsics, inline asm for the three major compilers, and flags. Target support (for now) for x86_64, aarch64, i686, arm32, on linux, windows, mac. Of course this is a gargantuan task but I'm chipping away little by little. Regressions and testing are a big deal for me trying to scale up the project. I have thousands of tests that run per commit, and do oracle and snapshot testing (with filecheck), so every rust binary translated has to have the same exit code as the oracle (C translated by clang, gcc, msvc w&#x2F; wine). That gives me confidence that I'm neither worsening codegen nor breaking any past code as I add new functionality. At this point I have over a million lines of tests, and I'm trying to catch more cases day by day. Hope you try it out!",
+   "author": "idobe",
+   "created_ts": 1795702540,
+   "score": 3,
+   "comments": 0,
+   "extra": {
+    "external": "https://github.com/takashiidobe/slate"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Snaketron \u2013 Competitive multiplayer Snake. Back after 14 years",
+   "url": "https://news.ycombinator.com/item?id=49499499",
+   "text": "Hi HN, I just completed a rewrite of Snaketron, a competitive multiplayer Snake game. (Yes, yes, in Rust) A quick funny story about this game's history: Back in 2012 I had (poorly) implemented the first version of Snaketron. The issue with it was that I was keeping game state on the client, and while I did realize that it was insecure, I also had no idea what to do about it without increasing latency to unplayable levels. I was still in school, never worked on games, and haven't even heard of the term \"netcode\" before. The excitement of releasing my first pet project got the better of me, and I placed this security concern in the \"theoretical issues\" bucket, and shipped it. No one would even notice, and if they did, they wouldn't take the time to break into my little Snake game project, right? WRONG! Hacker News absolutely lived up to its name. While I was busy with my first experience of handling a traffic surge, scaling up my database and fixing bugs, several players found the security holes and were beginning their Snake rampage. Reports were coming in of unkillable snakes so I decided to start up a game to see if I could catch it. I loaded a 1v1 and my opponent was ... space invaders. My snake was a snake. Their \"snake\" was a rendering of the game Space Invaders. Needless to say they were also moving around and were invincible. I really wish I had taken a video of that, but I was floored that HN not just played, but hacked, my project is such an epic way. I always wanted to rebuild it properly, so here's V2! The architecture and motivations are quite different this time around. First, the state is server authoritative and lag is compensated for by client-state prediction. The game engine is written in Rust and compiled to WASM for the client side library. To minimize the ops burden, I also imposed a strict resiliency requirement on this project: it must be auto-scalable. So a node can join the cluster and live games will rebalance to it without disrupting gameplay. I also tried to make the new Snaketron a little more fun. The core mechanic is still, like classic Snake, collecting food without crashing. But now team matches have an objective to make competitive games more structured. There's also a Bronze to Grand Master ranking sub system (if enough people play, calibrating this will be interesting) and some fun features like boosting, combos, skins, and Play Of The Game detection. On Rust: One of my original goals for doing this in Rust was so that I could learn the language. That didn't work out as well as I thought it would. Usually I learn by building stuff, but AI got so good that I stopped writing code by hand and preferred to spend my nights & weekends working on what was more intereting to me than borrow checking errors: game design and the high availability stuff. On AI: Who knows if this would have gotten done without AI. Probably not, what with my day job and other things going on in life. It's 200k LOC (most of that is tests don't worry) but still. Anyway, here are the project links. Thank you for reading, I hope you enjoy the game and any feedback is very much appreciated! [0]  https:&#x2F;&#x2F;snaketron.io  [1]  https:&#x2F;&#x2F;github.com&#x2F;lopatin&#x2F;snaketron  [2]  https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=4028597  (original post from 2012)",
+   "author": "lopatin",
+   "created_ts": 1788103432,
+   "score": 5,
+   "comments": 1,
+   "extra": {
+    "external": "https://snaketron.io"
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: I'm sick and tired of being employed as SWE. What do I do?",
+   "url": "https://news.ycombinator.com/item?id=40274409",
+   "text": "Throwaway for obvious reasons. I've been in tech for over a decade now. Worked in all kinds of companies: big, small, startups. Been a software engineer my entire career (or better say: web developer). I'm in my thirties, and I can't live with the realization that I'd have to do it for another 30 years. It makes me wanna disappear. Let me explain. I'm tired of the meaningless rituals of a the corporate world. I hate working with other developers for various reasons: some have their own motives, some just rewrite stuff over and over. I came to realization that programming is a solo job and teams don't work well for that. And most of all, I hate salaried job. I hate knowing that I'll keep making the same constant pay for the rest of my career while being chained to a 9 to 5. The world has much more to offer than this. I dread every working day. I do minimum to get by and not sabotage myself. The rest I spend watching YT or whatever. I really want to break into entrepreneurship and work on my own software as I DO LOVE programming. I just hate doing it as employee. I know it sounds like whining, but I really hate being constrained to agreed upon working schedule, while knowing that there is a different way. I don't care working hard or long hours, but I want to do it on my terms and not by being a meaningless cog in a rusty machine. I try to dedicate most of my free time to work on my things, but some days are though. Some days, my day job kills me mentally that I'm unable to focus and concentrate on my side projects. And sometimes I'm loosing faith. I've been doing to for more than a decade now, both full time job and building side projects, but I never came to actually building something that would allow me to make a living. Maybe I suck at entrepreneurship as well. Before you award me the depression title, I'm not depressed. I eat well, I socialize, go to the gym, talk to people. I'm in a good shape, and I enjoy life. I'm in a relationship. But I dread the 9-5, and sometimes the rest of the day as well, since 9-5 sucks the life out of me. And the biggest fear? That I've recently realized that nothing is going to change. And I no longer can live with the though that I have (best case) three more decades like this. It's equivalent of being dead 5 out of the 7 days a week for me. I can't do it anymore. I think that some people are not built for such environment. And I don't want to judge those who enjoy it, but I don't. I know that I've meant to do something else, and I know that there is a different way to make a living as programmer rather than commuting to a pointless office and spending 8 pointless hours rewriting the same API over and over again, while having meetings about meetings about designs of why this API is bad as if we are doing rocket science rather then fetching a stupid set of rows from the database. Help me. Please?",
+   "author": "throwaway_32u10",
+   "created_ts": 1715002065,
+   "score": 4,
+   "comments": 2,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Show HN: Dedalus Machines \u2013 Putting the E back in EC2",
+   "url": "https://news.ycombinator.com/item?id=50905886",
+   "text": "When I was young and na\u00efve, I was in love with AWS Lambda. Only billed when it's used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things. No root access? Fine, I'll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can't even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There's gotta be an easier way... So I went back to EC2. A real computer, finally. But it's a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum. Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn't. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go. And the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what's actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can't be Multi-AZ, which launched the same day. WTF!? So I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it's not usable until TWO FUCKING MINUTES after I make the API call. Dozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry. What I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is. When I'm not using it, it should cost nothing. When I'm using it, especially for non-sissy workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that's still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification. We're in the cloud for cryin' out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic. Surprisingly, this primitive I wanted didn't exist. So I built it. I'm calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it's a real VM with its own kernel, root, Docker and &#x2F;dev&#x2F;kvm, so yes, DMs inside your DM. How it works is in the first comment. I got 99 problems, but the E ain't one. Now my only problem is agents sliding into my DMs. Take one for a spin at  https:&#x2F;&#x2F;dedaluslabs.ai . Let me know what you think!",
+   "author": "windsor",
+   "created_ts": 1797347439,
+   "score": 3,
+   "comments": 3,
+   "extra": {
+    "external": null
+   }
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Han \u2013 A Korean programming language written in Rust",
+   "url": "https://news.ycombinator.com/item?id=47444437",
+   "text": "rust syntax hurts my eyes ;(",
+   "author": "at-290690",
+   "created_ts": 1773947798,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Han \u2013 A Korean programming language written in Rust",
+   "url": "https://news.ycombinator.com/item?id=47411429",
+   "text": "Guys it\u2019s time I learn Korean it\u2019s been a long journey with you all.",
+   "author": "66yatman",
+   "created_ts": 1773748496,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Han \u2013 A Korean programming language written in Rust",
+   "url": "https://news.ycombinator.com/item?id=47407355",
+   "text": "That's why I wrote 'many other constructions' not 'many languages'.",
+   "author": "anigbrowl",
+   "created_ts": 1773709881,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "hn",
+   "title": "Comment on: Show HN: Han \u2013 A Korean programming language written in Rust",
+   "url": "https://news.ycombinator.com/item?id=47399989",
+   "text": "You\u2019ve perfectly described inertia",
+   "author": "AndrewKemendo",
+   "created_ts": 1773673477,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "GitHub - erkamyaman/rust-anything: Rewrite your app in Rust, piece by ...",
+   "url": "https://github.com/erkamyaman/rust-anything",
+   "text": "Everything rust-anything generates lives in <repo>/rust/; enable edits the original's files with one removable block, and setup writes your agents' config. Report or migrate, you pick. analyze and profile only report: a ranked plan of what to port, and what is hot under a real workload.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "GitHub - casey/awesome-rewrite-it-in-rust: A curated list of ...",
+   "url": "https://github.com/casey/awesome-rewrite-it-in-rust",
+   "text": "Awesome Rewrite It In Rust (RIIR) A curated list of replacements for existing software written in Rust. If you want to contribute, please read CONTRIBUTING.md.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Making the internet faster: Shopify's 90-day Storefront Renderer ...",
+   "url": "https://shopify.engineering/rust",
+   "text": "Making the internet faster: Shopify's 90-day Storefront Renderer rewrite in Rust How we took a fleet of AI agents from 20 passing specs to 80 billion requests a day.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Rewrite your whole app in Rust, piece by piece \u00b7 Rust Anything",
+   "url": "https://rustanything.ai/",
+   "text": "Migrate your app to Rust piece by piece, checked against the original at every step. CLIs, servers and libraries in TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, PowerShell, C# and Swift.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Awesome Rewrite It In Rust - A curated list of replacements ... - Reddit",
+   "url": "https://www.reddit.com/r/rust/comments/nm96n1/awesome_rewrite_it_in_rust_a_curated_list_of/",
+   "text": "New software in Rust, even when they replace older ones, are almost never just rewrites. Creative developers aren't interested in rewriting working programs just for the sake of winning a few % in perfs, they have a different approach in usage too.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  },
+  {
+   "source": "web",
+   "title": "Lessons learned from a successful Rust rewrite",
+   "url": "https://gaultier.github.io/blog/lessons_learned_from_a_successful_rust_rewrite.html",
+   "text": "Did Rust hold its promises? I am still chasing Undefined Behavior Doing an incremental rewrite from C/C++ to Rust, we had to use a lot of raw pointers and unsafe {} blocks. And even when segregating these to the entry point of the library, they proved to be a big pain in the neck.",
+   "author": "",
+   "created_ts": null,
+   "score": 0,
+   "comments": 0,
+   "extra": {}
+  }
+ ]
+}

@@ -1,8 +1,17 @@
 {
  "summary": {
   "cases": 17,
+  "vague_cases": 3,
   "in_pool": 11,
   "pool_rate": 0.647,
+  "precision_at_5": 0.267,
+  "precision_cases": 3,
+  "on_topic_pool": 6,
+  "on_topic_shown": 4,
+  "capped_items": 2,
+  "shown_items": 100,
+  "capped_share": 0.02,
+  "cases_half_capped": 0,
   "hit_at_1": 5,
   "hit_at_3": 9,
   "hit_at_5": 9,
@@ -14,11 +23,17 @@
  },
  "pool": "/tmp/sr/evals/pool",
  "missing_pools": [],
- "ran_at": "2026-12-15T18:57:49Z",
+ "ran_at": "2026-12-15T19:00:24Z",
  "rows": [
   {
    "id": "q01",
    "question": "docker permission denied while trying to connect to the docker daemon socket",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 14,
    "pool_rank": 9,
@@ -71,6 +86,12 @@
   {
    "id": "q02",
    "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": false,
    "pool_size": 22,
    "pool_rank": 0,
@@ -123,6 +144,12 @@
   {
    "id": "q03",
    "question": "Is uv actually faster than pip for installing Python packages?",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 22,
    "pool_rank": 18,
@@ -175,6 +202,12 @@
   {
    "id": "q04",
    "question": "pandas SettingWithCopyWarning how do I fix it",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 19,
    "pool_rank": 11,
@@ -227,6 +260,12 @@
   {
    "id": "q05",
    "question": "ModuleNotFoundError No module named torch after pip install",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 12,
    "pool_rank": 7,
@@ -279,6 +318,12 @@
   {
    "id": "q07",
    "question": "how to reduce Docker image size for Python apps",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 16,
    "pool_rank": 9,
@@ -331,6 +376,12 @@
   {
    "id": "q08",
    "question": "SQLite vs Postgres for a small side project",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 14,
    "pool_rank": 10,
@@ -383,6 +434,12 @@
   {
    "id": "q09",
    "question": "rust vs go for backend services",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": false,
    "pool_size": 22,
    "pool_rank": 0,
@@ -435,6 +492,12 @@
   {
    "id": "q10",
    "question": "Next.js app router vs pages router",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 19,
    "pool_rank": 15,
@@ -487,6 +550,12 @@
   {
    "id": "q11",
    "question": "how to test async code with pytest",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 25,
    "pool_rank": 1,
@@ -539,6 +608,12 @@
   {
    "id": "q12",
    "question": "FastAPI background tasks vs Celery for background jobs",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 20,
    "pool_rank": 16,
@@ -591,6 +666,12 @@
   {
    "id": "q13",
    "question": "eslint flat config error on upgrade",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": false,
    "pool_size": 17,
    "pool_rank": 0,
@@ -643,6 +724,12 @@
   {
    "id": "q14",
    "question": "postgres query not using the index",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 22,
    "pool_rank": 12,
@@ -695,6 +782,12 @@
   {
    "id": "q15",
    "question": "git rebase vs merge",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": true,
    "pool_size": 18,
    "pool_rank": 3,
@@ -747,6 +840,12 @@
   {
    "id": "q16",
    "question": "kubernetes pod CrashLoopBackOff how to debug",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": false,
    "pool_size": 23,
    "pool_rank": 0,
@@ -799,6 +898,12 @@
   {
    "id": "q17",
    "question": "how do I use the use hook in React 19",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": false,
    "pool_size": 16,
    "pool_rank": 0,
@@ -851,6 +956,12 @@
   {
    "id": "q18",
    "question": "how do I use the new REPL in Python 3.13",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
    "in_pool": false,
    "pool_size": 11,
    "pool_rank": 0,
@@ -899,6 +1010,180 @@
     }
    ],
    "dropped": 4
+  },
+  {
+   "id": "v01",
+   "question": "which AI coding agent is best for autonomous multi-step work: Claude Code, Grok, or something else",
+   "graded": false,
+   "on_topic_pool": 3,
+   "on_topic_shown": 3,
+   "precision": 0.6,
+   "capped": 2,
+   "capped_share": 0.4,
+   "in_pool": false,
+   "pool_size": 16,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "hn",
+     "title": "AI Agents That Execute Business Workflows (Claude Code for ERP)",
+     "url": "https://news.ycombinator.com/item?id=46955034",
+     "trust": 0.434,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "hn",
+     "title": "Show HN: Decispher \u2013 persistent engineering context and memory for coding agents",
+     "url": "https://news.ycombinator.com/item?id=49509142",
+     "trust": 0.416,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "hn",
+     "title": "Show HN: Usplus.ai \u2013 Build an AI-Native Company with Agents in your Org Chart",
+     "url": "https://news.ycombinator.com/item?id=47202102",
+     "trust": 0.328,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "reddit",
+     "title": "Built a Multi-Agent Editorial Team for Novel Writing with Claude Code ...",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1pd7847/built_a_multiagent_editorial_team_for_novel/",
+     "trust": 0.3,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "reddit",
+     "title": "Code Review system using Multi AI-Agent Orchestration in ...",
+     "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1ca6m0f/code_review_system_using_multi_aiagent/",
+     "trust": 0.3,
+     "gold": false
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "v02",
+   "question": "what is the best way to make my python script faster",
+   "graded": false,
+   "on_topic_pool": 0,
+   "on_topic_shown": 0,
+   "precision": 0.0,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 22,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "hn",
+     "title": "Tinystatus: A tiny status page generated by a Python script",
+     "url": "https://news.ycombinator.com/item?id=41452339",
+     "trust": 0.699,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "hn",
+     "title": "Streamlit: Turn a Python script into an interactive data analysis tool",
+     "url": "https://news.ycombinator.com/item?id=21158487",
+     "trust": 0.64,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "hn",
+     "title": "Show HN: My Single-File Python Script I Used to Replace Splunk in My Startup",
+     "url": "https://news.ycombinator.com/item?id=37600019",
+     "trust": 0.63,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "reddit",
+     "title": "What was your most fun/clever personal script? : r/Python",
+     "url": "https://www.reddit.com/r/Python/comments/zxebe2/what_was_your_most_funclever_personal_script/",
+     "trust": 0.5,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "web",
+     "title": "How to Run a Python Script - GeeksforGeeks",
+     "url": "https://www.geeksforgeeks.org/python/how-to-run-a-python-script/",
+     "trust": 0.5,
+     "gold": false
+    }
+   ],
+   "dropped": 8
+  },
+  {
+   "id": "v03",
+   "question": "should I rewrite my side project in Rust",
+   "graded": false,
+   "on_topic_pool": 3,
+   "on_topic_shown": 1,
+   "precision": 0.2,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 21,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "hn",
+     "title": "Show HN: Han \u2013 A Korean programming language written in Rust",
+     "url": "https://news.ycombinator.com/item?id=47381382",
+     "trust": 0.538,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "hn",
+     "title": "Show HN: Snaketron \u2013 Competitive multiplayer Snake. Back after 14 years",
+     "url": "https://news.ycombinator.com/item?id=49499499",
+     "trust": 0.507,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "reddit",
+     "title": "Rewrite everything in rust : r/programming",
+     "url": "https://www.reddit.com/r/programming/comments/62a23r/rewrite_everything_in_rust/",
+     "trust": 0.448,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "reddit",
+     "title": "Looking for a Rust side project : r/rust",
+     "url": "https://www.reddit.com/r/rust/comments/17b51d3/looking_for_a_rust_side_project/",
+     "trust": 0.427,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "hn",
+     "title": "Show HN: Slate, a C to Rust Transpiler for multiple targets",
+     "url": "https://news.ycombinator.com/item?id=50655536",
+     "trust": 0.411,
+     "gold": false
+    }
+   ],
+   "dropped": 0
   }
  ]
 }

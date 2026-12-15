@@ -112,8 +112,15 @@ def grade_case(engine, case: dict, pool: dict, top: int = TOP) -> dict:
     ideal = sorted((g["grade"] for g in case["gold"]), reverse=True)[:top]
     idcg = sum(g / math.log2(n + 1) for n, g in enumerate(ideal, 1))
     best = min(shown_rank.values()) if shown_rank else 0
+    capped = sum(1 for it in shown if any("capped" in n for n in it.trust_notes))
+    on_topic = {url_key(u) for u in case.get("on_topic") or []}
+    has_topic = "on_topic" in case and case["on_topic"] is not None
+    on_topic_shown = sum(1 for it in shown if url_key(it.url) in on_topic) if has_topic else None
     return {
-        "id": case["id"], "question": case["question"],
+        "id": case["id"], "question": case["question"], "graded": bool(case["gold"]),
+        "on_topic_pool": len(on_topic), "on_topic_shown": on_topic_shown,
+        "precision": (round(on_topic_shown / len(shown), 2) if (has_topic and shown) else None),
+        "capped": capped, "capped_share": round(capped / len(shown), 2) if shown else 0.0,
         "in_pool": bool(pool_rank), "pool_size": len(items),
         "pool_rank": min(pool_rank.values()) if pool_rank else 0,
         "shown_rank": best, "ndcg": round(dcg / idcg, 3) if idcg else 0.0,
@@ -124,13 +131,31 @@ def grade_case(engine, case: dict, pool: dict, top: int = TOP) -> dict:
 
 
 def summarise(rows: list, top: int = TOP) -> dict:
-    n = len(rows)
-    with_gold = [r for r in rows if r["in_pool"]]
-    hits = {k: sum(1 for r in rows if 0 < r["shown_rank"] <= k) for k in (1, 3, top)}
+    """Accuracy over the cases with a labelled answer, and the noise floor over every case.
+
+    The two answer different questions. Accuracy needs a page a person can name. The noise floor does
+    not, so a vague question with no answer page can still be measured: it counts how much of the shown
+    list the tool itself has already flagged as covering too little of the question to be evidence. A
+    list made of those is the failure a reader sees, whatever the right answer would have been."""
+    graded = [r for r in rows if r.get("graded", True)]
+    n = len(graded)
+    with_gold = [r for r in graded if r["in_pool"]]
+    hits = {k: sum(1 for r in graded if 0 < r["shown_rank"] <= k) for k in (1, 3, top)}
     mrr = (sum(1.0 / r["shown_rank"] for r in with_gold if r["shown_rank"]) / len(with_gold)) if with_gold else 0.0
     ndcg = (sum(r["ndcg"] for r in with_gold) / len(with_gold)) if with_gold else 0.0
+    capped = sum(r.get("capped", 0) for r in rows)
+    items = sum(len(r.get("shown") or []) for r in rows)
+    topic_rows = [r for r in rows if r.get("precision") is not None]
+    precision = (round(sum(r["precision"] for r in topic_rows) / len(topic_rows), 3) if topic_rows else None)
     return {
-        "cases": n, "in_pool": len(with_gold), "pool_rate": round(len(with_gold) / n, 3) if n else 0.0,
+        "cases": n, "vague_cases": len(rows) - n, "in_pool": len(with_gold),
+        "pool_rate": round(len(with_gold) / n, 3) if n else 0.0,
+        "precision_at_5": precision, "precision_cases": len(topic_rows),
+        "on_topic_pool": sum(r.get("on_topic_pool", 0) for r in topic_rows),
+        "on_topic_shown": sum(r.get("on_topic_shown") or 0 for r in topic_rows),
+        "capped_items": capped, "shown_items": items,
+        "capped_share": round(capped / items, 3) if items else 0.0,
+        "cases_half_capped": sum(1 for r in rows if r.get("capped_share", 0) >= 0.5),
         "hit_at_1": hits[1], "hit_at_3": hits[3], "hit_at_5": hits[top],
         "hit_at_1_rate": round(hits[1] / n, 3) if n else 0.0,
         "hit_at_3_rate": round(hits[3] / n, 3) if n else 0.0,
@@ -169,33 +194,46 @@ def main(argv=None) -> int:
     (out / f"{args.tag}.json").write_text(json.dumps(payload, indent=1))
 
     L = [f"# relevance: {args.tag}", "",
-         f"Frozen pool: `{pool_dir}`. {summary['cases']} graded questions, the page that answers each one "
-         f"labelled by hand in `evals/relevance.jsonl`.", "",
+         f"Frozen pool: `{pool_dir}`. {summary['cases']} questions with the page that answers each one "
+         f"labelled by hand in `evals/relevance.jsonl`, and {summary['vague_cases']} vague ones with no such "
+         f"page, graded on noise only.", "",
          "| measure | result | what it grades |", "|---|---|---|",
          f"| answer in the pool | {summary['in_pool']}/{summary['cases']} ({summary['pool_rate']:.0%}) | the readers and the query they were sent |",
          f"| answer in the shown top 1 | {summary['hit_at_1']}/{summary['cases']} | the ranker |",
          f"| answer in the shown top 3 | {summary['hit_at_3']}/{summary['cases']} | the ranker |",
          f"| answer in the shown top {args.top} | {summary['hit_at_5']}/{summary['cases']} | the ranker |",
          f"| MRR (gold in pool) | {summary['mrr']} | ordering, among cases the readers found |",
-         f"| nDCG@{args.top} (gold in pool) | {summary['ndcg_at_5']} | ordering with graded labels |", "",
+         f"| nDCG@{args.top} (gold in pool) | {summary['ndcg_at_5']} | ordering with graded labels |",
+         f"| shown items the tool itself capped as too thin | {summary['capped_items']}/{summary['shown_items']} "
+         f"({summary['capped_share']:.0%}), and {summary['cases_half_capped']} case(s) where that is half the list or more "
+         f"| the noise floor, over every case including the vague ones |",
+         (f"| top-5 results that are on the question's subject | {summary['on_topic_shown']}/{5 * summary['precision_cases']} "
+          f"(precision {summary['precision_at_5']}) over {summary['precision_cases']} vague questions "
+          f"| whether the list is about the question, with no answer page needed |"
+          if summary.get("precision_at_5") is not None else "|"), "",
          "A case whose answer never reached the pool counts as a miss in the top-k rows: a ranker cannot "
          "show what the readers did not bring back. Read the two rows together, not the top-k row alone.",
          "",
-         "| id | answer in pool | rank shown | nDCG | top of the shown list |", "|---|---|---|---|---|"]
+         "| id | answer in pool | rank shown | nDCG | capped | top of the shown list |", "|---|---|---|---|---|---|"]
     for r in rows:
         top_item = r["shown"][0] if r["shown"] else None
         where = (f"#{r['shown_rank']}" if r["shown_rank"] else ("in pool, not shown" if r["in_pool"] else "not in pool"))
+        inpool = "yes" if r["in_pool"] else "**no**"
+        if not r["graded"]:
+            where, inpool = "(no answer page)", "-"
+        if r.get("precision") is not None:
+            where = f"on topic {r['on_topic_shown']}/{len(r['shown'])}"
         first = f"[{top_item['source']}] {top_item['title'][:64]}" if top_item else "(nothing shown)"
-        L.append(f"| {r['id']} | {'yes' if r['in_pool'] else '**no**'} | {where} | {r['ndcg']:.2f} | {first} |")
+        L.append(f"| {r['id']} | {inpool} | {where} | {r['ndcg']:.2f} | {r['capped']}/{len(r['shown'])} | {first} |")
     if missing:
         L += ["", "No frozen pool for: " + ", ".join(missing) + " (run `evals/capture.py`)."]
     (out / f"{args.tag}.md").write_text("\n".join(L) + "\n")
 
     print(f"{summary['in_pool']}/{summary['cases']} answers in pool | top1 {summary['hit_at_1']} | "
           f"top3 {summary['hit_at_3']} | top{args.top} {summary['hit_at_5']} | MRR {summary['mrr']} | "
-          f"nDCG@{args.top} {summary['ndcg_at_5']}")
+          f"nDCG@{args.top} {summary['ndcg_at_5']} | capped {summary['capped_items']}/{summary['shown_items']}")
     for r in rows:
-        where = (f"#{r['shown_rank']}" if r["shown_rank"] else ("pool-only" if r["in_pool"] else "NOT IN POOL"))
+        where = "-" if not r["graded"] else (f"#{r['shown_rank']}" if r["shown_rank"] else ("pool-only" if r["in_pool"] else "NOT IN POOL"))
         print(f"  {r['id']} {where:<12} nDCG {r['ndcg']:.2f}")
     print(f"report: {out / (args.tag + '.md')}")
     return 0
