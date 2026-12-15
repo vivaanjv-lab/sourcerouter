@@ -9,6 +9,23 @@ HYPE = re.compile(r"\b(game[- ]?changer|insane|you won'?t believe|10x|revolution
 EXPERIENCE = re.compile(r"\b(i (used|tried|ran|tested|switched|migrated)|we (used|tried|run)|in production|for \d+ (months|years|weeks)|my experience|worked for me|didn'?t work)\b", re.I)
 EVIDENCE = re.compile(r"(https?://|```|benchmark|error:|traceback|\bv?\d+\.\d+\.\d+\b)", re.I)
 
+BOILERPLATE = re.compile(
+    r"\b(cookies?|subscribe to (our|the) newsletter|sign in|log in|all rights reserved|privacy policy|"
+    r"terms of service|advertisement|accept all|enable javascript|javascript is disabled|"
+    r"share this article|related articles|read more)\b", re.I)
+
+
+def _strip_boilerplate(text: str) -> str:
+    """Drop the sentences that are site furniture, not content.
+
+    A page that says "we use cookies" and "subscribe to our newsletter" and mentions the question's
+    product once in a nav bar is not about the question, but a term matcher counts that mention the same
+    as a mention in the answer. This removes the sentences, so the coverage below is measured on what the
+    page actually says."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+", text or "")
+    return " ".join(p for p in parts if p and not BOILERPLATE.search(p))
+
+
 def _coverage(qterms: list, title: str, text: str) -> tuple:
     """How much of the question a result actually covers: 0-1, with a term in the title counting
     fully, the same term only in the body counting 0.6, and rarer terms weighing more."""
@@ -131,13 +148,16 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
     qt = _qterms(keywords(question))   # the same terms the readers searched for
     coverage = 0.0
     if qt:
-        coverage, in_title, matched = _coverage(qt, it.title, it.text)
+        clean = _strip_boilerplate(it.text)
+        coverage, in_title, matched = _coverage(qt, it.title, clean)
         it.extra['overlap'] = round(coverage, 2)
         it.matched = list(matched)
         r = 0.30 * coverage - 0.15
         s += r
+        in_body = len(matched) - in_title
         notes.append(f"{r:+.2f} relevance ({coverage:.0%} of the question's terms"
                      + (f", {in_title} in the title" if in_title else "")
+                     + (f", {in_body} in the body" if in_body else "")
                      + (f": {', '.join(matched[:4])}" if matched else "") + ")")
     # comparison questions: reward items that mention both sides
     m = re.split(r"\s+(?:vs\.?|versus|or)\s+", re.sub(r"^(is|are|should i use|which is better[:,]?)\s+", "", question.lower()), maxsplit=1)

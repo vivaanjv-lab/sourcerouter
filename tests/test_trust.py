@@ -69,3 +69,24 @@ def test_the_reported_reasons_never_drop_the_cap():
     shown = _why(notes)
     assert len(shown) <= 4
     assert any("capped" in n for n in shown) and any("relevance" in n for n in shown)
+
+
+def test_a_term_that_only_appears_in_site_furniture_does_not_count():
+    """A page that says 'we use cookies' and 'subscribe to our newsletter' and mentions the product once
+    in a nav bar is not about the question."""
+    furniture = Item("web", "Acme shop", "u1",
+                     text="We use cookies. Subscribe to our newsletter. Privacy policy. "
+                          "Playwright and Docker are mentioned once in the menu.")
+    real = Item("web", "Playwright Chromium sandbox in Docker as root", "u2",
+                text="The sandbox fails in Docker as root; run with --no-sandbox.")
+    a = score_item(furniture, SB_Q, NOW)
+    b = score_item(real, SB_Q, NOW)
+    assert b.trust > a.trust
+    assert any("in the title" in n for n in b.trust_notes)
+
+
+def test_the_reason_separates_title_matches_from_body_matches():
+    it = score_item(Item("web", "Playwright sandbox", "u",
+                         text="docker root chromium sandbox explained"), SB_Q, NOW)
+    note = next(n for n in it.trust_notes if "relevance" in n)
+    assert "in the title" in note and "in the body" in note

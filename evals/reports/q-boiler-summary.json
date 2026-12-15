@@ -1,0 +1,13 @@
+{
+ "judge": "thinkingmachines/inkling-2-mini",
+ "reranker": "nvidia:z-ai/glm-5.3-flash",
+ "summary": {
+  "heuristic": {
+   "n": 6,
+   "mean": 2.17,
+   "mean_secs": 3.3,
+   "full_marks": 2
+  }
+ },
+ "ran_at": "2026-12-15T13:32:01Z"
+}
