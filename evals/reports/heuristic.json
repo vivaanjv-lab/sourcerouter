@@ -14,8 +14,8 @@
    "says_why": "2/2"
   },
   "model": "off (heuristic only)",
-  "mean_secs": 4.5,
-  "note": "after stripping site furniture before measuring coverage; answer quality q01-q06 1.83 -> 2.17"
+  "mean_secs": 3.7,
+  "note": "final: widening, source cap, boilerplate strip, version shapes, reddit diagnosis"
  },
  "rows": [
   {
@@ -38,7 +38,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "github,reddit (wanted one of stackoverflow,github)"
+     "detail": "github,reddit,stackoverflow (wanted one of stackoverflow,github)"
     },
     {
      "check": "terms",
@@ -46,23 +46,21 @@
      "detail": "docker+permission"
     }
    ],
-   "evidence": 5,
+   "evidence": 6,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "4 of 5 results cover the question (from github, reddit). Not checked: stackoverflow",
+    "reason": "4 of 6 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
-    "evidence_count": 5,
+    "evidence_count": 6,
     "citeable": 4,
     "sources": [
      "github",
-     "reddit"
-    ],
-    "unread": [
      "stackoverflow"
-    ]
+    ],
+    "unread": []
    },
-   "secs": 6.8,
+   "secs": 4.9,
    "error": ""
   },
   {
@@ -108,7 +106,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 2.9,
+   "secs": 2.8,
    "error": ""
   },
   {
@@ -154,7 +152,7 @@
     ],
     "unread": []
    },
-   "secs": 7.5,
+   "secs": 5.0,
    "error": ""
   },
   {
@@ -199,7 +197,7 @@
     ],
     "unread": []
    },
-   "secs": 1.6,
+   "secs": 1.3,
    "error": ""
   },
   {
@@ -244,7 +242,7 @@
     ],
     "unread": []
    },
-   "secs": 1.7,
+   "secs": 1.6,
    "error": ""
   },
   {
@@ -290,7 +288,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 3.0,
+   "secs": 2.6,
    "error": ""
   },
   {
@@ -339,7 +337,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 2.9,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -362,7 +360,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "reddit,web (wanted one of hn,reddit,web)"
+     "detail": "hn,reddit (wanted one of hn,reddit,web)"
     },
     {
      "check": "terms",
@@ -370,22 +368,21 @@
      "detail": "sqlite+postgres"
     }
    ],
-   "evidence": 8,
+   "evidence": 5,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "3 of 5 results cover the question (from hn, reddit)",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 7,
+    "evidence_count": 5,
+    "citeable": 3,
     "sources": [
      "hn",
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 7.2,
+   "secs": 4.6,
    "error": ""
   },
   {
@@ -408,7 +405,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
+     "detail": "hn,reddit (wanted one of hn,reddit,web)"
     },
     {
      "check": "terms",
@@ -416,22 +413,21 @@
      "detail": "rust+go"
     }
    ],
-   "evidence": 8,
+   "evidence": 6,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "6 of 6 results cover the question (from hn, reddit)",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 8,
+    "evidence_count": 6,
+    "citeable": 6,
     "sources": [
      "hn",
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 5.0,
+   "secs": 5.1,
    "error": ""
   },
   {
@@ -454,7 +450,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit,web (wanted one of web,hn,reddit)"
+     "detail": "hn,reddit (wanted one of web,hn,reddit)"
     },
     {
      "check": "terms",
@@ -462,22 +458,21 @@
      "detail": "router"
     }
    ],
-   "evidence": 8,
+   "evidence": 5,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "4 of 5 results cover the question (from hn, reddit)",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 8,
+    "evidence_count": 5,
+    "citeable": 4,
     "sources": [
      "hn",
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 7.7,
+   "secs": 7.4,
    "error": ""
   },
   {
@@ -521,7 +516,7 @@
     ],
     "unread": []
    },
-   "secs": 1.6,
+   "secs": 1.9,
    "error": ""
   },
   {
@@ -544,7 +539,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "reddit,web (wanted one of stackoverflow,github,hn,reddit)"
+     "detail": "hn,reddit (wanted one of stackoverflow,github,hn,reddit)"
     },
     {
      "check": "terms",
@@ -552,22 +547,21 @@
      "detail": "fastapi+celery"
     }
    ],
-   "evidence": 8,
+   "evidence": 6,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "4 of 6 results cover the question (from hn, reddit)",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 7,
+    "evidence_count": 6,
+    "citeable": 4,
     "sources": [
      "hn",
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 8.9,
+   "secs": 4.6,
    "error": ""
   },
   {
@@ -613,7 +607,7 @@
      "stackoverflow"
     ]
    },
-   "secs": 2.9,
+   "secs": 1.3,
    "error": ""
   },
   {
@@ -682,7 +676,7 @@
     {
      "check": "source",
      "ok": true,
-     "detail": "hn,reddit,web (wanted one of stackoverflow,hn,web)"
+     "detail": "hn,reddit (wanted one of stackoverflow,hn,web)"
     },
     {
      "check": "terms",
@@ -690,22 +684,21 @@
      "detail": "rebase+merge"
     }
    ],
-   "evidence": 7,
+   "evidence": 5,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "7 of 7 results cover the question (from hn, reddit, web)",
+    "reason": "5 of 5 results cover the question (from hn, reddit)",
     "best_id": "E1",
-    "evidence_count": 7,
-    "citeable": 7,
+    "evidence_count": 5,
+    "citeable": 5,
     "sources": [
      "hn",
-     "reddit",
-     "web"
+     "reddit"
     ],
     "unread": []
    },
-   "secs": 5.4,
+   "secs": 5.0,
    "error": ""
   },
   {
@@ -750,7 +743,7 @@
     ],
     "unread": []
    },
-   "secs": 1.5,
+   "secs": 1.8,
    "error": ""
   },
   {
@@ -796,7 +789,7 @@
     ],
     "unread": []
    },
-   "secs": 1.9,
+   "secs": 1.4,
    "error": ""
   },
   {
@@ -842,7 +835,7 @@
     ],
     "unread": []
    },
-   "secs": 2.9,
+   "secs": 2.0,
    "error": ""
   },
   {
@@ -865,24 +858,23 @@
     {
      "check": "says_why",
      "ok": true,
-     "detail": "3 results came back and none of them covers the question's terms well "
+     "detail": "1 results came back and none of them covers the question's terms well "
     }
    ],
-   "evidence": 3,
+   "evidence": 1,
    "verdict": {
     "answerable": false,
     "confidence": "low",
-    "reason": "3 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
+    "reason": "1 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
     "best_id": "E1",
-    "evidence_count": 3,
+    "evidence_count": 1,
     "citeable": 0,
     "sources": [
-     "reddit",
      "web"
     ],
     "unread": []
    },
-   "secs": 7.1,
+   "secs": 4.3,
    "error": ""
   },
   {
@@ -905,16 +897,16 @@
     {
      "check": "says_why",
      "ok": true,
-     "detail": "4 results came back and none of them covers the question's terms well "
+     "detail": "2 results came back and none of them covers the question's terms well "
     }
    ],
-   "evidence": 4,
+   "evidence": 2,
    "verdict": {
     "answerable": false,
     "confidence": "low",
-    "reason": "4 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
+    "reason": "2 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
     "best_id": "E1",
-    "evidence_count": 4,
+    "evidence_count": 2,
     "citeable": 0,
     "sources": [
      "reddit",
@@ -924,7 +916,7 @@
      "hn"
     ]
    },
-   "secs": 5.0,
+   "secs": 7.1,
    "error": ""
   }
  ]
