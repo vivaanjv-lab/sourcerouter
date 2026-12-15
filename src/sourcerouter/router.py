@@ -14,10 +14,12 @@ QTYPES = {
 ROUTES = {
     "code": [("github", "working code, issues and releases are the primary evidence"),
              ("stackoverflow", "accepted answers show what actually works"),
+             ("web", "the project's own documentation and migration guide live on the web, and no other reader reaches them"),
              ("hn", "builders discuss tradeoffs and alternatives"),
              ("youtube", "walkthroughs show the thing being done end to end")],
     "troubleshoot": [("github", "open/closed issues often hold the exact fix"),
                      ("stackoverflow", "accepted answers for the same error"),
+                     ("web", "the project's own troubleshooting page and its migration notes"),
                      ("reddit", "people who hit the same problem report workarounds"),
                      ("youtube", "someone demonstrating the same failure and the fix")],
     "opinion": [("reddit", "real usage experience and disagreement"),
@@ -62,6 +64,6 @@ def route(question: str, memory_boost: dict | None = None, max_sources: int = 3)
         n = len(base)
         ranked = sorted(enumerate(base), key=lambda p: -(n - p[0]) - 6.0 * memory_boost.get(p[1][0], 0.0))
         base = [b for _, b in ranked]
-    if qtype == "opinion" and max_sources == 3:
+    if qtype in ("opinion", "code", "troubleshoot") and max_sources == 3:
         max_sources = 4
     return qtype, base[:max_sources]
