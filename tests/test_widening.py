@@ -93,3 +93,40 @@ def test_needs_widening_counts_holes_not_sources():
     assert engine._needs_widening([R([1]), R([1]), R([1])], filled=0) is False
     assert engine._needs_widening([R([1]), R([]), R([])], filled=0) is True    # under two answered
     assert engine._needs_widening([R([1]), R([]), R([])], filled=1) is True    # one hole still open
+
+
+def test_the_web_reader_does_not_echo_a_site_that_has_its_own_reader(monkeypatch):
+    """Measured 2026-12-16: for "eslint flat config error upgrade" the search index answered with
+    stackoverflow.com pages, which the Stack Overflow reader had already read. The docs page the
+    question is answered by was one exclusion away."""
+    from sourcerouter.readers import web
+    seen = []
+
+    def fake_search(qq, limit):
+        seen.append(qq)
+        if "-site:" in qq:
+            return [Item("web", "Configuration Migration Guide - ESLint", "https://eslint.org/docs/migrate",
+                         text="eslint flat config migration guide")]
+        return [Item("web", "How to use eslint flat config", "https://stackoverflow.com/questions/1/x",
+                     text="eslint flat config")]
+
+    monkeypatch.setattr(web, "_search", fake_search)
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    res = web.read("eslint flat config error upgrade", 5)
+    assert len(seen) == 2 and "-site:stackoverflow.com" in seen[1]
+    assert res.items and "eslint.org" in res.items[0].url
+    assert "asked again" in res.note
+
+
+def test_a_web_answer_that_is_not_an_echo_is_kept_as_is(monkeypatch):
+    from sourcerouter.readers import web
+    seen = []
+
+    def fake_search(qq, limit):
+        seen.append(qq)
+        return [Item("web", "Docker | Playwright", "https://playwright.dev/docs/docker", text="playwright docker")]
+
+    monkeypatch.setattr(web, "_search", fake_search)
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    res = web.read("playwright docker", 5)
+    assert len(seen) == 1 and res.items[0].url == "https://playwright.dev/docs/docker"

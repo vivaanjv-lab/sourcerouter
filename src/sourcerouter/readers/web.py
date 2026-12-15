@@ -76,6 +76,17 @@ def _search(qq: str, limit: int):
             raise RuntimeError(f"DuckDuckGo: {first}; Bing: {second}")
 
 
+def _host(url: str) -> str:
+    import re as _re
+    return _re.sub(r"^https?://(www\.)?", "", (url or "").lower()).split("/")[0]
+
+
+def _owned_elsewhere(url: str) -> bool:
+    """A site this tool already reads with its own reader, so the web reader adds nothing by returning it."""
+    host = _host(url)
+    return host.endswith("stackoverflow.com") or host.endswith("reddit.com") or host == "news.ycombinator.com"
+
+
 def read(query: str, limit: int = 8) -> ReaderResult:
     qq = build(query)
     key = os.environ.get("TAVILY_API_KEY")
@@ -108,6 +119,21 @@ def read(query: str, limit: int = 8) -> ReaderResult:
         if not items:
             return ReaderResult("web", [], skipped="no web results matched: " + note(query, qq)
                                 + (f" ({raw} came back, none mentioned the query)" if raw else ""))
+        # The web reader exists to reach the pages no other reader can: the project's own docs, its
+        # migration guide, the write-up. Measured 2026-12-16: the search index kept answering with
+        # stackoverflow.com pages, which the Stack Overflow reader already read, so "web" was an echo
+        # and the docs gap stayed open. When every result is a site another reader owns, ask once more
+        # without it, and say which way the answer came.
+        if not widened and items and all(_owned_elsewhere(it.url) for it in items):
+            without = f"{qq} -site:stackoverflow.com -site:reddit.com"
+            try:
+                alt = keep_relevant(_search(without, limit), qq.split()[0])
+            except Exception:
+                alt = []
+            if alt and not all(_owned_elsewhere(it.url) for it in alt):
+                return ReaderResult("web", alt, note=f"web search, asked again without the sites that have "
+                                                    f"their own reader ({', '.join(sorted({_host(i.url) for i in items}))} "
+                                                    f"answered the first time)")
         res = ReaderResult("web", items)
         if widened:
             res.note = "web search" + widened
