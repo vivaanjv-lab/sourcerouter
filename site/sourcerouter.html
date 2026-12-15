@@ -282,6 +282,184 @@
   .trail:hover::before{opacity:1;animation:trailspin 2.6s linear infinite}
   @keyframes trailspin{to{--a:360deg}}
   @media (prefers-reduced-motion:reduce){ .trail:hover::before{animation:none} }
+
+  /* ---------- v2 composition: editorial rail, asymmetric hero ---------- */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);align-items:start;text-align:left}
+  .hero-copy{min-width:0}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim-2)}
+  .hero h1{font-size:clamp(34px,5.2vw,62px);line-height:1.02;letter-spacing:-.035em;text-align:left;margin:20px 0 0;max-width:15ch}
+  .hero p.sub{margin:20px 0 0;max-width:52ch;text-align:left;font-size:16.5px}
+  .hero .install{margin:26px 0 0;justify-content:flex-start}
+  .verdict{position:sticky;top:80px;border:1px solid var(--line-2);border-radius:16px;background:
+    radial-gradient(120% 90% at 0% 0%,rgba(143,214,180,.12),transparent 62%),var(--panel);padding:18px 18px 16px}
+  .verdict .lab{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim-2)}
+  .verdict .chip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;border:1px solid var(--accent-line);
+    background:rgba(143,214,180,.12);color:var(--accent);border-radius:6px;padding:6px 11px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em}
+  .verdict .chip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+  .verdict .why{margin-top:12px;font-size:13px;line-height:1.55;color:var(--dim)}
+  .verdict .ev{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  .verdict .ev .top{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--dim-2)}
+  .verdict .ev .id{color:var(--accent)}
+  .verdict .ev .sc{margin-left:auto;color:var(--fg)}
+  .verdict .bar{display:flex;gap:2px;margin-top:7px}
+  .verdict .bar i{height:3px;flex:1;background:rgba(255,255,255,.1);border-radius:1px}
+  .verdict .bar i.on{background:var(--accent)}
+  .verdict .ev .t{margin-top:8px;font-size:12.5px;line-height:1.45;color:#cfcfdb}
+  .verdict .ev .w{margin-top:6px;font-family:var(--mono);font-size:10.5px;color:var(--dim-2)}
+  .verdict .note{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2)}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .verdict{position:static;order:-1}
+    .hero h1{max-width:20ch}
+  }
+  /* section rail */
+  .pad .wrap > .kicker, .pad .wrap > .reveal > .kicker{display:flex;align-items:center;gap:12px;justify-content:flex-start}
+  .pad h2{text-align:left;margin-left:0}
+  .pad .lede{text-align:left;margin-left:0}
+</style>
+<style id="v3css">
+/* ---- v3 interactive layer ---- */
+.v3sec{position:relative;padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--line);scroll-margin-top:76px}
+.v3w{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.v3eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);opacity:.9;margin-bottom:18px}
+.v3h2{font-size:clamp(26px,3.6vw,44px);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:650;color:var(--fg)}
+.v3lead{color:var(--dim);font-size:clamp(14px,1.5vw,16.5px);line-height:1.6;max-width:62ch;margin:0 0 26px}
+.v3ask{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;transition:border-color .2s,box-shadow .2s}
+.v3ask:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px rgba(143,214,180,.09)}
+.v3pr{font-family:var(--mono);color:var(--accent);font-size:14px}
+.v3ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font-family:var(--mono);font-size:13.5px;padding:6px 2px}
+.v3go{flex:none;background:var(--accent);color:#08120d;border:0;border-radius:8px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:9px 14px;cursor:pointer;font-weight:600;transition:transform .15s,filter .15s}
+.v3go:hover{filter:brightness(1.08)} .v3go:active{transform:translateY(1px)}
+.v3chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 22px}
+.v3chipk{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+.v3chip{background:none;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-family:var(--mono);font-size:11.5px;padding:6px 12px;cursor:pointer;transition:.18s}
+.v3chip:hover{color:var(--fg);border-color:var(--accent-line);background:rgba(143,214,180,.07)}
+.v3panel{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.v3steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.v3steps button{display:flex;align-items:center;gap:8px;justify-content:center;background:none;border:0;border-right:1px solid var(--line);color:var(--dim-2);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:13px 8px;cursor:pointer;transition:.2s;text-transform:lowercase}
+.v3steps button:last-child{border-right:0}
+.v3steps button b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid var(--line-2);font-size:10px;font-weight:500;color:inherit}
+.v3steps button.on{color:var(--fg);background:rgba(143,214,180,.07)}
+.v3steps button.on b{border-color:var(--accent);color:var(--accent)}
+.v3view{padding:20px clamp(14px,2.4vw,26px) 6px;min-height:340px}
+.v3b{opacity:0;transform:translateY(6px);transition:opacity .32s ease,transform .32s ease;height:0;overflow:hidden;pointer-events:none}
+.v3b.on{opacity:1;transform:none;height:auto;overflow:visible;pointer-events:auto}
+.v3k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2);margin:0 0 10px}
+.v3line{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:0 0 18px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.v3type{color:var(--accent);border:1px solid var(--accent-line);border-radius:6px;padding:2px 8px;font-size:11.5px}
+.v3route{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.v3r{display:flex;gap:12px;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--dim);border-left:2px solid var(--line-2);padding-left:11px}
+.v3r b{color:var(--fg);font-weight:500;min-width:104px}
+.v3ev{display:grid;grid-template-columns:34px 1fr auto;gap:10px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;cursor:pointer;font:inherit;color:inherit}
+.v3ev:hover .v3t{color:var(--accent)}
+.v3id{font-family:var(--mono);font-size:11px;color:var(--dim-2)}
+.v3t{font-size:13px;line-height:1.4;color:var(--fg);transition:color .15s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3meta{display:flex;align-items:center;gap:9px;justify-content:flex-end}
+.v3src{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.v3bar{width:clamp(46px,9vw,86px);height:4px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden;flex:none}
+.v3bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .55s cubic-bezier(.2,.7,.2,1)}
+.v3bar.low i{background:var(--warn)}
+.v3num{font-family:var(--mono);font-size:11.5px;color:var(--dim);min-width:34px;text-align:right}
+.v3why{grid-column:1/-1;display:none;font-family:var(--mono);font-size:11px;line-height:1.65;color:var(--dim);padding:4px 0 8px;border-top:1px dashed var(--line)}
+.v3ev.open+.v3why{display:block}
+.v3ev.open .v3t{white-space:normal;color:var(--accent)}
+.v3why a{color:var(--accent);text-decoration:none;word-break:break-all}
+.v3why div{color:var(--dim-2)}
+.v3vd{border:1px solid var(--accent-line);background:rgba(143,214,180,.06);border-radius:12px;padding:16px 18px;margin:6px 0 18px}
+.v3vd.no{border-color:rgba(224,176,112,.42);background:rgba(224,176,112,.06)}
+.v3vd h3{margin:0 0 8px;font-size:15px;letter-spacing:.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--fg);font-weight:600}
+.v3pill{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--accent-line);color:var(--accent)}
+.v3vd.no .v3pill{border-color:rgba(224,176,112,.5);color:var(--warn)}
+.v3vd p{margin:0;color:var(--dim);font-size:13px;line-height:1.6}
+.v3counts{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}
+.v3count{font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.06em}
+.v3count b{display:block;font-family:var(--sans);font-size:19px;color:var(--fg);font-weight:600;letter-spacing:-.01em}
+.v3ctl{display:flex;align-items:center;gap:12px;padding:12px clamp(14px,2.4vw,26px) 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
+.v3ctl button{width:30px;height:30px;flex:none;display:grid;place-items:center;background:none;border:1px solid var(--line-2);border-radius:7px;color:var(--dim);cursor:pointer;font-size:13px;transition:.15s}
+.v3ctl button:hover{color:var(--fg);border-color:var(--accent-line)}
+.v3ctl input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:3px;border-radius:3px;background:rgba(255,255,255,.13);outline:0}
+.v3ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);cursor:grab;border:0}
+.v3ctl input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--accent);cursor:grab}
+.v3beat{font-family:var(--mono);font-size:10.5px;color:var(--dim-2);min-width:66px;text-align:right}
+/* ---- portfolio lab ---- */
+.v3tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.v3tab{background:none;border:1px solid var(--line);border-radius:10px;color:var(--dim);padding:9px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;cursor:pointer;transition:.18s}
+.v3tab:hover{color:var(--fg);border-color:var(--line-2)}
+.v3tab.on{background:rgba(143,214,180,.1);border-color:var(--accent-line);color:var(--accent)}
+.v3stage2{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(18px,3vw,34px);align-items:start}
+.v3art{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,20px);min-height:260px}
+.v3info h3{margin:0 0 8px;font-size:clamp(19px,2.2vw,25px);letter-spacing:-.02em;color:var(--fg);font-weight:650}
+.v3info .v3st{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-line);border-radius:999px;padding:3px 9px;margin-bottom:12px}
+.v3info p{color:var(--dim);font-size:13.5px;line-height:1.65;margin:0 0 14px}
+.v3kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin:0 0 16px}
+.v3kv dt{color:var(--dim-2);letter-spacing:.06em;text-transform:uppercase;font-size:10px;padding-top:2px}
+.v3kv dd{margin:0;color:var(--fg)}
+.v3lnk{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line);padding-bottom:2px}
+.v3lnk:hover{filter:brightness(1.15)}
+/* paperbot chart */
+.v3chart{display:flex;gap:clamp(6px,1.4vw,14px);margin:6px 0 10px;touch-action:none}
+.v3col{flex:1;display:flex;flex-direction:column;cursor:pointer;min-width:0}
+.v3up{height:108px;display:flex;align-items:flex-end}
+.v3dn{height:26px;display:flex;align-items:flex-start}
+.v3zero{height:1px;width:100%;background:var(--line-2)}
+.v3col span{display:block;width:100%;border-radius:3px 3px 0 0;background:rgba(255,255,255,.16);transition:background .2s,height .35s}
+.v3col.neg .v3dn span{border-radius:0 0 3px 3px;background:rgba(224,176,112,.4)}
+.v3col.on .v3up span{background:var(--accent)} .v3col.neg.on .v3dn span{background:var(--warn)}
+.v3art input[type=range]{-webkit-appearance:none;appearance:none;height:3px;border-radius:3px;background:rgba(255,255,255,.16);outline:0}
+.v3art input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:0;cursor:grab}
+.v3art input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--accent);cursor:grab}
+.v3col em{font-family:var(--mono);font-size:9.5px;color:var(--dim-2);font-style:normal;text-align:center;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3col.on em{color:var(--fg)}
+.v3read{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.v3read b{color:var(--fg);font-weight:500}
+.v3toggle{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.v3toggle button{background:none;border:0;color:var(--dim-2);font-family:var(--mono);font-size:10.5px;padding:6px 10px;cursor:pointer;letter-spacing:.04em}
+.v3toggle button.on{background:rgba(143,214,180,.1);color:var(--accent)}
+.v3cav{font-family:var(--mono);font-size:10px;color:var(--dim-2);line-height:1.6;margin-top:8px}
+/* vaari queue */
+.v3q{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-height:132px}
+.v3qi{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:8px 10px;transition:.22s;background:rgba(255,255,255,.015)}
+.v3qi.now{border-color:var(--accent-line);background:rgba(143,214,180,.07);color:var(--fg)}
+.v3qi.em{border-color:rgba(224,176,112,.4)}
+.v3qi b{color:var(--fg);font-weight:500;min-width:44px}
+.v3qi .v3eta{color:var(--dim-2);margin-left:auto;font-size:10.5px}
+.v3qi .v3tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(224,176,112,.45);border-radius:4px;padding:1px 5px}
+.v3btns{display:flex;flex-wrap:wrap;gap:8px}
+.v3btns button{background:none;border:1px solid var(--line-2);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:11px;padding:7px 11px;cursor:pointer;transition:.16s}
+.v3btns button:hover{border-color:var(--accent-line);background:rgba(143,214,180,.07)}
+/* motion lab playground */
+.v3pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v3tile{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:104px;display:grid;place-items:center;background:rgba(255,255,255,.015)}
+.v3tile canvas{position:absolute;inset:0;width:100%;height:100%}
+.v3tile .v3shine{position:relative;z-index:1;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#08120d;background:var(--accent);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;overflow:hidden}
+.v3tile .v3shine:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg)}
+.v3tile .v3shine:hover:after{animation:v3shine .7s ease}
+@keyframes v3shine{to{left:120%}}
+.v3flip{width:100%;height:104px;perspective:600px;cursor:pointer}
+.v3flip i{position:relative;display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.8,.2,1);transform-style:preserve-3d}
+.v3flip.on i{transform:rotateY(180deg)}
+.v3flip b,.v3flip u{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-style:normal;text-decoration:none;backface-visibility:hidden;border-radius:10px}
+.v3flip b{color:var(--dim)} .v3flip u{transform:rotateY(180deg);color:var(--accent);background:rgba(143,214,180,.08)}
+.v3slider{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--dim-2)}
+.v3slider input{flex:1;-webkit-appearance:none;appearance:none;height:3px;border-radius:3px;background:rgba(255,255,255,.13)}
+.v3slider input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent);border:0}
+.v3slider input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--accent)}
+.v3cap{font-family:var(--mono);font-size:10px;color:var(--dim-2);margin-top:8px}
+@media (max-width:860px){ .v3stage2{grid-template-columns:1fr} .v3view{min-height:0} }
+@media (max-width:560px){
+  .v3steps button{font-size:10px;padding:11px 4px;gap:5px}
+  .v3steps button b{width:16px;height:16px;font-size:9px}
+  .v3ev{grid-template-columns:28px 1fr}
+  .v3meta{grid-column:2;justify-content:flex-start}
+  .v3t{white-space:normal}
+  .v3pg{grid-template-columns:1fr}
+  .v3chart{gap:5px}
+  .v3col em{font-size:8.5px;writing-mode:vertical-rl;text-orientation:mixed;height:52px;margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){ .v3b{transition:none} .v3bar i{transition:none} .v3col span{transition:none} .v3flip i{transition:none} }
+
 </style>
 </head>
 <body>
@@ -302,7 +480,7 @@
       <span>sourcerouter</span>
     </a>
     <div class="nav-links">
-      <a href="#evidence">Evidence</a>
+      <a href="#v3run">Run</a><a href="#evidence">Evidence</a>
       <a href="#sources">Sources</a>
       <a href="#how">How it works</a>
       <a href="#limits">Limits</a>
@@ -318,7 +496,8 @@
 <header class="hero" id="top">
   <canvas id="dots" aria-hidden="true"></canvas>
   <div class="spot" id="spot" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div class="hero-copy">
     <div class="eyebrow"><span>MCP server</span><b>·</b><span>CLI</span><b>·</b><span>skill</span><b>·</b><span>MIT</span></div>
     <h1>Your agent reads the sources<br class="br-desk"> <em>before</em> it answers.</h1>
     <p class="sub">
@@ -335,6 +514,19 @@
       </div>
       <p class="hero-note">No model inside. No API key required. Free sources only.</p>
     </div>
+   </div>
+   <aside class="verdict">
+     <div class="lab">the verdict, from a real run</div>
+     <div class="chip"><i></i>ANSWERABLE</div>
+     <p class="why">4 of 8 results cover the question, from github and stackoverflow. high confidence.</p>
+     <div class="ev">
+       <div class="top"><span class="id">E1</span><span>stackoverflow</span><span class="sc">0.74</span></div>
+       <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+       <div class="t">Playwright test with file uploading says : Target is closed</div>
+       <div class="w">accepted answer · relevance 89% of the question's terms</div>
+     </div>
+     <div class="note">and when nothing answers, it says so</div>
+   </aside>
   </div>
 
   <div class="term-shell wrap glow trail">
@@ -379,6 +571,38 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
   <div class="track" id="track"></div>
 </div>
 
+<section class="v3sec" id="v3run">
+  <div class="v3w">
+    <div class="v3eyebrow">captured run &middot; nothing on this page calls a model</div>
+    <h2 class="v3h2">Ask it something. Watch where it looks.</h2>
+    <p class="v3lead">Two runs saved from the CLI. Type a question and it replays the closest capture beat by beat: how it classified the question, where it decided to look, every result it read with its trust score, and the verdict. Drag the timeline to go back through it.</p>
+    <form class="v3ask" id="v3form" autocomplete="off">
+      <span class="v3pr" aria-hidden="true">$</span>
+      <input id="v3askInput" aria-label="Your question" spellcheck="false" value="Why does Playwright fail with Target closed inside Docker?">
+      <button class="v3go" type="submit">run &crarr;</button>
+    </form>
+    <div class="v3chips"><span class="v3chipk">try</span>
+      <button class="v3chip" type="button" data-q="Why does Playwright fail with Target closed inside Docker?">playwright + docker</button>
+      <button class="v3chip" type="button" data-q="what is the exact --frobnicate flag in Playwright 12.4">a flag that does not exist</button>
+      <button class="v3chip" type="button" data-q="docker playwright target closed">three words</button>
+    </div>
+    <div class="v3panel">
+      <div class="v3steps" id="v3steps" role="tablist">
+        <button type="button" role="tab" data-step="0"><b>1</b> classify</button>
+        <button type="button" role="tab" data-step="1"><b>2</b> route</button>
+        <button type="button" role="tab" data-step="2"><b>3</b> read</button>
+        <button type="button" role="tab" data-step="3"><b>4</b> verdict</button>
+      </div>
+      <div class="v3view" id="v3view" aria-live="polite"></div>
+      <div class="v3ctl">
+        <button type="button" id="v3prev" aria-label="Previous beat">&larr;</button>
+        <input type="range" id="v3scrub" min="0" max="11" value="11" aria-label="Run timeline">
+        <button type="button" id="v3next" aria-label="Next beat">&rarr;</button>
+        <span class="v3beat" id="v3beat">&mdash;</span>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="pad" id="evidence">
   <div class="wrap">
     <div class="reveal"><div class="kicker">Before and after</div></div>
@@ -825,6 +1049,124 @@ for (const h of document.querySelectorAll('.pad h2')) {
   }, {threshold: .5});
   io2.observe(el);
 })();
+</script>
+<script>window.RUNS={"docker":{"q":"Why does Playwright fail with Target closed inside Docker?","type":"troubleshoot","routing":[{"source":"github","why":"open/closed issues often hold the exact fix"},{"source":"stackoverflow","why":"accepted answers for the same error"},{"source":"reddit","why":"people who hit the same problem report workarounds"}],"fallback":[],"dupes":1,"verdict":{"answerable":true,"confidence":"high","reason":"4 of 8 results cover the question (from github, stackoverflow)","best_id":"E1","evidence_count":8,"citeable":4,"sources":["github","stackoverflow"]},"evidence":[{"id":"E1","source":"stackoverflow","title":"Playwright test with file uploading says : Target is closed","url":"https://stackoverflow.com/questions/78333672/playwright-test-with-file-uploading-says-target-is-closed","trust":0.738,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.12 relevance (89% of the question's terms, 3 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E2","source":"github","title":"Migrate development, CI, and Docker from Node 24 to Node 26 LTS","url":"https://github.com/timunrau/rum1n8/issues/216","trust":0.532,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.06 relevance (71% of the question's terms, 1 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E3","source":"stackoverflow","title":"Why does Playwright browserContext.newPage fail in a docker container but succeed if not containerized?","url":"https://stackoverflow.com/questions/79395192/why-does-playwright-browsercontext-newpage-fail-in-a-docker-container-but-succee","trust":0.476,"trust_reason":["+0.10 relevance (82% of the question's terms, 2 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E4","source":"stackoverflow","title":"Playwright Browser Launch issue","url":"https://stackoverflow.com/questions/78796910/playwright-browser-launch-issue","trust":0.455,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.07 relevance (72% of the question's terms, 1 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E5","source":"stackoverflow","title":"Generate image snapshots using Docker with Playwright","url":"https://stackoverflow.com/questions/70006395/generate-image-snapshots-using-docker-with-playwright","trust":0.382,"trust_reason":["-0.08 old (>3 years), may be stale","+0.04 cites evidence (link/code/version)","+0.02 relevance (56% of the question's terms, 2 in the title: Playwright, Docker)"],"matched_terms":["Playwright","Docker"]},{"id":"E6","source":"github","title":"browserless/browserless","url":"https://github.com/browserless/browserless","trust":0.3,"trust_reason":["-0.08 old (>3 years), may be stale","-0.05 relevance (34% of the question's terms: Playwright, Docker)","capped at 0.30: it covers 34% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["Playwright","Docker"]},{"id":"E7","source":"github","title":"Add visual regression testing (component & Playwright E2E) for high-leverage UI surfaces","url":"https://github.com/soodoh/openbudget/issues/381","trust":0.3,"trust_reason":["-0.01 relevance (45% of the question's terms, 1 in the title: Playwright, Target)","capped at 0.30: it covers 45% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["Playwright","Target"]},{"id":"E8","source":"reddit","title":"Hardening against \"Target page, context or browser has been closed\"","url":"https://www.reddit.com/r/QualityAssurance/comments/130vxyc/hardening_against_target_page_context_or_browser/","trust":0.3,"trust_reason":["-0.02 relevance (44% of the question's terms, 2 in the title: Target, closed)","capped at 0.30: it covers 44% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["Target","closed"]}],"notes":{"reddit":"reddit JSON refused (https://old.reddit.com answered 403) and the archives did not answer (pullpush answered 403; arctic answered 422); web search restricted to reddit.com instead, so titles and links but no vote counts; no Reddit app credentials at ~/.config/sourcerouter/reddit.json, so no vote counts or comments (README: Reddit app setup)","disagreement":"read the text behind 4 result(s) to check whether the sources actually disagree; snippets alone are headlines"},"cross":{"sources_used":["github","reddit","stackoverflow"],"positive":3,"negative":0,"disagreement":false,"notes":[]},"unread":[],"rerank":"off (no SOURCEROUTER_LLM_KEY)"},"frob":{"q":"what is the exact --frobnicate flag in Playwright 12.4","type":"general","routing":[{"source":"web","why":"broad coverage"},{"source":"reddit","why":"experience"},{"source":"hn","why":"technical discussion"}],"fallback":[],"dupes":0,"verdict":{"answerable":false,"confidence":"low","reason":"3 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer","best_id":"E1","evidence_count":3,"citeable":0,"sources":["reddit","web"]},"evidence":[{"id":"E1","source":"web","title":"--exact flag not forwarded to Playwright on find role #402","url":"https://github.com/vercel-labs/agent-browser/issues/402","trust":0.382,"trust_reason":["+0.01 relevance (54% of the question's terms, 3 in the title: exact, flag, Playwright)"],"matched_terms":["exact","flag","Playwright"]},{"id":"E2","source":"web","title":"Playwright selecting element with text= or hastext with exact match","url":"https://stackoverflow.com/questions/72006542/playwright-selecting-element-with-text-or-hastext-with-exact-match","trust":0.3,"trust_reason":["-0.03 relevance (41% of the question's terms, 2 in the title: exact, Playwright)","capped at 0.30: it covers 41% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["exact","Playwright"]},{"id":"E3","source":"reddit","title":"Does Playwright's UI mode make Debug mode obsolete?","url":"https://www.reddit.com/r/webdev/comments/164i4kf/does_playwrights_ui_mode_make_debug_mode_obsolete/","trust":0.3,"trust_reason":["-0.05 relevance (34% of the question's terms, 1 in the title: flag, Playwright)","capped at 0.30: it covers 34% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["flag","Playwright"]}],"notes":{"reddit":"reddit JSON refused (https://old.reddit.com answered 403) and the archives did not answer (pullpush answered 403; arctic answered 422); web search restricted to reddit.com instead, so titles and links but no vote counts; no Reddit app credentials at ~/.config/sourcerouter/reddit.json, so no vote counts or comments (README: Reddit app setup)","hn":"Hacker News answered only the shortened query 'Playwright exact'; these are the closest threads on that, not necessarily on the whole question"},"cross":{"sources_used":["reddit","web"],"positive":0,"negative":1,"disagreement":false,"notes":[]},"unread":[],"rerank":"off (no SOURCEROUTER_LLM_KEY)"}};</script>
+<script>
+(function(){
+  var RUNS = window.RUNS || {};
+  var view = document.getElementById('v3view');
+  if(!view) return;
+  var input=document.getElementById('v3askInput'), form=document.getElementById('v3form'),
+      scrub=document.getElementById('v3scrub'), beatEl=document.getElementById('v3beat'),
+      prevB=document.getElementById('v3prev'), nextB=document.getElementById('v3next'),
+      steps=[].slice.call(document.querySelectorAll('#v3steps button'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var maxB=0, bi=0, timer=null, n=0;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function toks(t){return (String(t).toLowerCase().match(/[a-z0-9\-]+/g)||[]).filter(function(w){return w.length>2})}
+  function pick(q){
+    var qt=toks(q), best='docker', bestScore=-1;
+    Object.keys(RUNS).forEach(function(k){
+      var rt={}, s=0; toks(RUNS[k].q).forEach(function(w){rt[w]=1});
+      qt.forEach(function(w){ if(rt[w]) s++; });
+      if(s>bestScore){bestScore=s;best=k;}
+    });
+    return {key:best, hit:bestScore>0};
+  }
+  function render(run, meta){
+    n=run.evidence.length;
+    var h='', i;
+    h+='<div class="v3b" data-b="0"><p class="v3k">01 &middot; classify</p><div class="v3line"><span class="v3type">'+esc(run.type)+'</span><span>'+esc(run.q)+'</span></div>'
+      +'<p class="v3k" style="margin-bottom:14px">'+(meta.hit?'captured run, replayed from the CLI output':'no saved run matches that question, so this is the closest capture: '+esc(run.q))+'</p></div>';
+    h+='<div class="v3b" data-b="1"><p class="v3k">02 &middot; route</p><div class="v3route">';
+    run.routing.forEach(function(r){ h+='<div class="v3r"><b>'+esc(r.source)+'</b><span>'+esc(r.why)+'</span></div>'; });
+    h+='</div>';
+    var extra=[];
+    if(run.dupes) extra.push(run.dupes+' duplicate'+(run.dupes>1?'s':'')+' collapsed');
+    if(run.fallback && run.fallback.length) extra.push('fallback added: '+run.fallback.join(', '));
+    if(run.rerank) extra.push('rerank '+run.rerank);
+    if(extra.length) h+='<p class="v3k" style="margin-bottom:16px">'+esc(extra.join(' &middot; ')).replace(/&amp;middot;/g,'&middot;')+'</p>';
+    h+='</div>';
+    h+='<div class="v3b" data-b="2"><p class="v3k">03 &middot; read and score &mdash; '+n+' results, tap one</p></div>';
+    run.evidence.forEach(function(e,k){
+      var b=3+k, low=(e.trust||0)<0.45;
+      h+='<button type="button" class="v3b v3ev" data-b="'+b+'"><span class="v3id">'+esc(e.id)+'</span>'
+        +'<span class="v3t">'+esc(e.title)+'</span><span class="v3meta"><span class="v3src">'+esc(e.source)+'</span>'
+        +'<span class="v3bar'+(low?' low':'')+'"><i data-t="'+(e.trust||0)+'"></i></span>'
+        +'<span class="v3num">'+(e.trust!=null?(+e.trust).toFixed(2):'&mdash;')+'</span></span></button>'
+        +'<div class="v3why" data-b="'+b+'">'
+        +(e.trust_reason||[]).map(function(x){return '<div>'+esc(x)+'</div>'}).join('')
+        +(e.matched_terms&&e.matched_terms.length?'<div>matched: '+esc(e.matched_terms.join(', '))+'</div>':'')
+        +'<div><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.url)+'</a></div></div>';
+    });
+    var vb=3+n, v=run.verdict;
+    h+='<div class="v3b" data-b="'+vb+'"><p class="v3k">04 &middot; verdict</p><div class="v3vd'+(v.answerable?'':' no')+'">'
+      +'<h3><span class="v3pill">'+(v.answerable?'answerable':'not answerable')+'</span>'
+      +'<span style="font-size:11px;color:var(--dim-2);font-family:var(--mono);font-weight:400;letter-spacing:.08em">confidence '+esc(v.confidence)+'</span></h3>'
+      +'<p>'+esc(v.reason)+'</p><div class="v3counts">'
+      +'<span class="v3count">results<b>'+v.evidence_count+'</b></span>'
+      +'<span class="v3count">citeable<b>'+v.citeable+'</b></span>'
+      +'<span class="v3count">sources<b>'+v.sources.length+'</b></span></div></div></div>';
+    view.innerHTML=h;
+    maxB=vb; scrub.max=String(maxB);
+    [].forEach.call(view.querySelectorAll('.v3ev'),function(el){
+      el.addEventListener('click',function(){ el.classList.toggle('open'); });
+    });
+    reveal(maxB);
+  }
+  function stageOf(i){
+    if(i<=0) return 0;
+    if(i===1) return 1;
+    if(i<3+n) return 2;
+    return 3;
+  }
+  function reveal(i){
+    bi=Math.max(0,Math.min(maxB,i));
+    var stage=stageOf(bi);
+    [].forEach.call(view.querySelectorAll('.v3b'),function(el){
+      var b=+el.dataset.b, on=b<=bi;
+      el.classList.toggle('on',on);
+      if(on && el.classList.contains('v3ev')){
+        var bar=el.querySelector('.v3bar i');
+        if(bar && !bar.style.width){ requestAnimationFrame(function(){ bar.style.width=((+bar.dataset.t)*100)+'%'; }); }
+      }
+    });
+    scrub.value=String(bi);
+    beatEl.textContent=(bi+1)+' / '+(maxB+1);
+    steps.forEach(function(s,k){ s.classList.toggle('on',k===stage); });
+  }
+  function play(){
+    clearInterval(timer);
+    if(reduce){ reveal(maxB); return; }
+    reveal(0);
+    timer=setInterval(function(){
+      if(bi>=maxB){ clearInterval(timer); return; }
+      reveal(bi+1);
+    }, 340);
+  }
+  function runNow(q){
+    var p=pick(q);
+    render(RUNS[p.key], {hit:p.hit});
+    play();
+  }
+  form.addEventListener('submit',function(e){ e.preventDefault(); runNow(input.value.trim()||input.defaultValue); });
+  [].forEach.call(document.querySelectorAll('.v3chip'),function(c){
+    c.addEventListener('click',function(){ input.value=c.dataset.q; runNow(c.dataset.q); });
+  });
+  prevB.addEventListener('click',function(){ clearInterval(timer); reveal(bi-1); });
+  nextB.addEventListener('click',function(){ clearInterval(timer); reveal(bi+1); });
+  scrub.addEventListener('input',function(){ clearInterval(timer); reveal(+scrub.value); });
+  steps.forEach(function(s,k){
+    s.addEventListener('click',function(){
+      clearInterval(timer);
+      var target = k===0?0 : k===1?1 : k===2?2 : maxB;
+      reveal(target);
+    });
+  });
+  runNow(input.value||input.defaultValue);
+})();
+
 </script>
 </body>
 </html>
