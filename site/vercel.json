@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/sourcerouter", "destination": "/sourcerouter.html" },
+    { "source": "/sourcerouter/", "destination": "/sourcerouter.html" }
+  ]
+}
