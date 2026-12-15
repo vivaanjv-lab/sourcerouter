@@ -58,6 +58,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         if k not in seen:
             seen.add(k); uniq.append(i)
     items, collapsed = _collapse_near_duplicates(uniq)
+    items, folded = _collapse_comment_families(items)
     rerank_note = ""
     if rerank.enabled():
         items, rerank_note = rerank.rerank(question, items[:15])
@@ -93,6 +94,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "routing_mode": "restricted by caller" if sources else ("routed, no fallback" if routed else "routed with fallback"),
         "fallback_sources_added": used_fallback,
         "duplicates_collapsed": collapsed,
+        "comments_folded": folded,
         "verdict": evidence.verdict(shown, errors, skipped),
         "citation_instructions": evidence.HOW_TO_ANSWER,
         "evidence": [evidence.record(i) for i in shown],
@@ -176,6 +178,46 @@ def _collapse_near_duplicates(items: list) -> tuple[list, int]:
     return kept, collapsed
 
 
+COMMENT_PREFIX = "Comment on:"
+
+
+def _collapse_comment_families(items: list) -> tuple[list, int]:
+    """Comments under one story are one piece of evidence, not five.
+
+    Measured 2026-12-15: `ask "uv vs pip for CI"` returned the HN story "Uv overtakes pip in CI" and then
+    four separate items all titled "Comment on: Uv overtakes pip in CI", each a different page and so
+    untouched by the near-duplicate collapse. Half the list was one thread, and the four comments pushed
+    the actual comparison off it.
+
+    A comment is folded into its parent story, keeping the best-scored member of the family (the story,
+    when the story is there, because the story is the citable thing). The count is reported as
+    `comments_folded`, and the surviving item carries `same_thread_comments` so nothing is hidden.
+
+    What this trades away: the disagreement check used to see the comments as separate voices. It still
+    reads the thread behind the story (`disagree.deepen` fetches it), so the disagreement check is not
+    blind, but a list of five comments that disagree with each other now reads as one item.
+    """
+    kept, seen, folded = [], {}, 0
+    for it in items:
+        title = (it.title or "").strip()
+        is_comment = title.startswith(COMMENT_PREFIX)
+        key = re.sub(r"\W+", " ", (title[len(COMMENT_PREFIX):] if is_comment else title).lower()).strip()
+        if not key:
+            kept.append(it)
+            continue
+        if key in seen:
+            if is_comment:
+                host = seen[key]
+                host.extra["same_thread_comments"] = host.extra.get("same_thread_comments", 0) + 1
+                folded += 1
+                continue
+            kept.append(it)
+            continue
+        seen[key] = it
+        kept.append(it)
+    return kept, folded
+
+
 def _why(notes: list, limit: int = 4) -> list:
     """The reasons shown for one result. The relevance line and any cap are never dropped: they are
     what explains the number, and a popularity note is not worth the space instead."""
@@ -196,6 +238,9 @@ def render_markdown(res: dict) -> str:
         L.append(f"- {r['source']}: {r['why']}")
     if res["fallback_sources_added"]:
         L.append(f"- fallback added: {', '.join(res['fallback_sources_added'])}")
+    if res.get("duplicates_collapsed") or res.get("comments_folded"):
+        L.append(f"- collapsed before ranking: {res.get('duplicates_collapsed', 0)} duplicate page(s), "
+                 f"{res.get('comments_folded', 0)} comment(s) folded into their parent thread")
     L += ["", "## Evidence (highest trust first)"]
     for e in res["evidence"]:
         flags = f" [{' '.join(e['flags'])}]" if e.get("flags") else ""
