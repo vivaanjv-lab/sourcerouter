@@ -45,18 +45,42 @@ def gather(question: str, sources: list[str] | None = None, per_source: int = 6,
     notes = {r.source: r.note for r in results if r.note}
     used_fallback = []
     if not sources and not routed:
+        filled = 0
         for fb in fallback:
-            if len([r for r in results if r.items]) >= 2:
+            if not _needs_widening(results, filled):
                 break
             if fb in names or fb == "social":
                 continue
             r = READERS[fb](keywords(question), per_source)
             names.append(fb); used_fallback.append(fb); results.append(r)
+            if r.items:
+                filled += 1
             if r.skipped: skipped[r.source] = r.skipped
             if r.error: errors[r.source] = r.error
             if r.note: notes[r.source] = r.note
     return {"qtype": qtype, "plan": plan, "results": results, "items": [it for r in results for it in r.items],
             "skipped": skipped, "errors": errors, "notes": notes, "fallback": used_fallback}
+
+
+def _needs_widening(results: list, filled: int) -> bool:
+    """Whether the plan has a hole a source outside it should fill.
+
+    The old rule was "fewer than two routed sources answered", which is blind to the case that matters:
+    three routed sources, one of them comes back empty, two answer - so the run keeps a two-source answer
+    and never tries the fourth source that was next in line for the question type. Measured 2026-12-15
+    on an opinion question where Reddit was refused: reddit returned nothing, hn and web returned weak
+    keyword matches, and YouTube - the fourth source for an opinion question - never ran, though it was
+    the one with real evidence on the question.
+
+    So a hole is either a plan that could not fill two sources at all, or a routed source that came back
+    empty. `filled` counts the fallbacks that have answered so far: one answer closes one hole, and the
+    loop stops as soon as the holes are closed.
+    """
+    answered = len([r for r in results if r.items])
+    empty = len([r for r in results if not r.items])
+    if answered < 2:
+        return True
+    return empty - filled >= 1
 
 
 def rank(items: list, question: str, top: int = 8) -> dict:

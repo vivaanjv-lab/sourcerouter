@@ -62,3 +62,34 @@ def test_the_web_reader_shortens_the_query_before_giving_up(monkeypatch):
     res = web.read("uv vs pip for CI in a monorepo", 5)
     assert len(seen) == 2 and len(seen[1].split()) <= 3
     assert res.items and "shorter query" in res.note
+
+
+def test_one_empty_routed_source_widens_even_when_two_answered(monkeypatch):
+    """His shape, 2026-12-16: an opinion question routed to three sources, one came back empty and the
+    other two returned weak keyword matches. The old rule counted the two that answered, called the plan
+    good, and never tried the source next in line - which was the one with real evidence."""
+    from sourcerouter import rerank
+    monkeypatch.delenv("SOURCEROUTER_LLM_KEY", raising=False)
+    monkeypatch.setattr(rerank, "enabled", lambda: False)
+    question = "which AI coding agent is best for autonomous multi-step work"
+    planned = [s for s, _ in router.route(question)[1]]
+    assert len(planned) == 3
+    thin = Item("hn", "AI agents that execute business workflows", "https://news.ycombinator.com/item?id=2",
+                text="ai agents workflows")
+    calls = _install(monkeypatch, {"hn": [thin], planned[2]: [thin]})
+    res = engine.research(question, use_memory=False, deep=False)
+    outside = [c for c in calls if c not in planned]
+    assert outside, "a routed source came back empty, so a source outside the plan must be tried"
+    assert res["fallback_sources_added"]
+
+
+def test_needs_widening_counts_holes_not_sources():
+    class R:
+        def __init__(self, items):
+            self.items = items
+    two_answered_one_empty = [R([1]), R([1]), R([])]
+    assert engine._needs_widening(two_answered_one_empty, filled=0) is True
+    assert engine._needs_widening(two_answered_one_empty, filled=1) is False   # one fallback closed it
+    assert engine._needs_widening([R([1]), R([1]), R([1])], filled=0) is False
+    assert engine._needs_widening([R([1]), R([]), R([])], filled=0) is True    # under two answered
+    assert engine._needs_widening([R([1]), R([]), R([])], filled=1) is True    # one hole still open
