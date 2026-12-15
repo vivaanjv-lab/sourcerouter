@@ -163,8 +163,8 @@ research(q, sources=["stackoverflow", "github"], routed=True)   # an error: answ
 `routed=True` uses exactly the routed sources with no fallback. The response says which mode ran
 (`routing_mode`) and what each source was asked (`routing`), and anything unread is still listed.
 `SKILL.md` carries the judgement table a calling model should apply: version and API questions to docs
-and GitHub, "why does this break" to Stack Overflow and GitHub issues, opinion and comparisons to HN
-and Reddit. The default is deliberately unchanged, because routing that is clever by default is routing
+and GitHub, "why does this break" to Stack Overflow and GitHub issues, opinion and comparisons to HN,
+Reddit and YouTube. The default is deliberately unchanged, because routing that is clever by default is routing
 that silently misses evidence.
 
 ## Version and date awareness

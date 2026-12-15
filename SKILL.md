@@ -28,7 +28,7 @@ fewer readers and gets less noise.
 |---|---|---|
 | a version, API, config or "how does X work" question | `sources=["github","web"]` | release notes, the repo and the official docs are the primary evidence; discussion adds noise |
 | "why does this break", an error, a stack trace | `sources=["stackoverflow","github"]` | the accepted answer and the issue that reproduces it |
-| opinion, comparison, "is it worth it", "X vs Y" | `sources=["hn","reddit","web"]` | people who used it, and where they argue |
+| opinion, comparison, "is it worth it", "X vs Y" | `sources=["hn","reddit","youtube"]` | people who used it, where they argue, and video comparisons; add `web` for written reviews |
 | news, a release, "what changed" | `sources=["hn","web"]` | the announcement and the discussion of it |
 | you do not know | nothing | let it route, and read `routing` in the response to see what it chose and why |
 

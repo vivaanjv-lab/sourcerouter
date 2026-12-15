@@ -83,3 +83,14 @@ def test_the_response_says_which_mode_it_used(monkeypatch):
     assert engine.research("q about python", use_memory=False, routed=True, deep=False)["routing_mode"] == "routed, no fallback"
     assert engine.research("q about python", use_memory=False, deep=False)["routing_mode"] == "routed with fallback"
     assert engine.research("q about python", sources=["web"], use_memory=False, deep=False)["routing_mode"] == "restricted by caller"
+
+
+def test_an_opinion_question_runs_youtube_and_keeps_web_next_in_line():
+    """YouTube needs no credentials and answers "which tool is better" with someone using the tools;
+    web search answered the same question with pages that merely contain the words. So YouTube takes
+    the third slot and web moves to fourth, still reachable when a routed source comes back empty."""
+    qtype, plan = router.route("which AI coding agent is best for autonomous multi-step work")
+    assert qtype == "opinion"
+    assert [s for s, _ in plan] == ["reddit", "hn", "youtube"]
+    order = [s for s, _ in router.ROUTES["opinion"]]
+    assert order.index("youtube") < order.index("web")
