@@ -94,3 +94,20 @@ def test_an_opinion_question_runs_youtube_and_keeps_web_next_in_line():
     assert [s for s, _ in plan] == ["reddit", "hn", "youtube"]
     order = [s for s, _ in router.ROUTES["opinion"]]
     assert order.index("youtube") < order.index("web")
+
+
+def test_the_response_says_when_the_plan_was_wrong(monkeypatch):
+    """A run whose evidence came mostly from sources the plan did not include has a wrong plan, and a
+    calling model can only override the route next time if the response says so."""
+    from sourcerouter import rerank
+    monkeypatch.delenv("SOURCEROUTER_LLM_KEY", raising=False)
+    monkeypatch.setattr(rerank, "enabled", lambda: False)
+    from sourcerouter.models import Item
+    q = "which AI coding agent is best for autonomous multi-step work"
+    calls = []
+    good = Item("web", "Comparing AI coding agents in practice", "https://example.com/agents",
+                text="ai coding agent comparison autonomous work claude grok", score=120)
+    _install(monkeypatch, calls, {"web": [good]})
+    res = engine.research(q, use_memory=False, deep=False)
+    assert "web" in res["plan_wrong"]
+    assert "sources=[" in res["plan_wrong"]

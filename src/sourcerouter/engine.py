@@ -152,6 +152,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
                                          "actually disagree; snippets alone are headlines")
             disagreements, dmethod = disagree.analyse(shown, question)
     cc = trust.cross_check(shown)
+    plan_wrong = _plan_verdict(plan, results, used_fallback, shown)
     if disagreements:
         cc["disagreement"] = True
         cc["notes"].append(f"{len(disagreements)} topic(s) where sources take opposite positions; "
@@ -162,6 +163,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "routing": [{"source": s, "why": w} for s, w in plan],
         "routing_mode": "restricted by caller" if sources else ("routed, no fallback" if routed else "routed with fallback"),
         "fallback_sources_added": used_fallback,
+        "plan_wrong": plan_wrong,
         "duplicates_collapsed": collapsed,
         "comments_folded": folded,
         "verdict": evidence.verdict(shown, errors, skipped),
@@ -323,6 +325,32 @@ def _why(notes: list, limit: int = 4) -> list:
     return rest + key
 
 
+def _plan_verdict(plan: list, results: list, used_fallback: list, shown: list) -> str:
+    """Say when the plan was wrong for the question, not only that a source came back empty.
+
+    A source that returns nothing is a fact about the source. A run whose shown results come mostly from
+    sources the plan did not include is a fact about the plan, and the calling model can only override
+    the route for the next question if the response says so. Measured 2026-12-16 on his run: the plan
+    was reddit, hn, web; reddit was refused, and the answer rested on keyword pages from hn and web.
+    """
+    if not shown:
+        return ""
+    planned = {s for s, _ in plan}
+    empty = [r.source for r in results if r.source in planned and not r.items]
+    outside = sorted({e.source for e in shown if e.source not in planned})
+    from_outside = [e for e in shown if e.source not in planned]
+    if not outside:
+        return ""
+    share = len(from_outside) / len(shown)
+    if not empty and share < 0.5:
+        return ""
+    said = (f"{len(from_outside)} of {len(shown)} shown results came from {', '.join(outside)}, which the "
+            f"plan for this question did not include")
+    if empty:
+        said = f"{', '.join(empty)} returned nothing and " + said
+    return said + "; pass `sources=[...]` when the question does not match the route."
+
+
 def render_markdown(res: dict) -> str:
     v = res.get("verdict") or {}
     L = [f"# {res['question']}", f"Type: **{res['question_type']}**", ""]
@@ -335,6 +363,8 @@ def render_markdown(res: dict) -> str:
         L.append(f"- {r['source']}: {r['why']}")
     if res["fallback_sources_added"]:
         L.append(f"- fallback added: {', '.join(res['fallback_sources_added'])}")
+    if res.get("plan_wrong"):
+        L.append(f"- **the plan was wrong for this question**: {res['plan_wrong']}")
     if res.get("duplicates_collapsed") or res.get("comments_folded"):
         L.append(f"- collapsed before ranking: {res.get('duplicates_collapsed', 0)} duplicate page(s), "
                  f"{res.get('comments_folded', 0)} comment(s) folded into their parent thread")

@@ -98,6 +98,9 @@ class Ink:
     def bad(self, s):
         return self._w("33", s)
 
+    def warn(self, s):
+        return self._w("33", s)
+
     def rule(self, n, ch="─"):
         if not self.unicode:
             ch = "-"
@@ -190,6 +193,8 @@ def human(res: dict, version: str = "") -> str:
     if res.get("fallback_sources_added"):
         line += f"  ·  fallback added: {', '.join(res['fallback_sources_added'])}"
     L += _wrap(line, W)
+    if res.get("plan_wrong"):
+        L += ["  " + ink.warn("plan was wrong  ") + ln for ln in _wrap(res["plan_wrong"], body - 4, "  ")]
     L.append("")
 
     # ---- the answer the caller wrote, when the tool produced one -------------------------
