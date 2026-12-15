@@ -65,6 +65,17 @@ def _bing(query, limit):
     return items
 
 
+def _search(qq: str, limit: int):
+    """DuckDuckGo, then Bing, on one query string."""
+    try:
+        return _ddg(qq, limit)
+    except Exception as first:
+        try:
+            return _bing(qq, limit)
+        except Exception as second:
+            raise RuntimeError(f"DuckDuckGo: {first}; Bing: {second}")
+
+
 def read(query: str, limit: int = 8) -> ReaderResult:
     qq = build(query)
     key = os.environ.get("TAVILY_API_KEY")
@@ -77,18 +88,29 @@ def read(query: str, limit: int = 8) -> ReaderResult:
             if not items:
                 return ReaderResult("web", [], skipped="no web results matched: " + note(query, qq))
             return ReaderResult("web", items)
+        widened = ""
         try:
-            items = _ddg(qq, limit)
+            items = _search(qq, limit)
         except Exception as first:
+            # Before giving up on the web, ask the same index a shorter question: a long ANDed query is
+            # the most common reason a search engine returns nothing, and the shortest version is the
+            # subject of the question without its modifiers.
+            short = " ".join(qq.split()[:3]) if len(qq.split()) > 3 else ""
+            if not short:
+                raise
             try:
-                items = _bing(qq, limit)
-            except Exception as second:
-                raise RuntimeError(f"DuckDuckGo: {first}; Bing: {second}")
+                items = _search(short, limit)
+                widened = f"; the full query returned nothing, so this is the shorter query {short!r}"
+            except Exception:
+                raise first
         raw = len(items)
-        items = keep_relevant(items, qq)
+        items = keep_relevant(items, qq.split()[0] if widened else qq)
         if not items:
             return ReaderResult("web", [], skipped="no web results matched: " + note(query, qq)
                                 + (f" ({raw} came back, none mentioned the query)" if raw else ""))
-        return ReaderResult("web", items)
+        res = ReaderResult("web", items)
+        if widened:
+            res.note = "web search" + widened
+        return res
     except Exception as e:
         return ReaderResult("web", [], error=f"couldn't read web search ({qq!r}): {type(e).__name__}: {e}")

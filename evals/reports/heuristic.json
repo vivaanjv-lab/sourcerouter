@@ -2,20 +2,20 @@
  "summary": {
   "tag": "heuristic",
   "cases": 20,
-  "passed": 19,
+  "passed": 20,
   "skipped": 0,
-  "pass_rate": 0.95,
+  "pass_rate": 1.0,
   "per_check": {
    "type": "20/20",
    "answerable": "18/18",
-   "source": "17/18",
+   "source": "18/18",
    "terms": "18/18",
    "refuses": "2/2",
    "says_why": "2/2"
   },
   "model": "off (heuristic only)",
-  "mean_secs": 7.9,
-  "note": "after folding comment families; q12 fails as it did before the change, on source availability (only web returned)"
+  "mean_secs": 3.9,
+  "note": "after widening: the fallback can reach a reader outside the plan, and the web reader shortens the query before giving up"
  },
  "rows": [
   {
@@ -46,21 +46,21 @@
      "detail": "docker+permission"
     }
    ],
-   "evidence": 8,
+   "evidence": 7,
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "5 of 7 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
-    "evidence_count": 8,
-    "citeable": 6,
+    "evidence_count": 7,
+    "citeable": 5,
     "sources": [
      "github",
      "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 5.2,
+   "secs": 6.2,
    "error": ""
   },
   {
@@ -105,7 +105,7 @@
     ],
     "unread": []
    },
-   "secs": 1.6,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -151,7 +151,7 @@
     ],
     "unread": []
    },
-   "secs": 5.3,
+   "secs": 5.9,
    "error": ""
   },
   {
@@ -196,7 +196,7 @@
     ],
     "unread": []
    },
-   "secs": 1.5,
+   "secs": 1.8,
    "error": ""
   },
   {
@@ -241,7 +241,7 @@
     ],
     "unread": []
    },
-   "secs": 10.7,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -286,7 +286,7 @@
     ],
     "unread": []
    },
-   "secs": 5.3,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -330,7 +330,7 @@
     ],
     "unread": []
    },
-   "secs": 12.0,
+   "secs": 1.4,
    "error": ""
   },
   {
@@ -365,10 +365,10 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "8 of 8 results cover the question (from hn, reddit, web)",
+    "reason": "7 of 8 results cover the question (from hn, reddit, web)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 8,
+    "citeable": 7,
     "sources": [
      "hn",
      "reddit",
@@ -376,7 +376,7 @@
     ],
     "unread": []
    },
-   "secs": 16.7,
+   "secs": 6.0,
    "error": ""
   },
   {
@@ -422,7 +422,7 @@
     ],
     "unread": []
    },
-   "secs": 21.6,
+   "secs": 8.1,
    "error": ""
   },
   {
@@ -468,7 +468,7 @@
     ],
     "unread": []
    },
-   "secs": 21.5,
+   "secs": 5.9,
    "error": ""
   },
   {
@@ -513,15 +513,15 @@
     ],
     "unread": []
    },
-   "secs": 4.8,
+   "secs": 1.9,
    "error": ""
   },
   {
    "id": "q12",
    "question": "FastAPI background tasks vs Celery for background jobs",
-   "status": "fail",
+   "status": "pass",
    "skipped_because": [],
-   "passed": false,
+   "passed": true,
    "checks": [
     {
      "check": "type",
@@ -535,8 +535,8 @@
     },
     {
      "check": "source",
-     "ok": false,
-     "detail": "web (wanted one of stackoverflow,github,hn,reddit)"
+     "ok": true,
+     "detail": "reddit,web (wanted one of stackoverflow,github,hn,reddit)"
     },
     {
      "check": "terms",
@@ -558,7 +558,7 @@
     ],
     "unread": []
    },
-   "secs": 7.5,
+   "secs": 5.5,
    "error": ""
   },
   {
@@ -603,7 +603,7 @@
     ],
     "unread": []
    },
-   "secs": 7.6,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -648,7 +648,7 @@
     ],
     "unread": []
    },
-   "secs": 7.9,
+   "secs": 7.7,
    "error": ""
   },
   {
@@ -694,7 +694,7 @@
     ],
     "unread": []
    },
-   "secs": 8.1,
+   "secs": 6.0,
    "error": ""
   },
   {
@@ -729,17 +729,17 @@
    "verdict": {
     "answerable": true,
     "confidence": "high",
-    "reason": "5 of 8 results cover the question (from github, stackoverflow)",
+    "reason": "6 of 8 results cover the question (from github, stackoverflow)",
     "best_id": "E1",
     "evidence_count": 8,
-    "citeable": 5,
+    "citeable": 6,
     "sources": [
      "github",
      "stackoverflow"
     ],
     "unread": []
    },
-   "secs": 3.8,
+   "secs": 1.7,
    "error": ""
   },
   {
@@ -785,7 +785,7 @@
     ],
     "unread": []
    },
-   "secs": 2.5,
+   "secs": 2.8,
    "error": ""
   },
   {
@@ -831,7 +831,7 @@
     ],
     "unread": []
    },
-   "secs": 3.9,
+   "secs": 1.3,
    "error": ""
   },
   {
@@ -871,7 +871,7 @@
     ],
     "unread": []
    },
-   "secs": 5.5,
+   "secs": 5.8,
    "error": ""
   },
   {
@@ -894,16 +894,16 @@
     {
      "check": "says_why",
      "ok": true,
-     "detail": "2 results came back and none of them covers the question's terms well "
+     "detail": "1 results came back and none of them covers the question's terms well "
     }
    ],
-   "evidence": 2,
+   "evidence": 1,
    "verdict": {
     "answerable": false,
     "confidence": "low",
-    "reason": "2 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
+    "reason": "1 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer",
     "best_id": "E1",
-    "evidence_count": 2,
+    "evidence_count": 1,
     "citeable": 0,
     "sources": [
      "reddit"
@@ -912,7 +912,7 @@
      "hn"
     ]
    },
-   "secs": 4.5,
+   "secs": 2.4,
    "error": ""
   }
  ]

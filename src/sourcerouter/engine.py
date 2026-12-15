@@ -21,8 +21,18 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
     qtype, plan = router.route(question, boost)
     if sources:
         plan = [(s, "requested by caller") for s in sources if s in READERS]
-    # try planned sources; if some are skipped/failed, fall back to the next routed ones
-    fallback = [s for s, _ in router.ROUTES["general"] + router.ROUTES[qtype] if s not in [p[0] for p in plan]]
+    # Try the planned sources; if too few of them come back with anything, widen to the next routed
+    # ones and then to every reader, in a fixed order. Measured 2026-12-15: "FastAPI background tasks vs
+    # Celery" routed to reddit, hn and web, hn had nothing and reddit was refused at that moment, so the
+    # answer came from one source type - the plan had no source left to widen to, because for an opinion
+    # question every routed source is already in the plan.
+    planned = [p[0] for p in plan]
+    widen = [s for s, _ in router.ROUTES[qtype] + router.ROUTES["general"]]
+    widen += ["github", "stackoverflow", "web", "hn", "reddit"]
+    fallback = []
+    for s in widen:
+        if s not in planned and s not in fallback:
+            fallback.append(s)
     names = [p[0] for p in plan]
     with ThreadPoolExecutor(max_workers=4) as ex:
         results = list(ex.map(lambda n: READERS[n](keywords(question), per_source), names))

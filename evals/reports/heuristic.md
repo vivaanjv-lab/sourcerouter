@@ -1,12 +1,12 @@
-# eval: heuristic (after folding comment families, 7.9s per question)
+# eval: heuristic (after widening, 3.9s per question)
 
-19/20 graded passed (95%); 0 skipped
+20/20 graded passed (100%); 0 skipped
 
-Per check: type 20/20, answerable 18/18, source 17/18, terms 18/18, refuses 2/2, says_why 2/2
+Per check: type 20/20, answerable 18/18, source 18/18, terms 18/18, refuses 2/2, says_why 2/2
 
 | id | result | type | evidence | failed checks |
 |---|---|---|---|---|
-| q01 | PASS | troubleshoot | 8 | - |
+| q01 | PASS | troubleshoot | 7 | - |
 | q02 | PASS | code | 8 | - |
 | q03 | PASS | opinion | 8 | - |
 | q04 | PASS | code | 8 | - |
@@ -17,7 +17,7 @@ Per check: type 20/20, answerable 18/18, source 17/18, terms 18/18, refuses 2/2,
 | q09 | PASS | opinion | 8 | - |
 | q10 | PASS | opinion | 8 | - |
 | q11 | PASS | code | 8 | - |
-| q12 | FAIL | opinion | 8 | source: web (wanted one of stackoverflow,github,hn,reddit) |
+| q12 | PASS | opinion | 8 | - |
 | q13 | PASS | code | 5 | - |
 | q14 | PASS | troubleshoot | 8 | - |
 | q15 | PASS | opinion | 8 | - |
@@ -25,4 +25,4 @@ Per check: type 20/20, answerable 18/18, source 17/18, terms 18/18, refuses 2/2,
 | q17 | PASS | code | 8 | - |
 | q18 | PASS | code | 8 | - |
 | q19 | PASS | general | 3 | - |
-| q20 | PASS | general | 2 | - |
+| q20 | PASS | general | 1 | - |
