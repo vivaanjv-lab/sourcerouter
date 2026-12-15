@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EntityMap — Vivaan Vora</title>
+<meta name="description" content="The entities this site covers, each with quoted evidence and typed relations, published as entitymap.json against the EntityMap v1.0 specification.">
+<link rel="canonical" href="https://vivaanvora.tech/entitymap.html">
+<link rel="alternate" type="application/json" href="https://vivaanvora.tech/entitymap.json">
+<link rel="entitymap" type="application/json" href="https://vivaanvora.tech/entitymap.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root{
+    --bg:#0c0c11; --panel:#13131b;
+    --line:rgba(255,255,255,.10);
+    --fg:#ececf3; --dim:#9a9aad; --dim-2:#66667a;
+    --accent:#8fd6b4; --accent-line:rgba(143,214,180,.34);
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.65;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 72px}
+  .top{display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .top a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--dim);border:0}
+  .top a:hover{color:var(--fg)}
+  .top .who{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--dim-2)}
+  .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);padding-top:40px}
+  h1{font-size:clamp(28px,7.4vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin-top:10px}
+  .sub{margin-top:14px;color:var(--dim);font-size:16px;max-width:62ch}
+  .meta{margin-top:18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--dim-2);
+    display:flex;flex-wrap:wrap;gap:4px 18px}
+  .meta a{border:0;display:inline-flex;align-items:center;min-height:44px}
+  nav.toc{margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:2px 16px}
+  nav.toc a{font-family:var(--mono);font-size:12px;letter-spacing:.04em;display:inline-flex;align-items:center;
+    min-height:44px;min-width:44px;padding:0 6px;border:0;color:var(--dim)}
+  nav.toc a:hover{color:var(--fg)}
+  section.ent{margin-top:44px;scroll-margin-top:20px}
+  .type{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2)}
+  h2{font-size:clamp(22px,5.6vw,30px);letter-spacing:-.02em;font-weight:600;margin-top:6px}
+  .id{font-family:var(--mono);font-size:11px;color:var(--dim-2);margin-left:8px;letter-spacing:.06em}
+  .desc{margin-top:10px;font-size:15.5px;color:var(--fg);max-width:64ch}
+  .rels{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;font-family:var(--mono);font-size:11.5px;color:var(--dim-2)}
+  .rels .r{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+  .rels .r a{display:inline-flex;align-items:center;min-height:44px}
+  .rels .p{color:var(--accent);letter-spacing:.1em}
+  blockquote{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;font-size:15px;color:var(--fg)}
+  blockquote p{overflow-wrap:break-word}
+  cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--dim-2);line-height:1.5}
+  cite a{display:inline-flex;align-items:center;min-height:44px;border-bottom-color:transparent}
+  cite a:hover{border-bottom-color:var(--accent-line)}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+  footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px;border:0}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/">← Vivaan Vora</a>
+    <span class="who">entitymap</span>
+  </div>
+
+  <div class="lab">generated from entitymap.json</div>
+  <h1>EntityMap</h1>
+  <p class="sub">The things this site covers, what each one is, and the passages on the site that support the
+    description, quoted word for word. This page is generated from the JSON file next to it and never edited by hand.</p>
+  <div class="meta">
+    <span>publisher Vivaan Vora</span>
+    <span>version 1.0</span>
+    <span>generated 2026-12-15T23:21:32Z</span>
+    <a href="/entitymap.json">entitymap.json</a>
+  </div>
+
+  <nav class="toc">
+      <a href="#e_001">Vivaan Vora</a>
+      <a href="#e_002">sourcerouter</a>
+      <a href="#e_003">Paperbot</a>
+      <a href="#e_004">Vaari</a>
+      <a href="#e_005">Motion Lab</a>
+      <a href="#e_006">BrainPal</a>
+      <a href="#e_007">tools that show their work</a>
+      <a href="#e_008">MIT-WPU</a>
+  </nav>
+
+    <section class="ent" id="e_001">
+      <div class="type">Person<span class="id">e_001</span></div>
+      <h2>Vivaan Vora</h2>
+      <p class="desc">Computer Science and Engineering student in AI and Data Science at MIT-WPU, Pune, who builds small developer tools that show their evidence.</p>
+      <div class="rels"><span class="r"><span class="p">AFFILIATED_WITH</span> <a href="#e_008">MIT-WPU</a></span></div>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>I am in my second year of Computer Science and Engineering in AI and Data Science at MIT-WPU, Pune. Most of what I know came from building things badly first: a scraper that broke, a scheduler that double-booked, a study plan I ignored.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_001",
+  "name": "Vivaan Vora",
+  "description": "Computer Science and Engineering student in AI and Data Science at MIT-WPU, Pune, who builds small developer tools that show their evidence.",
+  "author": {
+    "@type": "Person",
+    "name": "Vivaan Vora",
+    "url": "https://vivaanvora.tech"
+  },
+  "alternateName": "vivaanjv-lab"
+}
+      </script>
+    </section>
+    <section class="ent" id="e_002">
+      <div class="type">SoftwareProduct<span class="id">e_002</span></div>
+      <h2>sourcerouter</h2>
+      <p class="desc">An open-source MCP server, CLI and skill that routes a question to the sources most likely to answer it, reads them, scores every result with the reasons behind the number, and returns cited evidence or says nothing answers.</p>
+      <div class="rels"><span class="r"><span class="p">AUTHORED_BY</span> <a href="#e_001">Vivaan Vora</a></span></div>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>sourcerouter decides where the evidence for this question actually lives, reads those places, scores every result with the reason behind the number, and hands your model cited evidence. When nothing answers, it says so.</p>
+        <cite><a href="https://vivaanvora.tech/sourcerouter">sourcerouter — an open-source MCP server that cites its sources</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>Cited evidence for coding agents. It works out where the answer to a question actually lives, reads those places, scores every result with the reasons behind the number, and says when nothing answers instead of guessing.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_002",
+  "name": "sourcerouter",
+  "description": "An open-source MCP server, CLI and skill that routes a question to the sources most likely to answer it, reads them, scores every result with the reasons behind the number, and returns cited evidence or says nothing answers.",
+  "author": {
+    "@type": "Person",
+    "name": "Vivaan Vora",
+    "url": "https://vivaanvora.tech"
+  },
+  "applicationCategory": "DeveloperApplication",
+  "isAccessibleForFree": true
+}
+      </script>
+    </section>
+    <section class="ent" id="e_003">
+      <div class="type">SoftwareProduct<span class="id">e_003</span></div>
+      <h2>Paperbot</h2>
+      <p class="desc">Paper trading for the Nifty 50, built for India, on simulated money only with no broker connection. In progress, with no public repository yet.</p>
+      <div class="rels"><span class="r"><span class="p">AUTHORED_BY</span> <a href="#e_001">Vivaan Vora</a></span></div>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>Paper trading for the Nifty 50, built for India. Simulated money only: no real orders, no broker connection, nothing that can lose anyone anything.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_003",
+  "name": "Paperbot",
+  "description": "Paper trading for the Nifty 50, built for India, on simulated money only with no broker connection. In progress, with no public repository yet.",
+  "author": {
+    "@type": "Person",
+    "name": "Vivaan Vora",
+    "url": "https://vivaanvora.tech"
+  },
+  "applicationCategory": "DeveloperApplication",
+  "isAccessibleForFree": true
+}
+      </script>
+    </section>
+    <section class="ent" id="e_004">
+      <div class="type">SoftwareProduct<span class="id">e_004</span></div>
+      <h2>Vaari</h2>
+      <p class="desc">A clinic token app for Pune clinics that handles the queue, the token and the wait without paper slips. In progress, with no public repository yet.</p>
+      <div class="rels"><span class="r"><span class="p">AUTHORED_BY</span> <a href="#e_001">Vivaan Vora</a></span></div>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>A clinic token app for Pune clinics: the queue, the token, the wait, without the paper slips.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_004",
+  "name": "Vaari",
+  "description": "A clinic token app for Pune clinics that handles the queue, the token and the wait without paper slips. In progress, with no public repository yet.",
+  "author": {
+    "@type": "Person",
+    "name": "Vivaan Vora",
+    "url": "https://vivaanvora.tech"
+  },
+  "applicationCategory": "DeveloperApplication",
+  "isAccessibleForFree": true
+}
+      </script>
+    </section>
+    <section class="ent" id="e_005">
+      <div class="type">SoftwareProduct<span class="id">e_005</span></div>
+      <h2>Motion Lab</h2>
+      <p class="desc">A component library of UI motion in plain HTML, CSS and JavaScript with no build step and no framework. The motion on this site comes from it.</p>
+      <div class="rels"><span class="r"><span class="p">AUTHORED_BY</span> <a href="#e_001">Vivaan Vora</a></span></div>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>A library of UI motion components, plain HTML, CSS and JS, no build step and no framework. The motion on this page comes from it.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_005",
+  "name": "Motion Lab",
+  "description": "A component library of UI motion in plain HTML, CSS and JavaScript with no build step and no framework. The motion on this site comes from it.",
+  "author": {
+    "@type": "Person",
+    "name": "Vivaan Vora",
+    "url": "https://vivaanvora.tech"
+  },
+  "applicationCategory": "DeveloperApplication",
+  "isAccessibleForFree": true
+}
+      </script>
+    </section>
+    <section class="ent" id="e_006">
+      <div class="type">SoftwareProduct<span class="id">e_006</span></div>
+      <h2>BrainPal</h2>
+      <p class="desc">An Instagram blocker for study hours that removes the app until the session ends. In progress, with no public repository yet.</p>
+      <div class="rels"><span class="r"><span class="p">AUTHORED_BY</span> <a href="#e_001">Vivaan Vora</a></span></div>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>An Instagram blocker for study hours. It does not ask nicely: when the block is on, the app is gone until the session ends.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_006",
+  "name": "BrainPal",
+  "description": "An Instagram blocker for study hours that removes the app until the session ends. In progress, with no public repository yet.",
+  "author": {
+    "@type": "Person",
+    "name": "Vivaan Vora",
+    "url": "https://vivaanvora.tech"
+  },
+  "applicationCategory": "DeveloperApplication",
+  "isAccessibleForFree": true
+}
+      </script>
+    </section>
+    <section class="ent" id="e_007">
+      <div class="type">ProprietaryTerm<span class="id">e_007</span></div>
+      <h2>tools that show their work</h2>
+      <p class="desc">This publisher&#x27;s phrase for software that exposes the reasoning behind its output: a score with its reasons, output checkable against its source, and a plain statement when there is no answer.</p>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>What I care about is tools that show their work: a number with a reason next to it, output you can check against the source, and a plain sentence when there is no answer.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_007",
+  "name": "tools that show their work",
+  "description": "This publisher's phrase for software that exposes the reasoning behind its output: a score with its reasons, output checkable against its source, and a plain statement when there is no answer."
+}
+      </script>
+    </section>
+    <section class="ent" id="e_008">
+      <div class="type">Organization<span class="id">e_008</span></div>
+      <h2>MIT-WPU</h2>
+      <p class="desc">MIT World Peace University, Pune, where this publisher studies Computer Science and Engineering in AI and Data Science.</p>
+      <blockquote data-publisher="Vivaan Vora">
+        <p>Second-year CSE in AI and Data Science at MIT-WPU, Pune. I build small, sharp tools: an agent that reads its sources before it answers, a paper-trading system that never touches real money, and a blocker that makes me sit down and study.</p>
+        <cite><a href="https://vivaanvora.tech/">Vivaan Vora — CSE student in AI and Data Science, Pune</a> — published by Vivaan Vora</cite>
+      </blockquote>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://vivaanvora.tech/entitymap.json#e_008",
+  "name": "MIT-WPU",
+  "description": "MIT World Peace University, Pune, where this publisher studies Computer Science and Engineering in AI and Data Science."
+}
+      </script>
+    </section>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/sourcerouter">sourcerouter</a>
+    <a href="/ai-info">AI info</a>
+    <a href="/sitemap">Sitemap</a>
+    <a href="/entitymap.json">entitymap.json</a>
+  </footer>
+</div>
+</body>
+</html>

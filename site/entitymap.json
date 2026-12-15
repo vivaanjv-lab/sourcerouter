@@ -1,0 +1,185 @@
+{
+  "version": "1.0",
+  "schema": "https://entitymap.org/spec/v1.0",
+  "publisher": {
+    "name": "Vivaan Vora",
+    "url": "https://vivaanvora.tech"
+  },
+  "generated": "2026-12-15T23:21:32Z",
+  "entities": [
+    {
+      "entityId": "e_001",
+      "@type": "Person",
+      "name": "Vivaan Vora",
+      "description": "Computer Science and Engineering student in AI and Data Science at MIT-WPU, Pune, who builds small developer tools that show their evidence.",
+      "alternateName": "vivaanjv-lab",
+      "relations": [
+        { "predicate": "AFFILIATED_WITH", "targetId": "e_008", "targetName": "MIT-WPU" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "c_001",
+          "text": "I am in my second year of Computer Science and Engineering in AI and Data Science at MIT-WPU, Pune. Most of what I know came from building things badly first: a scraper that broke, a scheduler that double-booked, a study plan I ignored.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "general"
+        }
+      ]
+    },
+    {
+      "entityId": "e_002",
+      "@type": "SoftwareProduct",
+      "name": "sourcerouter",
+      "description": "An open-source MCP server, CLI and skill that routes a question to the sources most likely to answer it, reads them, scores every result with the reasons behind the number, and returns cited evidence or says nothing answers.",
+      "relations": [
+        { "predicate": "AUTHORED_BY", "targetId": "e_001", "targetName": "Vivaan Vora" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "c_002",
+          "text": "sourcerouter decides where the evidence for this question actually lives, reads those places, scores every result with the reason behind the number, and hands your model cited evidence. When nothing answers, it says so.",
+          "sourceUrl": "https://vivaanvora.tech/sourcerouter",
+          "pageTitle": "sourcerouter — an open-source MCP server that cites its sources",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "technical"
+        },
+        {
+          "chunkId": "c_003",
+          "text": "Cited evidence for coding agents. It works out where the answer to a question actually lives, reads those places, scores every result with the reasons behind the number, and says when nothing answers instead of guessing.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "technical"
+        }
+      ]
+    },
+    {
+      "entityId": "e_003",
+      "@type": "SoftwareProduct",
+      "name": "Paperbot",
+      "description": "Paper trading for the Nifty 50, built for India, on simulated money only with no broker connection. In progress, with no public repository yet.",
+      "relations": [
+        { "predicate": "AUTHORED_BY", "targetId": "e_001", "targetName": "Vivaan Vora" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "c_004",
+          "text": "Paper trading for the Nifty 50, built for India. Simulated money only: no real orders, no broker connection, nothing that can lose anyone anything.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "general"
+        }
+      ]
+    },
+    {
+      "entityId": "e_004",
+      "@type": "SoftwareProduct",
+      "name": "Vaari",
+      "description": "A clinic token app for Pune clinics that handles the queue, the token and the wait without paper slips. In progress, with no public repository yet.",
+      "relations": [
+        { "predicate": "AUTHORED_BY", "targetId": "e_001", "targetName": "Vivaan Vora" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "c_005",
+          "text": "A clinic token app for Pune clinics: the queue, the token, the wait, without the paper slips.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "general"
+        }
+      ]
+    },
+    {
+      "entityId": "e_005",
+      "@type": "SoftwareProduct",
+      "name": "Motion Lab",
+      "description": "A component library of UI motion in plain HTML, CSS and JavaScript with no build step and no framework. The motion on this site comes from it.",
+      "relations": [
+        { "predicate": "AUTHORED_BY", "targetId": "e_001", "targetName": "Vivaan Vora" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "c_006",
+          "text": "A library of UI motion components, plain HTML, CSS and JS, no build step and no framework. The motion on this page comes from it.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "technical"
+        }
+      ]
+    },
+    {
+      "entityId": "e_006",
+      "@type": "SoftwareProduct",
+      "name": "BrainPal",
+      "description": "An Instagram blocker for study hours that removes the app until the session ends. In progress, with no public repository yet.",
+      "relations": [
+        { "predicate": "AUTHORED_BY", "targetId": "e_001", "targetName": "Vivaan Vora" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "c_007",
+          "text": "An Instagram blocker for study hours. It does not ask nicely: when the block is on, the app is gone until the session ends.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "general"
+        }
+      ]
+    },
+    {
+      "entityId": "e_007",
+      "@type": "ProprietaryTerm",
+      "name": "tools that show their work",
+      "description": "This publisher's phrase for software that exposes the reasoning behind its output: a score with its reasons, output checkable against its source, and a plain statement when there is no answer.",
+      "canonicalLabel": "explainable output",
+      "hasChunks": [
+        {
+          "chunkId": "c_008",
+          "text": "What I care about is tools that show their work: a number with a reason next to it, output you can check against the source, and a plain sentence when there is no answer.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "general"
+        }
+      ]
+    },
+    {
+      "entityId": "e_008",
+      "@type": "Organization",
+      "name": "MIT-WPU",
+      "description": "MIT World Peace University, Pune, where this publisher studies Computer Science and Engineering in AI and Data Science.",
+      "hasChunks": [
+        {
+          "chunkId": "c_009",
+          "text": "Second-year CSE in AI and Data Science at MIT-WPU, Pune. I build small, sharp tools: an agent that reads its sources before it answers, a paper-trading system that never touches real money, and a blocker that makes me sit down and study.",
+          "sourceUrl": "https://vivaanvora.tech/",
+          "pageTitle": "Vivaan Vora — CSE student in AI and Data Science, Pune",
+          "publisher": "Vivaan Vora",
+          "retrieved": "2026-12-15T23:21:32Z",
+          "contentType": "definition",
+          "audienceType": "general"
+        }
+      ]
+    }
+  ]
+}

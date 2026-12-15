@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI info — what this site is, in plain text</title>
+<meta name="description" content="What vivaanvora.tech is, who Vivaan Vora is, what each project does and its status, which pages cover what, and how to cite it. Written to be read by assistants and crawlers.">
+<link rel="canonical" href="https://vivaanvora.tech/ai-info">
+<link rel="entitymap" type="application/json" href="https://vivaanvora.tech/entitymap.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="AI info — vivaanvora.tech">
+<meta property="og:description" content="Who Vivaan Vora is, what each project does, and how to cite this site.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vivaanvora.tech/ai-info">
+<style>
+  :root{
+    --bg:#0c0c11; --panel:#13131b;
+    --line:rgba(255,255,255,.10);
+    --fg:#ececf3; --dim:#9a9aad; --dim-2:#66667a;
+    --accent:#8fd6b4;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.65;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,214,180,.34)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 72px}
+  .top{display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .top a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--dim);border:0}
+  .top a:hover{color:var(--fg)}
+  .top .who{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2)}
+  .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);padding-top:40px}
+  h1{font-size:clamp(28px,7.4vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin-top:10px}
+  .sub{margin-top:14px;color:var(--dim);font-size:16px;max-width:62ch}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2);
+    margin:40px 0 12px;font-weight:500;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{margin-top:12px;color:var(--fg);font-size:15.5px;max-width:64ch;overflow-wrap:break-word}
+  p.lede{color:var(--dim)}
+  dl{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:2px 16px;margin-top:6px}
+  dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2);padding:10px 0;border-top:1px solid var(--line)}
+  dd{font-size:15px;padding:10px 0;border-top:1px solid var(--line);min-width:0;overflow-wrap:break-word}
+  dd a{display:inline-flex;align-items:center;min-height:44px}
+  .proj{border-top:1px solid var(--line);padding:16px 0}
+  .proj:last-child{border-bottom:1px solid var(--line)}
+  .proj h3{font-size:17px;letter-spacing:-.01em;font-weight:600}
+  .proj .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2);margin-left:8px}
+  @media (max-width:520px){ .proj .st{display:block;margin:6px 0 0} }
+  .proj p{margin-top:6px;font-size:14.5px;color:var(--dim);max-width:62ch}
+  code{font-family:var(--mono);font-size:.92em;color:var(--fg);background:rgba(255,255,255,.05);padding:1px 3px;border-radius:4px;overflow-wrap:anywhere}
+  .pages{list-style:none}
+  .pages li{border-top:1px solid var(--line)}
+  .pages li:last-child{border-bottom:1px solid var(--line)}
+  .pages a{display:block;padding:14px 0;min-height:44px;border:0;color:var(--fg)}
+  .plinks{margin-top:4px}
+  .plinks a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+  .pages a:hover{color:var(--accent)}
+  .pages .u{display:block;font-size:15.5px}
+  .pages .d{display:block;font-size:14px;color:var(--dim);margin-top:3px}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+  footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px;border:0}
+  footer a:hover{color:var(--accent)}
+  @media (max-width:430px){
+    dl{grid-template-columns:1fr}
+    dt{padding-bottom:0;border-top:1px solid var(--line)}
+    dd{padding-top:2px;border-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/">← Vivaan Vora</a>
+    <span class="who">ai info</span>
+  </div>
+
+  <div class="lab">for assistants and crawlers</div>
+  <h1>What this site is, in plain text</h1>
+  <p class="sub">One page with the facts a person or a machine needs to describe this site correctly:
+    who I am, what each project does and whether it is real yet, which page covers what, and how to cite it.
+    No prose tricks, no claims that are not on a page or in a repository.</p>
+
+  <h2>What this site is</h2>
+  <p>The personal site of Vivaan Vora. It has two pages of content: a portfolio at <code>/</code> and a
+    project page for <code>sourcerouter</code> at <code>/sourcerouter</code>. Two machine-facing pages sit
+    beside them: this one, and <a href="/entitymap.html">an EntityMap</a>. Everything is static HTML, CSS and
+    JavaScript in one file per page, with no build step, no framework, no analytics and no requests to any
+    other domain.</p>
+
+  <h2>Who</h2>
+  <dl>
+    <dt>Name</dt><dd>Vivaan Vora</dd>
+    <dt>Based</dt><dd>Pune, India</dd>
+    <dt>Studying</dt><dd>Computer Science and Engineering, AI and Data Science, second year, MIT-WPU, Pune</dd>
+    <dt>Writes</dt><dd>Python, and plain HTML, CSS and JavaScript</dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/vivaanjv-lab">github.com/vivaanjv-lab</a></dd>
+    <dt>Contact</dt><dd>Open an issue on the sourcerouter repository. There is no contact form and no mailing list.</dd>
+  </dl>
+
+  <h2>Projects</h2>
+
+  <div class="proj">
+    <h3>sourcerouter <span class="st">live · open source · MIT · v0.3.0</span></h3>
+    <p>An MCP server, CLI and skill for coding agents. It classifies a question, routes it to the two or
+      three sources most likely to answer it (GitHub, Stack Overflow, Hacker News, Reddit, the web, YouTube,
+      and a thin social fallback), reads them, scores every result from 0 to 1 with the reasons behind the
+      number, and returns cited evidence with a verdict. When nothing answers it says so instead of
+      guessing. Python, no model inside, no API key required, free sources only.</p>
+    <p class="plinks"><a href="https://github.com/vivaanjv-lab/sourcerouter">Source on GitHub ↗</a></p>
+  </div>
+
+  <div class="proj">
+    <h3>Paperbot <span class="st">in progress · no public repository</span></h3>
+    <p>Paper trading for the Nifty 50, built for India. Simulated money only: no real orders, no broker
+      connection, nothing that can lose anyone anything.</p>
+  </div>
+
+  <div class="proj">
+    <h3>Vaari <span class="st">in progress · no public repository</span></h3>
+    <p>A clinic token app for Pune clinics: the queue, the token and the wait, without the paper slips.</p>
+  </div>
+
+  <div class="proj">
+    <h3>Motion Lab <span class="st">live</span></h3>
+    <p>A library of UI motion components in plain HTML, CSS and JavaScript, no build step and no framework.
+      The motion on this site comes from it.</p>
+    <p class="plinks"><a href="https://motion-lab-cz4.pages.dev">Live page ↗</a></p>
+  </div>
+
+  <div class="proj">
+    <h3>BrainPal <span class="st">in progress · no public repository</span></h3>
+    <p>An Instagram blocker for study hours. When the block is on, the app is gone until the session ends.</p>
+  </div>
+
+  <h2>Which page covers what</h2>
+  <ul class="pages">
+    <li><a href="/"><span class="u">Home</span><span class="d">Who he is, the five projects in short form, the
+      long version of the same, and contact.</span></a></li>
+    <li><a href="/sourcerouter"><span class="u">sourcerouter</span><span class="d">The full account of the one
+      shipped tool: a real captured run, the same question answered with and without evidence, the seven
+      sources, the five steps, the honest limits, and how to install it.</span></a></li>
+    <li><a href="/sitemap"><span class="u">Sitemap</span><span class="d">Every page and section, listed by hand.</span></a></li>
+    <li><a href="/entitymap.html"><span class="u">EntityMap</span><span class="d">The entities this site covers,
+      each with quoted evidence and typed relations.</span></a></li>
+  </ul>
+
+  <h2>What is not on this site</h2>
+  <p>No blog, no testimonials, no user counts, no funding claims and no benchmarks that are not reproducible
+    from the repository. The only measured numbers are the graded questions in the sourcerouter repository's
+    <code>evals/</code> directory, and the page states which run they come from.</p>
+
+  <h2>How to cite</h2>
+  <p>Vivaan Vora, "sourcerouter", <code>https://vivaanvora.tech/sourcerouter</code>. For the portfolio use
+    "Vivaan Vora", <code>https://vivaanvora.tech/</code>. Both pages carry a date of last change in the
+    EntityMap's <code>generated</code> field. If a claim here and a page disagree, the page and the
+    repository win.</p>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/sourcerouter">sourcerouter</a>
+    <a href="/sitemap">Sitemap</a>
+    <a href="/entitymap.html">EntityMap</a>
+    <a href="/llms.txt">llms.txt</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,6 +1,28 @@
 {
   "rewrites": [
-    { "source": "/sourcerouter", "destination": "/sourcerouter.html" },
-    { "source": "/sourcerouter/", "destination": "/sourcerouter.html" }
+    {
+      "source": "/sourcerouter",
+      "destination": "/sourcerouter.html"
+    },
+    {
+      "source": "/sourcerouter/",
+      "destination": "/sourcerouter.html"
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/sitemap.html"
+    },
+    {
+      "source": "/sitemap/",
+      "destination": "/sitemap.html"
+    },
+    {
+      "source": "/ai-info",
+      "destination": "/ai-info.html"
+    },
+    {
+      "source": "/ai-info/",
+      "destination": "/ai-info.html"
+    }
   ]
 }

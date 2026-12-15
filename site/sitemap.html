@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitemap — Vivaan Vora</title>
+<meta name="description" content="Every page on vivaanvora.tech, what each one is for, and the sections inside it: the portfolio, the sourcerouter project page, the AI info page and the EntityMap.">
+<link rel="canonical" href="https://vivaanvora.tech/sitemap">
+<link rel="entitymap" type="application/json" href="https://vivaanvora.tech/entitymap.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="Sitemap — Vivaan Vora">
+<meta property="og:description" content="Every page on vivaanvora.tech and what each one is for.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vivaanvora.tech/sitemap">
+<style>
+  :root{
+    --bg:#0c0c11; --bg-2:#0f0f15; --panel:#13131b;
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+    --fg:#ececf3; --dim:#9a9aad; --dim-2:#66667a;
+    --accent:#8fd6b4; --accent-line:rgba(143,214,180,.34);
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 72px}
+  .top{display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .top a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--dim)}
+  .top a:hover{color:var(--fg)}
+  .top .who{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2)}
+  .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);padding-top:40px}
+  h1{font-size:clamp(30px,8vw,44px);line-height:1.06;letter-spacing:-.03em;font-weight:600;margin-top:10px}
+  .sub{margin-top:14px;color:var(--dim);font-size:16px;max-width:60ch}
+  h2{font-size:13px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2);
+    margin:40px 0 6px;font-weight:500}
+  ul{list-style:none;display:grid;gap:2px}
+  li{border-top:1px solid var(--line)}
+  li:last-child{border-bottom:1px solid var(--line)}
+  .row{display:block;padding:14px 4px;min-height:44px}
+  .row .u{display:block;font-size:16.5px;color:var(--fg)}
+  .row .u span{color:var(--accent)}
+  .row .d{display:block;margin-top:4px;font-size:14px;color:var(--dim);max-width:58ch}
+  a.row:hover .u{color:var(--accent)}
+  .sects{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
+  .sects a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 6px;font-family:var(--mono);font-size:12px;
+    letter-spacing:.06em;color:var(--dim);border-bottom:1px solid transparent}
+  .sects a:hover{color:var(--fg);border-bottom-color:var(--accent-line)}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+  footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/">← Vivaan Vora</a>
+    <span class="who">sitemap</span>
+  </div>
+
+  <div class="lab">every page, by hand</div>
+  <h1>Sitemap</h1>
+  <p class="sub">This site is five files and one tool. Here is each page, what it is for, and the sections
+    inside it. Nothing here is generated, so nothing here can drift out of date without me seeing it.</p>
+
+  <h2>Pages</h2>
+  <ul>
+    <li>
+      <a class="row" href="/">
+        <span class="u">Home <span>·</span> portfolio</span>
+        <span class="d">Who I am, the five things I have built, the short version and the long one, and how to reach me.</span>
+      </a>
+      <div class="sects">
+        <a href="/#work">Work</a>
+        <a href="/#about">About</a>
+        <a href="/#v3lab">Interactive demos</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </li>
+    <li>
+      <a class="row" href="/sourcerouter">
+        <span class="u">sourcerouter <span>·</span> the project page</span>
+        <span class="d">The one shipped tool: an open-source MCP server, CLI and skill that picks where the evidence
+          for a question lives, reads it, scores every result with the reasons, and cites it.</span>
+      </a>
+      <div class="sects">
+        <a href="/sourcerouter#v3run">Run</a>
+        <a href="/sourcerouter#evidence">Evidence</a>
+        <a href="/sourcerouter#sources">Sources</a>
+        <a href="/sourcerouter#how">How it works</a>
+        <a href="/sourcerouter#limits">Limits</a>
+        <a href="/sourcerouter#install">Install</a>
+      </div>
+    </li>
+    <li>
+      <a class="row" href="/ai-info">
+        <span class="u">AI info <span>·</span> for assistants and crawlers</span>
+        <span class="d">The same facts in one plain page: what this site is, who I am, what each project does, and how to cite it.</span>
+      </a>
+    </li>
+    <li>
+      <a class="row" href="/entitymap.html">
+        <span class="u">EntityMap <span>·</span> machine-readable</span>
+        <span class="d">The entities this site covers, each with quoted evidence and typed relations, published as
+          <code>entitymap.json</code> against the EntityMap v1.0 specification.</span>
+      </a>
+    </li>
+  </ul>
+
+  <h2>Elsewhere</h2>
+  <ul>
+    <li>
+      <a class="row" href="https://github.com/vivaanjv-lab" target="_blank" rel="noopener">
+        <span class="u">github.com/vivaanjv-lab <span>↗</span></span>
+        <span class="d">The code. sourcerouter is the repository that is finished enough to read.</span>
+      </a>
+    </li>
+    <li>
+      <a class="row" href="https://github.com/vivaanjv-lab/sourcerouter" target="_blank" rel="noopener">
+        <span class="u">sourcerouter source <span>↗</span></span>
+        <span class="d">MCP server, CLI, skill, tests and the graded question set in <code>evals/</code>.</span>
+      </a>
+    </li>
+    <li>
+      <a class="row" href="https://motion-lab-cz4.pages.dev" target="_blank" rel="noopener">
+        <span class="u">Motion Lab <span>↗</span></span>
+        <span class="d">The component library the motion on this site comes from. Plain HTML, CSS and JS.</span>
+      </a>
+    </li>
+  </ul>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/sourcerouter">sourcerouter</a>
+    <a href="/ai-info">AI info</a>
+    <a href="/entitymap.html">EntityMap</a>
+    <a href="/sitemap.xml">sitemap.xml</a>
+    <a href="/llms.txt">llms.txt</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vivaan Vora — student, building tools that show their work</title>
-<meta name="description" content="Second-year CSE student in AI and Data Science at MIT-WPU, Pune. Builds sourcerouter, Paperbot, Vaari, Motion Lab and BrainPal.">
-<meta property="og:title" content="Vivaan Vora">
-<meta property="og:description" content="Second-year CSE student in AI and Data Science at MIT-WPU, Pune. I build tools that show their work: sourcerouter, Paperbot, Vaari, Motion Lab, BrainPal.">
+<title>Vivaan Vora — CSE student in AI and Data Science, Pune</title>
+<meta name="description" content="Vivaan Vora is a second-year Computer Science and Engineering student in AI and Data Science at MIT-WPU, Pune. He builds developer tools in Python and plain HTML, CSS and JS: sourcerouter, an open-source MCP server that cites its sources, plus Paperbot, Vaari, Motion Lab and BrainPal.">
+<meta property="og:title" content="Vivaan Vora — CSE student in AI and Data Science, Pune">
+<meta property="og:description" content="Second-year CSE student in AI and Data Science at MIT-WPU, Pune. I build developer tools that show their work: sourcerouter, an open-source MCP server that cites its sources, plus Paperbot, Vaari, Motion Lab and BrainPal.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vivaan Vora">
 <meta property="og:url" content="https://vivaanvora.tech/">
@@ -16,10 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vivaan Vora, second-year CSE student in AI and Data Science at MIT-WPU Pune, with the five projects he has built">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vivaan Vora">
-<meta name="twitter:description" content="Second-year CSE student in AI and Data Science at MIT-WPU, Pune. I build tools that show their work.">
+<meta name="twitter:title" content="Vivaan Vora — CSE student in AI and Data Science, Pune">
+<meta name="twitter:description" content="Second-year CSE student in AI and Data Science at MIT-WPU, Pune. I build developer tools that show their work. sourcerouter, an open-source MCP server that cites its sources, is the one that is shipped.">
 <meta name="twitter:image" content="https://vivaanvora.tech/og-home.png">
 <link rel="canonical" href="https://vivaanvora.tech/">
+<link rel="entitymap" type="application/json" href="https://vivaanvora.tech/entitymap.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.svg">
 <style>
@@ -655,6 +656,15 @@ html.navopen,html.navopen body{overflow:hidden}
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
 <style>
+  .facts{margin-top:18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--dim-2);
+    line-height:1.9;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
+  .facts b{color:var(--fg);font-weight:500}
+  .facts a{color:var(--accent);border-bottom:1px solid var(--accent-line);display:inline-flex;align-items:center;min-height:44px}
+  .aperture p a{color:var(--accent);border-bottom:1px solid var(--accent-line)}
+  footer .fl{display:flex;flex-wrap:wrap;gap:0 18px}
+  footer .fl a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--dim);
+    border-bottom:1px solid transparent}
+  footer .fl a:hover{color:var(--fg);border-bottom-color:var(--accent-line)}
   .wide{grid-column:span 3}
   @media (max-width:900px){ .wide{grid-column:span 2} }
   @media (max-width:560px){ .wide{grid-column:span 1} }
@@ -713,6 +723,11 @@ html.navopen,html.navopen body{overflow:hidden}
       </div>
     </div>
 
+    <p class="facts">
+      <span><b>sourcerouter</b> v0.3.0 · MIT · seven sources · 20 of 20 graded questions passed</span>
+      <a href="/sourcerouter">how it scores a result</a>
+    </p>
+
     <div class="bento">
       <article class="cell lead reveal" style="--d:.02s">
         <span class="tag">MCP server · CLI · skill — live</span>
@@ -727,7 +742,7 @@ html.navopen,html.navopen body{overflow:hidden}
           <div class="w">accepted answer · relevance 89% of the question's terms</div>
         </div>
         <div class="links">
-          <a class="u" href="/sourcerouter">live page</a>
+          <a class="u" href="/sourcerouter">sourcerouter live page</a>
           <a class="u" href="https://github.com/vivaanjv-lab/sourcerouter" target="_blank" rel="noopener">github</a>
         </div>
       </article>
@@ -780,6 +795,11 @@ html.navopen,html.navopen body{overflow:hidden}
           <p>
             What I care about is tools that <b>show their work</b>: a number with a reason next to it,
             output you can check against the source, and a plain sentence when there is no answer.
+          </p>
+          <p>
+            Everything on this site is one HTML file per page: no build step, no framework, no analytics, and
+            no request to another domain. If you want the same facts without the design,
+            <a href="/ai-info">they are written out in plain text here</a>.
           </p>
           <p class="quote">A page that explains itself is worth more than a page that looks expensive.</p>
         </div>
@@ -860,6 +880,7 @@ html.navopen,html.navopen body{overflow:hidden}
     <footer>
       <span>Vivaan Vora · Pune, India</span>
       <span>Built by hand in plain HTML, CSS and JS</span>
+      <span class="fl"><a href="/ai-info">AI info</a><a href="/sitemap">Sitemap</a><a href="/entitymap.html">EntityMap</a></span>
     </footer>
   </div>
 </section>

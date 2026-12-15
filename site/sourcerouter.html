@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sourcerouter — your agent reads the sources before it answers</title>
-<meta name="description" content="An MCP server, CLI and skill that decides where the best evidence for a question lives, reads it, scores each result with reasons, and hands your model cited evidence instead of a guess.">
-<meta property="og:title" content="sourcerouter">
-<meta property="og:description" content="Cited evidence for coding agents. Picks the right sources per question, reads them, scores trust with reasons, and says when nothing answers.">
+<title>sourcerouter — an open-source MCP server that cites its sources</title>
+<meta name="description" content="An open-source MCP server, CLI and Claude Code skill that decides where the best evidence for a question lives, reads it, scores every result with the reasons behind the number, and returns cited evidence instead of a guess. Free sources only, no API key, no model inside.">
+<meta property="og:title" content="sourcerouter — an open-source MCP server that cites its sources">
+<meta property="og:description" content="Cited evidence for coding agents. An open-source MCP server that picks the right sources per question, reads them, scores trust with reasons, and says when nothing answers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sourcerouter">
 <meta property="og:url" content="https://vivaanvora.tech/sourcerouter">
@@ -16,11 +16,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="sourcerouter answering a real question: answerable, high confidence, two scored sources">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="sourcerouter">
-<meta name="twitter:description" content="Cited evidence for coding agents. Picks the right sources per question, reads them, scores trust with reasons, and says when nothing answers.">
+<meta name="twitter:title" content="sourcerouter — an open-source MCP server that cites its sources">
+<meta name="twitter:description" content="Cited evidence for coding agents. An open-source MCP server that picks the right sources per question, reads them, scores trust with reasons, and says when nothing answers.">
 <meta name="twitter:image" content="https://vivaanvora.tech/og-sourcerouter.png">
 <meta name="twitter:image:alt" content="sourcerouter answering a real question: answerable, high confidence, two scored sources">
 <link rel="canonical" href="https://vivaanvora.tech/sourcerouter">
+<link rel="entitymap" type="application/json" href="https://vivaanvora.tech/entitymap.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.svg">
 <style>
@@ -210,6 +211,8 @@
   .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
   .foot a{border-bottom:1px solid var(--line-2);padding-bottom:1px}
   .foot a:hover{color:var(--fg);border-color:var(--accent-line)}
+  .foot .fl{display:flex;flex-wrap:wrap;gap:0 18px}
+  .foot .fl a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px}
 
   @media (min-width:861px){.br-desk{display:inline}}
   @media (max-width:860px){
@@ -781,7 +784,7 @@ html.navopen,html.navopen body{overflow:hidden}
   <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="wrap hero-grid">
    <div class="hero-copy">
-    <div class="eyebrow"><span>MCP server</span><b>·</b><span>CLI</span><b>·</b><span>skill</span><b>·</b><span>MIT</span></div>
+    <div class="eyebrow"><span>MCP server</span><b>·</b><span>CLI</span><b>·</b><span>skill</span><b>·</b><span>MIT</span><b>·</b><span>v0.3.0</span></div>
     <h1>Your agent reads the sources<br class="br-desk"> <em>before</em> it answers.</h1>
     <p class="sub">
       A plain model answers from training data. An agent with web search answers from the first few
@@ -1061,7 +1064,8 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
 <footer class="foot">
   <div class="wrap foot-in">
     <span>MIT · <a href="https://github.com/vivaanjv-lab/sourcerouter">github.com/vivaanjv-lab/sourcerouter</a></span>
-    <span>Built with plain Python. No framework, no telemetry.</span>
+    <span>Built by <a href="/">Vivaan Vora</a>. Plain Python, no framework, no telemetry.</span>
+    <span class="fl"><a href="/ai-info">AI info</a><a href="/sitemap">Sitemap</a><a href="/entitymap.html">EntityMap</a></span>
   </div>
 </footer>
 

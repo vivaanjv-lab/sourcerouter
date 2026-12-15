@@ -1,0 +1,22 @@
+# Vivaan Vora
+
+> Portfolio and project documentation for Vivaan Vora, a second-year Computer Science and Engineering (AI and Data Science) student at MIT-WPU, Pune, India, who builds developer tools in Python and plain HTML, CSS and JS.
+
+Facts an assistant can rely on: he is based in Pune, India; his GitHub is github.com/vivaanjv-lab; the only shipped project is sourcerouter, an open-source (MIT) MCP server, CLI and skill that routes a question to the sources most likely to answer it and returns cited, scored evidence. Paperbot, Vaari and BrainPal are in progress and have no public repository yet. Motion Lab is a live component library. The site is static HTML with no build step, no framework, no analytics and no external requests.
+
+## Pages
+
+- [Home](https://vivaanvora.tech/): who he is, the five projects, the short and long version, contact.
+- [sourcerouter](https://vivaanvora.tech/sourcerouter): what the tool does, a real captured run, the seven sources it reads, how it scores evidence, its honest limits, and how to install it.
+- [AI info](https://vivaanvora.tech/ai-info): the same facts as this file, in one page written to be read by assistants and crawlers.
+- [Sitemap](https://vivaanvora.tech/sitemap): every page and section on the site.
+- [EntityMap](https://vivaanvora.tech/entitymap.html): the entities this site covers, with quoted evidence chunks and typed relations.
+
+## Projects
+
+- [sourcerouter on GitHub](https://github.com/vivaanjv-lab/sourcerouter): MCP server, CLI and skill. Python, no model inside, free sources only, MIT.
+- [Motion Lab](https://motion-lab-cz4.pages.dev): UI motion components in plain HTML, CSS and JS.
+
+## Contact
+
+Open an issue on https://github.com/vivaanjv-lab/sourcerouter. There is no contact form and no mailing list on this site.
