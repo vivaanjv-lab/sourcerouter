@@ -58,8 +58,8 @@ def _read(query: str, limit: int = 8) -> ReaderResult:
         web = _via_web(query, limit)
         if web.items:
             hint = ("" if creds() else
-                    "; no Reddit app credentials at ~/.config/sourcerouter/reddit.json, so no vote "
-                    "counts or comments (README: Reddit app setup)")
+                    f"; no Reddit app credentials at {CREDS}, so no vote counts or comments "
+                    "(`sourcerouter reddit` prints the two-minute setup)")
             web.note = (f"reddit JSON refused ({res.error}) and the archives did not answer "
                         f"({arch.error}); web search restricted to reddit.com instead, so titles and "
                         f"links but no vote counts{hint}")
@@ -209,6 +209,56 @@ CREDS = pathlib.Path(os.environ.get("SOURCEROUTER_REDDIT_CREDS")
 _TOKEN = {"value": "", "exp": 0.0}
 
 
+SETUP = (
+    "create a free Reddit app: reddit.com/prefs/apps -> 'create another app' -> type 'script', "
+    "redirect uri http://localhost:8080 (the form requires one even though app-only reads never "
+    "redirect) -> create. The client id is the short string under the app name, the secret is on the "
+    "line starting 'secret'. Then write both to {path} as "
+    '{{"client_id": "...", "client_secret": "..."}} and chmod 600 it.'
+)
+
+
+def setup_hint() -> str:
+    """The exact steps and the exact path, so a reader can fix it without reading the README."""
+    return SETUP.format(path=CREDS)
+
+
+def diagnose() -> dict:
+    """What is wrong with the Reddit app credentials, if anything, in one call.
+
+    The reader degrades to public JSON, then to the archives, then to web search, and says so - but a
+    user who wants vote counts needs to know whether the file is missing, malformed or rejected, which
+    are three different fixes."""
+    out = {"path": str(CREDS), "exists": CREDS.exists(), "parsed": False, "fields": [],
+           "token": "", "ok": False, "hint": ""}
+    if not out["exists"]:
+        out["token"] = "no credentials file"
+        out["hint"] = setup_hint()
+        return out
+    try:
+        d = json.loads(CREDS.read_text())
+        out["parsed"] = isinstance(d, dict)
+    except Exception as e:
+        out["token"] = f"the file is not valid JSON ({type(e).__name__})"
+        out["hint"] = setup_hint()
+        return out
+    c = creds()
+    out["fields"] = sorted(c)
+    if not c:
+        out["token"] = "the file is missing client_id or client_secret"
+        out["hint"] = setup_hint()
+        return out
+    tok = _token()
+    if tok:
+        out["token"] = "the token exchange succeeded"
+        out["ok"] = True
+        return out
+    out["token"] = "the token exchange was refused (client id or secret rejected)"
+    out["hint"] = ("check the app type is 'script' and that the client id is the short string under the "
+                   "app name, not the app's display name. " + setup_hint())
+    return out
+
+
 def creds() -> dict:
     """App credentials from ~/.config/sourcerouter/reddit.json, or {} when there are none."""
     try:
@@ -234,6 +284,9 @@ def _token() -> str:
         r = cl.post(TOKEN_URL, data={"grant_type": "client_credentials"},
                     auth=(c["client_id"], c["client_secret"]),
                     headers={"User-Agent": c["user_agent"]})
+        if r.status_code in (401, 403):
+            raise RuntimeError(f"Reddit refused the app credentials (HTTP {r.status_code}). "
+                               f"Check the app type is 'script'. {setup_hint()}")
         r.raise_for_status()
         d = r.json()
     tok = d.get("access_token") or ""

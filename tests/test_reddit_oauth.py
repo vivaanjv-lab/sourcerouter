@@ -105,9 +105,10 @@ def test_read_falls_back_to_json_when_oauth_fails(creds_file, monkeypatch):
     assert res.items[0].title == "json" and "oauth failed" in res.note
 
 
-def test_missing_credentials_message_points_at_the_readme(monkeypatch, tmp_path):
+def test_missing_credentials_message_names_the_exact_file(monkeypatch, tmp_path):
     monkeypatch.setattr(reddit, "CREDS", tmp_path / "missing.json")
     monkeypatch.setattr(reddit, "_via_json", lambda q, n: ReaderResult("reddit", [], error="403"))
+    monkeypatch.setattr(reddit, "_via_archive", lambda q, n: ReaderResult("reddit", [], error="archives refused"))
     monkeypatch.setattr(reddit, "_via_web", lambda q, n: ReaderResult("reddit", [Item("reddit", "web hit", "https://www.reddit.com/r/z/1")]))
     res = reddit.read("pdfplumber")
-    assert "reddit.json" in res.note and "README" in res.note
+    assert str(tmp_path / "missing.json") in res.note and "sourcerouter reddit" in res.note

@@ -269,6 +269,10 @@ Verified on a real run: cloned a repo, executed its code in `bwrap`, confirmed o
 
 ## Reddit app setup (optional: real vote counts and comments)
 
+Check what is wrong at any time with `sourcerouter reddit`: it prints the credentials path, whether the
+file parses, which fields are there, and whether Reddit accepted them - each failure with the exact step
+that fixes it.
+
 Without credentials the Reddit reader gives titles, links and snippets, no votes and no comments.
 A free Reddit script app changes that: the reader then uses Reddit's official API with the app-only
 `client_credentials` grant, which needs no password and can only read. Nothing in it can post, vote

@@ -23,12 +23,20 @@ def main(argv=None):
     s.add_argument("--allow-unsafe-fallback", action="store_true")
     rd = sub.add_parser("read", help="read the content behind a result URL")
     rd.add_argument("url")
+    rdx = sub.add_parser("reddit", help="check the free Reddit app credentials (vote counts and comments need them)")
     lg = sub.add_parser("login", help="save a browser session for x / linkedin / instagram (you sign in yourself)")
     lg.add_argument("site", choices=["x", "linkedin", "instagram"])
     args = p.parse_args(argv)
     if args.cmd == "route":
         qt, plan = router.route(args.question)
         print(json.dumps({"type": qt, "sources": [{"source": a, "why": b} for a, b in plan]}, indent=2))
+    elif args.cmd == "reddit":
+        from .readers import reddit
+        d = reddit.diagnose()
+        print(json.dumps(d, indent=2))
+        print("\nOK: vote counts and comments will be read through Reddit's API." if d["ok"]
+              else "\nNot configured. Reddit still works through its public JSON, the public archives "
+                   "and web search, without votes or comments.")
     elif args.cmd == "read":
         from . import fetch
         print(json.dumps(fetch.read_source(args.url), indent=2))
