@@ -1,10 +1,11 @@
 from __future__ import annotations
 import argparse, json, sys
-from . import engine, router, sandbox, render
+from . import engine, router, sandbox, render, __version__
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="sourcerouter", description="Route a question to the right sources, read them, score trust, show disagreements.")
+    p.add_argument("--version", action="version", version=f"sourcerouter {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("ask", help="research a question")
     a.add_argument("question")
@@ -55,7 +56,6 @@ def main(argv=None):
                               use_memory=not args.no_memory, routed=args.routed, deep=not args.no_deep)
         import os as _os
         _os.environ["SOURCEROUTER_COLOR"] = args.color
-        from . import __version__
         if args.json:
             print(json.dumps(res, indent=2))
         elif args.md:

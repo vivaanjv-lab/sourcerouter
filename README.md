@@ -49,7 +49,20 @@ against the payloads themselves.
 python -m venv .venv && . .venv/bin/activate    # optional, but it is what puts the commands on PATH
 pip install git+https://github.com/vivaanjv-lab/sourcerouter.git   # or: pip install -e . from a clone
 sourcerouter ask "Is Playwright better than Selenium for scraping?"
+sourcerouter --version            # what you actually have installed
 ```
+
+**Upgrading.** A `git+https://` install is pinned to the commit it was installed from, and pip will say
+"Requirement already satisfied" and leave the old code in place unless the version number in
+`pyproject.toml` has changed. So:
+
+```bash
+pip install -U --force-reinstall "sourcerouter @ git+https://github.com/vivaanjv-lab/sourcerouter.git"
+sourcerouter --version     # confirm the number moved
+```
+
+Without `--force-reinstall`, a silent no-op is the normal outcome between releases, and `pip show
+sourcerouter` looks correct either way because it reports the same version number the old code carried.
 
 ### Reading the output
 
