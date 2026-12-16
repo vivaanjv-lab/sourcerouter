@@ -88,9 +88,12 @@ def verdict(items: list, errors: dict | None = None, skipped: dict | None = None
     citeable = [i for i in items if i.trust >= CITE_FLOOR and not _capped(i)]
     sources = sorted({i.source for i in citeable}) or sorted({i.source for i in items})
     if not citeable:
+        why = (f"{len(items)} results came back and none of them covers the question's "
+               "terms well enough to cite; they are context, not an answer")
+        if unread:
+            why += f". Not checked: {', '.join(unread)}"
         return {"answerable": False, "confidence": "low",
-                "reason": (f"{len(items)} results came back and none of them covers the question's "
-                           "terms well enough to cite; they are context, not an answer"),
+                "reason": why,
                 "best_id": items[0].id, "evidence_count": len(items), "citeable": 0,
                 "sources": sources, "unread": unread}
 
