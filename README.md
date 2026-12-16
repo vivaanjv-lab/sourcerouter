@@ -4,40 +4,11 @@
 
 GitHub issues, Hacker News and Stack Overflow, read without a key. MCP server, CLI and skill file. MIT. Python 3.10+.
 
-[Try the CLI](#try-it-in-one-command) · [Connect your agent](#connect-your-agent) · [Real output](#real-output-one-question-one-refusal) · [Limits](#what-it-cannot-do) · [FAQ](#faq)
-
-## Try it in one command
-
-```bash
-pip install git+https://github.com/vivaanjv-lab/sourcerouter.git
-sourcerouter ask "why does uv sync fail on Python 3.13"
-```
-
-No account, no key. If `sourcerouter` is not found, pip put it in `~/.local/bin`; activate a venv or add that directory to `PATH`. Optional: `export GITHUB_TOKEN=...` (a token with no scopes), because anonymous GitHub search allows 10 requests a minute.
-
-## Connect your agent
-
-Claude Code:
-
-```bash
-claude mcp add sourcerouter -- sourcerouter-mcp
-```
-
-Then ask it the same question: *"Use sourcerouter to find out why uv sync fails on Python 3.13."* It should come back with evidence ids like `[E1]` and a link, or an explicit "the sources do not answer this". If it answers from memory with no ids, the tool was not called.
-
-Cursor, Claude Desktop, Codex CLI, Gemini CLI, Cline, Windsurf, VS Code: [docs/MCP-CLIENTS.md](docs/MCP-CLIENTS.md). Skill-folder agents such as Hermes: [docs/HERMES.md](docs/HERMES.md).
-
-To make calling it a habit, paste this into the agent's instructions:
-
-> Before answering any technical question from memory (an error, a version, a flag, an API, a comparison, anything that may have changed recently), call the sourcerouter `research` tool first and answer from its evidence, citing the E-numbers. If its verdict says the evidence does not answer the question, say that instead of filling the gap from memory.
-
-How much this changes an agent's behaviour has not been measured here.
-
-## Real output: one question, one refusal
-
-The question: *why does uv sync fail on Python 3.13.* A model answering from memory gives a generic answer. This is the full, uncropped output of sourcerouter 0.6.0, run on 2026-12-16 (the Reddit path is shown as `~`):
+## Real output: one answer and one refusal
 
 ![sourcerouter 0.6.0 on the uv question, full output: the ANSWERABLE verdict, eight results with score reasons, the disagreement flag, and the lines naming what could not be read](docs/cli.png)
+
+The question: *why does uv sync fail on Python 3.13.* A model answering from memory gives a generic answer. That image is the full, uncropped output of `sourcerouter ask "why does uv sync fail on Python 3.13"`, run on 2026-12-16 with sourcerouter 0.6.0 (the Reddit path is shown as `~`). The top result is [astral-sh/uv#23239](https://github.com/astral-sh/uv/issues/23239): free-threaded Python 3.13t and a universal Windows lock.
 
 The same verdict and top result as text:
 
@@ -52,9 +23,9 @@ E1  0.64  Universal Windows lock cannot sync on free-threaded Python 3.13
           https://github.com/astral-sh/uv/issues/23239
 ```
 
-That is [astral-sh/uv#23239](https://github.com/astral-sh/uv/issues/23239): free-threaded Python 3.13t and a universal Windows lock. The score is a heuristic, and every point of it comes with its reason.
+The score is a heuristic, and every point of it comes with its reason.
 
-And when the sources have nothing, it says so instead of guessing. Question: *does the --turbo-quantum flag exist in uv sync* (it does not). Output from sourcerouter 0.6.1, 2026-12-16, trimmed to the verdict and the sources that came back empty:
+The same command, on a question nothing covers: *does the --turbo-quantum flag exist in uv sync* (it does not). Output from sourcerouter 0.6.1, 2026-12-16, trimmed to the verdict and the sources that came back empty:
 
 ```text
 Question  does the --turbo-quantum flag exist in uv sync
@@ -73,6 +44,47 @@ No results from   routed, but came back empty
 ```
 
 The agent is told, in the report itself, to say the sources do not answer and stop there.
+
+[Try it](#try-it-in-two-commands) · [Connect your agent](#connect-your-agent) · [Real output](#real-output-one-answer-and-one-refusal) · [Limits](#what-it-cannot-do) · [FAQ](#faq)
+
+## Try it in two commands
+
+```bash
+pip install git+https://github.com/vivaanjv-lab/sourcerouter.git
+sourcerouter ask "why does uv sync fail on Python 3.13"
+```
+
+No account, no key. If `sourcerouter` is not found, pip put it in `~/.local/bin`; activate a venv or add that directory to `PATH`. Optional: `export GITHUB_TOKEN=...` (a token with no scopes), because anonymous GitHub search allows 10 requests a minute.
+
+### Run this, here is what you should see
+
+Copy it as it is, then run it:
+
+```bash
+sourcerouter ask "ruff format ignores line-length set in pyproject.toml"
+```
+
+The top of that run, on 2026-12-16 with sourcerouter 0.6.1, laid out at phone size so you can post your own:
+
+![sourcerouter answering the ruff line-length question: ANSWERABLE, moderate confidence, six results, the top one a ruff GitHub issue](docs/run-phone.png)
+
+## Connect your agent
+
+Claude Code:
+
+```bash
+claude mcp add sourcerouter -- sourcerouter-mcp
+```
+
+Then ask it the same question: *"Use sourcerouter to find out why uv sync fails on Python 3.13."* It should come back with evidence ids like `[E1]` and a link, or an explicit "the sources do not answer this". If it answers from memory with no ids, the tool was not called.
+
+Cursor, Claude Desktop, Codex CLI, Gemini CLI, Cline, Windsurf, VS Code: [docs/MCP-CLIENTS.md](docs/MCP-CLIENTS.md). Skill-folder agents such as Hermes: [docs/HERMES.md](docs/HERMES.md).
+
+To make calling it a habit, paste this into the agent's instructions:
+
+> Before answering any technical question from memory (an error, a version, a flag, an API, a comparison, anything that may have changed recently), call the sourcerouter `research` tool first and answer from its evidence, citing the E-numbers. If its verdict says the evidence does not answer the question, say that instead of filling the gap from memory.
+
+How much this changes an agent's behaviour has not been measured here.
 
 ## In a real agent
 
