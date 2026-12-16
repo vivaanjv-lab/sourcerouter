@@ -172,3 +172,5 @@ Upgrading, optional model re-ranking, Scrapling, Monid, the frozen social reader
 Found a question it got wrong? [Open an issue](https://github.com/vivaanjv-lab/sourcerouter/issues) with the question, what it returned and what you expected. That is the most useful thing you can send.
 
 The Reddit and YouTube readers follow the approach in [Agent-Reach](https://github.com/Panniantong/Agent-Reach) (MIT). No code is copied. Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). MIT.
+
+Listed on [Glama](https://glama.ai/mcp/servers/@vivaanjv-lab/sourcerouter), which also scores the server.
