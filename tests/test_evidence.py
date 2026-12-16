@@ -124,3 +124,67 @@ def test_an_unanswerable_question_is_distinguishable_end_to_end(fake_readers):
     assert res["verdict"]["answerable"] is False
     assert res["evidence"] == []
     assert "do not answer" in engine.render_markdown(res)
+
+
+def _partial(title, text, source="hn", trust_note="capped at 0.30"):
+    it = Item(source, title, f"https://example.com/{abs(hash(title)) % 9999}", text=text)
+    it.trust = 0.30
+    it.trust_notes = [trust_note]
+    return it
+
+
+def test_a_question_that_names_several_products_is_answered_by_the_set_when_one_of_them_compares_them():
+    """His run, 2026-12-16: five product names, no single page covering them, everything capped at 0.30,
+    verdict NOT ANSWERABLE over evidence that between it does answer. The comparison video is the piece
+    that makes the set an answer, and it has to be in a title to count."""
+    q = "which AI coding agent is best for autonomous multi-step work: Claude Code, Grok or Cursor"
+    items = [
+        _partial("Claude Code for ERP workflows", "ai claude code agent for autonomous multi-step work"),
+        _partial("Grok agents in production", "ai grok agent for autonomous multi-step work"),
+        _partial("Claude Code vs Grok vs Cursor: which is best for agentic work",
+                 "ai coding agent comparison for autonomous multi-step work", source="web"),
+        _partial("Cursor for large codebases", "ai cursor agent for autonomous work", source="web"),
+    ]
+    evidence.assign_ids(items)
+    v = evidence.verdict(items, question=q)
+    assert v["answerable"] is True and v["assembled"] is True
+    assert v["confidence"] == "moderate"
+    assert "assembled from parts" in v["reason"] and "comparison" in v["reason"]
+    assert v["best_id"] == "E3"
+
+
+def test_the_same_set_without_a_comparison_stays_unanswered():
+    q = "which AI coding agent is best for autonomous multi-step work: Claude Code, Grok or Cursor"
+    items = [
+        _partial("Claude Code for ERP workflows", "ai claude code agent for autonomous multi-step work"),
+        _partial("Grok agents in production", "ai grok agent for autonomous multi-step work"),
+        _partial("Cursor for large codebases", "ai cursor agent for autonomous work"),
+    ]
+    evidence.assign_ids(items)
+    assert evidence.verdict(items, question=q)["answerable"] is False
+
+
+def test_a_comparison_word_in_the_body_does_not_count():
+    q = "which AI coding agent is best for autonomous multi-step work"
+    items = [_partial("Claude Code for ERP workflows", "claude code agent autonomous multi-step work, better than spreadsheets"),
+             _partial("Grok agents in production", "grok agent autonomous multi-step work, the best choice")]
+    evidence.assign_ids(items)
+    assert evidence.verdict(items, question=q)["answerable"] is False
+
+
+def test_an_intent_ask_is_met_by_the_vocabulary_the_answers_use():
+    q = "what is the best way to make my python script faster"
+    items = [_partial("Profiling in Python: how to find performance bottlenecks",
+                      "python script profiling performance", source="web"),
+             _partial("Optimizing Python loops", "python script speed optimisation", source="web")]
+    evidence.assign_ids(items)
+    v = evidence.verdict(items, question=q)
+    assert v["answerable"] is True and v["assembled"] is True and "performance" in v["reason"]
+
+
+def test_a_question_with_nothing_to_ask_for_does_not_get_a_set_answer():
+    q = "docker permission denied while trying to connect to the docker daemon socket"
+    items = [_partial("Docker permission denied", "docker permission denied socket"),
+             _partial("Docker daemon socket", "docker daemon socket permission")]
+    evidence.assign_ids(items)
+    assert evidence.verdict(items, question=q)["answerable"] is False

@@ -166,7 +166,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "plan_wrong": plan_wrong,
         "duplicates_collapsed": collapsed,
         "comments_folded": folded,
-        "verdict": evidence.verdict(shown, errors, skipped),
+        "verdict": evidence.verdict(shown, errors, skipped, question=question),
         "citation_instructions": evidence.HOW_TO_ANSWER,
         "evidence": [evidence.record(i) for i in shown],
         "disagreements": disagreements,
