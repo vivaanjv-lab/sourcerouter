@@ -20,7 +20,9 @@ make eval-rerank              # the same cases with your key configured
 SRC=/path/to/old/src make eval-baseline   # score another checkout
 ```
 
-Reports land in `evals/reports/`. Measured 2026-12-15 on this machine:
+Reports land in `evals/reports/`. The rows below carry the date each was taken, because a pass rate
+without a date is a claim about a network. The newest run of the code as it stands is in the README
+(19/20, 2026-12-16); the rows here are the 2026-12-15 history that led to it:
 
 | build | pass rate | notes |
 |---|---|---|
@@ -63,17 +65,19 @@ actually answers it, with a phrase from the answer and a note on how that phrase
 (`evals/relevance.jsonl`), and the pool of results for every question is frozen on disk (`evals/pool/`).
 The instrument then re-ranks that frozen pool with the checkout's own `engine.rank`.
 
-It is offline, takes about a second, needs no key, and returns the same number every time. Two numbers
-come out of it and they fail in different places:
+It is offline, takes about a second, needs no key, and returns the same number every time. The table
+below is that committed pool (`evals/pool`, frozen 2026-12-16 00:24) and reproduces with `make relevance`;
+a fresh capture into a different directory gives different numbers, which is why the pool is named.
+Two numbers come out of it and they fail in different places:
 
-| measure | this build, pool frozen 2026-12-16 | what it grades |
+| measure | committed pool, frozen 2026-12-16 00:24 | what it grades |
 |---|---|---|
 | answer in the pool | **11/17** | the readers, and the query they were sent |
 | answer in the shown top 1 | 5/17 | the ranker |
 | answer in the shown top 3 | 10/17 | the ranker |
 | answer in the shown top 5 | 10/17 | the ranker |
 | MRR (gold in pool) | 0.682 | ordering, among the cases the readers found |
-| nDCG@5 (gold in pool) | 0.602 | ordering with graded labels |
+| nDCG@5 (gold in pool) | 0.592 | ordering with graded labels |
 
 Read them together. Six of the seventeen answers never reach the pool at all, and no ranker can show
 what the readers did not bring back: that is a routing and query problem, not a scoring one. Two more
