@@ -24,7 +24,10 @@ def main(argv=None):
     s.add_argument("--allow-unsafe-fallback", action="store_true")
     rd = sub.add_parser("read", help="read the content behind a result URL")
     rd.add_argument("url")
-    rdx = sub.add_parser("reddit", help="check the free Reddit app credentials (vote counts and comments need them)")
+    rdx = sub.add_parser("reddit", help="check Reddit credentials, or test which Reddit route answers from this machine")
+    rdx.add_argument("question", nargs="?", default="", help="a question to run through every Reddit route (no credentials needed)")
+    rdx.add_argument("--json", action="store_true", help="the route-by-route result as JSON")
+    rdx.add_argument("--limit", type=int, default=5, help="items to ask each route for (default 5)")
     lg = sub.add_parser("login", help="save a browser session for x / linkedin / instagram (you sign in yourself)")
     lg.add_argument("site", choices=["x", "linkedin", "instagram"])
     args = p.parse_args(argv)
@@ -33,11 +36,17 @@ def main(argv=None):
         print(json.dumps({"type": qt, "sources": [{"source": a, "why": b} for a, b in plan]}, indent=2))
     elif args.cmd == "reddit":
         from .readers import reddit
-        d = reddit.diagnose()
-        print(json.dumps(d, indent=2))
-        print("\nOK: vote counts and comments will be read through Reddit's API." if d["ok"]
-              else "\nNot configured. Reddit still works through its public JSON, the public archives "
-                   "and web search, without votes or comments.")
+        if args.question:
+            p = reddit.probe(args.question, args.limit)
+            print(json.dumps(p, indent=2) if args.json else reddit.probe_text(p))
+        else:
+            d = reddit.diagnose()
+            print(json.dumps(d, indent=2))
+            print("\nOK: vote counts and comments will be read through Reddit's API." if d["ok"]
+                  else "\nNot configured. Reddit is still read through its public JSON, the public archives "
+                       "and web search, without votes or comments. Reddit no longer issues new app "
+                       "credentials, so an app made before November 2025 is the only way to get them.")
+            print('\nWhich route answers from this machine: sourcerouter reddit "a question about r/python"')
     elif args.cmd == "read":
         from . import fetch
         print(json.dumps(fetch.read_source(args.url), indent=2))

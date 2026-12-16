@@ -9,12 +9,17 @@ import json
 from sourcerouter.readers import reddit
 
 
-def test_no_file_says_where_to_put_it_and_what_to_create(monkeypatch, tmp_path):
+def test_no_file_says_where_to_put_it_and_that_reddit_issues_no_new_ones(monkeypatch, tmp_path):
+    """The hint used to walk a stranger through creating an app at prefs/apps. Reddit closed that in
+    November 2025, so the honest hint names the path, says an existing app still works, and says there is
+    no free replacement - rather than sending someone to a page that no longer creates anything."""
     monkeypatch.setattr(reddit, "CREDS", tmp_path / "reddit.json")
     d = reddit.diagnose()
     assert d["exists"] is False and d["ok"] is False
     assert str(tmp_path / "reddit.json") in d["hint"]
-    assert "prefs/apps" in d["hint"] and "script" in d["hint"] and "localhost:8080" in d["hint"]
+    assert "no longer creates a usable app" in d["hint"]
+    assert "already have" in d["hint"] and "2027-01-12" in d["hint"]
+    assert "no free replacement" in d["hint"]
 
 
 def test_a_malformed_file_is_named_as_such(monkeypatch, tmp_path):

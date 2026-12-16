@@ -50,7 +50,9 @@ def test_arctic_shift_is_the_second_route(monkeypatch):
         return (None, "pullpush answered 403") if host == "pullpush" else (PAYLOAD, "")
 
     monkeypatch.setattr(reddit, "_archive_json", fake)
-    res = reddit._via_archive("pdfplumber camelot", 5)
+    # Arctic Shift is only asked when the question names a subreddit: its docs say a keyword search over
+    # everything times out, so the reader does not send one.
+    res = reddit._via_archive("r/python pdfplumber camelot", 5)
     assert res.items and calls == ["pullpush", "arctic"]
     assert "Arctic Shift" in res.note and "pullpush answered 403" in res.note
 

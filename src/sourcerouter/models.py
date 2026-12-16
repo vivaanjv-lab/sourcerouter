@@ -36,3 +36,4 @@ class ReaderResult:
     error: str = ""        # non-empty => "couldn't read this source", never guess
     skipped: str = ""      # reason the reader was not run (e.g. missing key, disabled)
     note: str = ""         # what the reader did instead (e.g. "json blocked, used web search")
+    gaps: str = ""         # what the route that served cannot give (e.g. "no vote counts")

@@ -171,7 +171,8 @@ def set_level(items: list, question: str, floor: float = 0.45) -> dict | None:
     }
 
 
-def verdict(items: list, errors: dict | None = None, skipped: dict | None = None, question: str = "") -> dict:
+def verdict(items: list, errors: dict | None = None, skipped: dict | None = None, question: str = "",
+            gaps: dict | None = None) -> dict:
     """Whether the evidence answers the question, and why. Heuristic, and says so.
 
     The three outcomes a caller has to be able to tell apart:
@@ -179,8 +180,11 @@ def verdict(items: list, errors: dict | None = None, skipped: dict | None = None
       - things came back but none of them covers the question: answerable False, "low";
       - at least one result is actually about the question: answerable True.
     """
-    errors, skipped = errors or {}, skipped or {}
-    unread = sorted(set(errors) | set(skipped))
+    errors, skipped, gaps = errors or {}, skipped or {}, gaps or {}
+    # A route that answered can still be blind to part of the question: an archive returns posts but not
+    # their comment threads, web search returns a title but not the votes. Those go in the same "not
+    # checked" list as an unread source, because a thin answer must not look like a full one.
+    unread = sorted(set(errors) | set(skipped) | {v for v in gaps.values() if v})
     if not items:
         why = "no source returned a result"
         if errors:

@@ -29,7 +29,7 @@ One core, three ways in: **MCP server** (Claude Code, Cursor, Codex, Hermes, any
 | GitHub (repos + issues) | free | optional `GITHUB_TOKEN` for higher limits |
 | Stack Overflow | free | nothing (rate-limited) |
 | Web | free | nothing (DuckDuckGo HTML, best effort); `TAVILY_API_KEY` for reliable results (free tier) |
-| Reddit | free | No key, no account. Four routes in order: the official API (if you add a free app), Reddit's own public JSON, the public archives (PullPush, then Arctic Shift - both free, no account, real posts with score and comments), then web search restricted to reddit.com, which gives titles and links only. Measured 2026-12-15 from a datacenter IP: Reddit's JSON 403, PullPush 403 (Cloudflare), Arctic Shift reachable but 422/429, so that box got the web route and said so in its output. A home connection is not blocked the way this is. |
+| Reddit | free, thin | No key, no account. Routes in order: the official API (only with an app made before November 2025), Reddit's public JSON, the public archives (PullPush, then Arctic Shift - free, no account, real posts with score and comments), then web search restricted to reddit.com, which gives titles and snippets only. Reddit retired RSS feeds on 2026-11-13 and closed unauthenticated `.json` in mid-2026, so a keyless run is thin at best: the output names the route that served and lists what that route could not give under "not checked". `sourcerouter reddit "a question about r/python"` runs every route on its own and prints which answered, so you can test your own network. |
 | YouTube | free | No key, no login, no browser: reads the search page and the watch page's own JSON for title, channel, date, views and description. Captions only if `yt-dlp` is already installed (`pip install yt-dlp`), otherwise reported as skipped. |
 | X | free, thin | **No free unauthenticated X search exists.** By default the reader runs a web search restricted to x.com and labels every result as thin coverage from a web index (no author, no replies, the post may be gone). Real X coverage needs your own saved session. |
 | LinkedIn / Instagram saved | free | your own saved session, opt-in. Not a focus: see "Frozen sources". |
@@ -96,13 +96,17 @@ export GITHUB_TOKEN=ghp_...    # a classic token with no scopes is enough: searc
 Without it you get the other sources and an explicit "GitHub issue search rate-limited" note, never a
 silent empty result.
 
-**2. The Reddit reader is refused (403/429) from datacenter and cloud IPs.** Reddit answers its own JSON
-endpoints that way for cloud ranges. The reader then tries the public archives (PullPush, Arctic Shift),
-which need no account, and only then web search, which gives titles and links but no vote counts. From
-this project's own machine on 2026-12-15 all three were refused (Reddit 403, PullPush 403 Cloudflare,
-Arctic Shift 422/429), so the reader said exactly that and used the web route: the output names the route
-that served, never a silent empty list. If you need vote counts and comments from a cloud IP, register a
-free Reddit script app and set `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` (see "Reddit app setup" below).
+**2. Reddit is thin without an account, and thinner than it was.** Reddit closed unauthenticated `.json`
+in mid-2026, put Old Reddit behind a login in July 2026, retired RSS feeds on 2026-11-13 ("no replacement"
+outside communities you moderate), stopped issuing new API credentials in November 2025, and closes the
+public API in March 2027. What is left keyless is the public archives (PullPush, Arctic Shift) and web
+search restricted to reddit.com, which gives titles and snippets but no votes and no comments. The reader
+names the route that served and puts what that route cannot give under "not checked", so a thin answer
+never looks like a full one. `sourcerouter reddit "a question about r/python"` runs every route separately
+and prints each one's result, which is the test to run on your own connection: from this project's
+datacenter IP on 2026-12-16 every route was refused except web search, including Arctic Shift's own
+documented example URL (422 "Timeout. Maybe slow down a bit"). Arctic Shift is only asked when the
+question names a subreddit, because its docs say a keyword search over everything times out.
 
 **3. OpenFang 0.6.9 with NVIDIA NIM returns `400 duplicate field reasoning_content` on the second turn.**
 OpenFang sends both `reasoning` and `reasoning_content` on assistant turns and NVIDIA's gateway treats them
@@ -295,29 +299,31 @@ sourcerouter sandbox https://github.com/some/repo "pytest -q"
 ```
 Verified on a real run: cloned a repo, executed its code in `bwrap`, confirmed outbound DNS and sockets fail, `/etc` writes are refused, `/home` is empty, writes inside the repo work, and a hung command is killed at the timeout (`tests/test_sandbox.py`, 5 tests).
 
-## Reddit app setup (optional: real vote counts and comments)
+## Reddit: what works without an account
 
-Check what is wrong at any time with `sourcerouter reddit`: it prints the credentials path, whether the
-file parses, which fields are there, and whether Reddit accepted them - each failure with the exact step
+Reddit closed its keyless doors in 2026: unauthenticated `.json` in mid-2026, Old Reddit behind a login in
+July, RSS feeds retired on 2026-11-13, and new API credentials stopped being issued in November 2025. So
+there are two things to check before trusting a Reddit result.
+
+**Which route answers from here.** One command runs every route on its own, no credentials needed:
+
+```bash
+sourcerouter reddit "r/docker permission denied on docker.sock"
+```
+
+It prints one line per route (oauth, json, pullpush, arctic, web) with the item count, the time and the
+reason each one failed, then which route answered and what that route cannot give. Add `--json` for the
+same thing as data. Run it on your own machine: a datacenter IP is refused by routes that answer from a
+home connection, so this box is not the test.
+
+**Whether credentials exist.** `sourcerouter reddit` on its own prints the credentials path, whether the
+file parses, which fields are there, and whether Reddit accepted them, each failure with the exact step
 that fixes it.
 
-Without credentials the Reddit reader gives titles, links and snippets, no votes and no comments.
-A free Reddit script app changes that: the reader then uses Reddit's official API with the app-only
-`client_credentials` grant, which needs no password and can only read. Nothing in it can post, vote
-or comment, and the reader never calls a write endpoint.
-
-1. Sign in to Reddit and open <https://www.reddit.com/prefs/apps>.
-2. At the bottom, under "are you a developer? create an app...", fill in:
-   - **name**: `sourcerouter`
-   - **type**: **script**
-   - **description** and **about url**: leave empty
-   - **redirect uri**: `http://localhost:8080` (required by the form even though app-only reads
-     never redirect)
-   - complete the "I'm not a robot" check and click **create app**.
-3. The app appears under "developed applications". In its box, the **client id** is the short string
-   printed directly under the app name (just above the `edit` / `delete` links), and the line that
-   starts with **secret** holds the **client secret**. Copy both.
-4. Save them where the reader looks, with the file readable only by you:
+Credentials are worth having, because they are the only route that returns live vote and comment counts.
+They cannot be created any more: self-service app creation closed in November 2025, and an app made before
+then still works until Reddit's January 2027 registration deadline. If you have one, put it where the
+reader looks:
 
 ```bash
 mkdir -p ~/.config/sourcerouter
@@ -327,15 +333,17 @@ JSON
 chmod 600 ~/.config/sourcerouter/reddit.json
 ```
 
-Point `SOURCEROUTER_REDDIT_CREDS` at another path if you keep it elsewhere, or set
-`REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` in the environment instead. The reader tries the API
-first when credentials exist, falls back to the public JSON and then to web search, and says in its
-output which path it used. If the file is missing, the run still works and the note says so.
+The client id is the short string under the app's name on <https://www.reddit.com/prefs/apps>, and the
+secret is on the line starting `secret`. Point `SOURCEROUTER_REDDIT_CREDS` at another path if you keep it
+elsewhere, or set `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` in the environment instead. The reader
+tries the API first when credentials exist and falls back down the list when they are refused, saying
+which route served.
 
-Two limits worth knowing. Reddit caps how many apps one account can create: if the form answers
-"Max clients have been reached", an existing app has to be deleted first. And `reddit.com` returns
-403 to this project's test sandbox, so live Reddit data has to be verified on your own machine:
-here, only the fallback paths are observable.
+**What each route gives.** The official API: posts, live vote counts, comment counts. The public JSON:
+the same shape, and it is the route a home connection usually gets. PullPush and Arctic Shift: real posts
+with score and comment counts from their snapshot, no comment threads, and Arctic Shift needs a subreddit
+in the question to search by keyword at all. Web search: titles, links and snippets, no votes, no
+comments. None of them can post, vote or comment.
 
 ## Optional extras (both off by default)
 

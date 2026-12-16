@@ -1,33 +1,43 @@
-"""Reddit, read three ways, none of which needs a paid service.
+"""Reddit, as far as a keyless reader can get in December 2026, and it says which route served.
 
-1. REDDIT_CLIENT_ID/SECRET set: the official OAuth API (free tier), full posts and vote counts.
-2. No keys (the default): Reddit's own public JSON (`/search.json`, `/<thread>.json`), the same
-   payload its web front end uses. This is the path Agent-Reach's Reddit channel leans on too
-   (see the credit note at the bottom of this file).
-3. JSON blocked (Reddit answers datacenter IPs with 403/429; verified 2026-12-10 from this
-   machine, where www and old both refused): the public Reddit archives, neither of which needs an
-   account or a key - PullPush (api.pullpush.io, Pushshift's successor) and Arctic Shift
-   (arctic-shift.photon-reddit.com). Both return real posts with subreddit, score and comment counts,
-   which is what the web-search fallback cannot give.
-4. Everything blocked: web search restricted to reddit.com threads (`site:reddit.com/r`), which gives
-   titles, links and snippets but no vote counts.
+What Reddit closed, in order: unauthenticated `.json` was announced closed 2026-05-28, Old Reddit went
+behind a login in July 2026, new public API access ended 2026-10-31, and RSS feeds were retired
+2026-11-13 ("no replacement" outside communities you moderate). Apps created before November 2025 still
+work; apps that do not register by 2027-01-12 start losing access, and the public API closes in March
+2027. So there is no longer a keyless route to Reddit's own search.
 
-Measured 2026-12-15 from this machine (a datacenter IP): Reddit's own JSON 403, PullPush 403 (a
-Cloudflare challenge), Arctic Shift reachable but answering 422 "Timeout. Maybe slow down a bit",
-Reddit's RSS search endpoints 404/429. So on this box only path 4 answers, and it is the one that runs.
-The archive routes are here because a laptop or home connection is not blocked the way this is, and the
-response always says which route served.
+What this reader tries, in order:
 
-A script-app client id and secret, stored at ~/.config/sourcerouter/reddit.json (mode 600), add a
-fourth path that runs before the JSON one: the official OAuth API with the app-only
-`client_credentials` grant, which needs no user password and can only read. That is the path that
-returns real vote counts and comment counts. Nothing here can post, vote or comment: the app asks
-for no write scope and the code never calls a write endpoint.
-Old docstring: Reddit via official OAuth (free tier). Needs REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET
-(script/app credentials from reddit.com/prefs/apps). Without them the reader is skipped
-and the router says so, rather than scraping."""
+1. Credentials (REDDIT_CLIENT_ID/SECRET, or the file at ~/.config/sourcerouter/reddit.json): the
+   official OAuth API, app-only `client_credentials` grant, which needs no password and can only read.
+   This is the only route that returns live vote and comment counts, and it needs an app made before
+   November 2025.
+2. No credentials: Reddit's public JSON (`/search.json`). Kept first because it is the cheapest and it
+   is the route that works on networks Reddit has not closed the door on; measured 2026-12-16 it
+   answers 403.
+3. The public archives, neither of which needs an account: PullPush (api.pullpush.io, Pushshift's
+   successor) and Arctic Shift (arctic-shift.photon-reddit.com). Both return real posts with subreddit,
+   score and comment counts. Arctic Shift's own docs say its keyword search only works when narrowed by
+   subreddit or author, and that a keyword search over everything times out, so it is only asked when
+   the question names a subreddit (`r/python ...`); with one it is retried once on a 429 and once more
+   with a 90-day window before it gives up.
+4. Web search restricted to reddit.com threads: titles, links and snippets, no votes, no comments.
+
+Every route that serves sets `note` (how it was read) and `gaps` (what that route cannot give), and the
+run's verdict carries the gaps under "not checked", so a thin answer never looks like a full one.
+
+Measured 2026-12-16 from this machine (a datacenter IP): Reddit JSON 403, PullPush 403 or a read
+timeout, Arctic Shift 422 "Timeout. Maybe slow down a bit" even for its own documented example URL, so
+the refusal is this network and not the parameters. On this box only route 4 answers. The other
+routes are here because a home connection is not blocked the way this is; `sourcerouter reddit "a
+question"` runs each route on its own and prints which answered and why the others did not, which is the
+test to run on a residential IP.
+
+Nothing here can post, vote or comment: the app asks for no write scope and the code never calls a
+write endpoint."""
 from __future__ import annotations
 import json, os, pathlib, re, time
+from datetime import date, timedelta
 from urllib.parse import urlparse
 from ..http import client
 from ..models import Item, ReaderResult
@@ -58,8 +68,8 @@ def _read(query: str, limit: int = 8) -> ReaderResult:
         web = _via_web(query, limit)
         if web.items:
             hint = ("" if creds() else
-                    f"; no Reddit app credentials at {CREDS}, so no vote counts or comments "
-                    "(`sourcerouter reddit` prints the two-minute setup)")
+                    f"; no Reddit app credentials at {CREDS}, so no vote counts or comments, and Reddit "
+                    "no longer issues new ones (`sourcerouter reddit` prints the state of it)")
             web.note = (f"reddit JSON refused ({res.error}) and the archives did not answer "
                         f"({arch.error}); web search restricted to reddit.com instead, so titles and "
                         f"links but no vote counts{hint}")
@@ -95,6 +105,8 @@ ARCHIVES = {
     "arctic": "https://arctic-shift.photon-reddit.com/api/posts/search",
 }
 ARCHIVE_TIMEOUT = 3.5     # a blocked archive must not stall the whole reader; measured: both refuse in under 2s
+ARCTIC_WINDOW_DAYS = 90   # its docs: a keyword search over everything times out, a narrow window answers
+ARCTIC_BACKOFF_S = 2.0    # one pause on a 429, then the narrowed retry; not a retry loop
 
 
 def _archive_json(host: str, params: dict, timeout: float = ARCHIVE_TIMEOUT):
@@ -107,6 +119,15 @@ def _archive_json(host: str, params: dict, timeout: float = ARCHIVE_TIMEOUT):
             return r.json(), ""
     except Exception as e:
         return None, f"{host} failed ({type(e).__name__})"
+
+
+SUBREDDIT = re.compile(r"\br/([A-Za-z0-9_]{2,21})\b", re.I)
+
+
+def subreddit_in(query: str) -> str:
+    """The subreddit a question names, if it names one. Arctic Shift needs it to search by keyword."""
+    m = SUBREDDIT.search(query or "")
+    return m.group(1) if m else ""
 
 
 def parse_archive_json(payload, limit: int = 8, via: str = "archive") -> list[Item]:
@@ -143,19 +164,43 @@ def _via_pullpush(query: str, limit: int) -> ReaderResult:
     items = keep_relevant(parse_archive_json(payload, limit, "PullPush archive"), query)
     if not items:
         return ReaderResult("reddit", [], skipped="PullPush returned nothing for " + note(query, query))
-    return ReaderResult("reddit", items, note="PullPush archive (no account, no key; vote counts are the archive's snapshot)")
+    res = ReaderResult("reddit", items, note="PullPush archive (no account, no key; vote counts are the archive's snapshot)")
+    res.gaps = "Reddit comment bodies: the archive returns the posts, not their comment threads"
+    return res
 
 
 def _via_arctic(query: str, limit: int) -> ReaderResult:
-    # Arctic Shift requires a subreddit or an author with a text query; "all" is the widest it takes.
-    payload, why = _archive_json("arctic", {"subreddit": "all", "query": query,
-                                            "limit": min(limit * 3, 50), "sort": "desc"})
+    """Arctic Shift, asked the way its docs say to ask: a subreddit, or it does not answer.
+
+    Its keyword search "only works with a subreddit or an author parameter", and a keyword search over
+    everything answers 422 "Timeout. Maybe slow down a bit" - which is what this reader used to send.
+    So a question that names no subreddit is not sent at all, and one that does is retried once on a 429
+    and once more inside a 90-day window before giving up."""
+    sub = subreddit_in(query)
+    if not sub:
+        return ReaderResult("reddit", [], skipped=(
+            "Arctic Shift needs a subreddit to narrow a keyword search and the question names none "
+            "(its docs: keyword search only works with a subreddit or an author)"))
+    terms = SUBREDDIT.sub(" ", query).strip() or query
+    params = {"subreddit": sub, "query": terms, "limit": min(limit * 3, 50), "sort": "desc"}
+    payload, why = _archive_json("arctic", params)
+    if payload is None and "429" in why:
+        time.sleep(ARCTIC_BACKOFF_S)
+        payload, why = _archive_json("arctic", params)
+    narrowed = ""
     if payload is None:
-        return ReaderResult("reddit", [], error=why)
+        after = (date.today() - timedelta(days=ARCTIC_WINDOW_DAYS)).isoformat()
+        payload, why2 = _archive_json("arctic", dict(params, after=after, limit=min(limit, 25)))
+        if payload is None:
+            return ReaderResult("reddit", [], error=f"Arctic Shift refused r/{sub} ({why}) and refused it "
+                                                    f"again narrowed to {ARCTIC_WINDOW_DAYS} days ({why2})")
+        narrowed = f"; it only answered narrowed to the last {ARCTIC_WINDOW_DAYS} days"
     items = keep_relevant(parse_archive_json(payload, limit, "Arctic Shift archive"), query)
     if not items:
-        return ReaderResult("reddit", [], skipped="Arctic Shift returned nothing for " + note(query, query))
-    return ReaderResult("reddit", items, note="Arctic Shift archive (no account, no key)")
+        return ReaderResult("reddit", [], skipped=f"Arctic Shift has nothing in r/{sub} for " + note(query, query))
+    res = ReaderResult("reddit", items, note=f"Arctic Shift archive, r/{sub} (no account, no key{narrowed})")
+    res.gaps = "Reddit comment bodies: the archive returns the posts, not their comment threads"
+    return res
 
 
 def _via_archive(query: str, limit: int) -> ReaderResult:
@@ -198,7 +243,10 @@ def _via_web(query: str, limit: int) -> ReaderResult:
                           extra={"subreddit": sub, "via": "web-search snippet (no votes/comments available)"}))
         if len(items) >= limit:
             break
-    return ReaderResult("reddit", items, skipped="" if items else "no Reddit threads found via web search")
+    res = ReaderResult("reddit", items, skipped="" if items else "no Reddit threads found via web search")
+    if items:
+        res.gaps = "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    return res
 
 
 JSON_HOSTS = ("https://www.reddit.com", "https://old.reddit.com")
@@ -210,11 +258,14 @@ _TOKEN = {"value": "", "exp": 0.0}
 
 
 SETUP = (
-    "create a free Reddit app: reddit.com/prefs/apps -> 'create another app' -> type 'script', "
-    "redirect uri http://localhost:8080 (the form requires one even though app-only reads never "
-    "redirect) -> create. The client id is the short string under the app name, the secret is on the "
-    "line starting 'secret'. Then write both to {path} as "
-    '{{"client_id": "...", "client_secret": "..."}} and chmod 600 it.'
+    "Reddit stopped issuing new client ids: self-service app creation closed in November 2025 and new "
+    "public API requests ended 2026-10-31, so reddit.com/prefs/apps no longer creates a usable app. An "
+    "app you already have still works, and apps that have not registered with Reddit start losing access "
+    "on 2027-01-12. If you have one, the client id is the short string under the app name and the secret "
+    "is on the line starting 'secret'; write both to {path} as "
+    '{{"client_id": "...", "client_secret": "..."}} and chmod 600 it. If you have none, there is no free '
+    "replacement: the keyless routes are the public archives and web search, with no vote or comment "
+    "counts."
 )
 
 
@@ -421,3 +472,61 @@ def read(query: str, limit: int = 8) -> ReaderResult:
         why = note(query, built)
         res.skipped = f"no Reddit threads matched: {why}" + (f"; {res.skipped}" if res.skipped else "")
     return res
+
+
+def probe(query: str, limit: int = 5) -> dict:
+    """Run every Reddit route on its own and report each one, so a user can test their own network.
+
+    The reader normally stops at the first route that answers, which is right for a research run and
+    useless for answering "does Reddit work from here, and if not why not". This runs them all, in the
+    order the reader would try them, and keeps the reason each one failed."""
+    built = build(query)
+    out = {"query": query, "asked": built, "routes": [], "served": "", "gaps": "",
+           "credentials": bool(creds())}
+    routes = [("oauth", lambda q, n: _via_oauth(q, n), True),
+              ("json", _via_json, False),
+              ("pullpush", _via_pullpush, False),
+              ("arctic", _via_arctic, False),
+              ("web", _via_web, False)]
+    for name, fn, needs_creds in routes:
+        if needs_creds and not out["credentials"]:
+            out["routes"].append({"route": name, "ok": False, "items": 0, "ms": 0,
+                                  "skipped": "no Reddit app credentials (see `sourcerouter reddit`)"})
+            continue
+        t0 = time.time()
+        try:
+            res = fn(built, limit)
+        except Exception as e:
+            out["routes"].append({"route": name, "ok": False, "items": 0,
+                                  "ms": int((time.time() - t0) * 1000),
+                                  "error": f"{type(e).__name__}: {e}"})
+            continue
+        row = {"route": name, "ok": bool(res.items), "items": len(res.items),
+               "ms": int((time.time() - t0) * 1000), "titles": [i.title for i in res.items[:3]]}
+        for k in ("note", "error", "skipped", "gaps"):
+            if getattr(res, k, ""):
+                row[k] = getattr(res, k)
+        out["routes"].append(row)
+        if res.items and not out["served"]:
+            out["served"], out["gaps"] = name, res.gaps
+    return out
+
+
+def probe_text(p: dict) -> str:
+    """The probe as a person reads it: one line per route, then what answered and what it cannot give."""
+    L = [f"Reddit from this machine, route by route (asked: {p['asked']})", ""]
+    for r in p["routes"]:
+        why = r.get("note") or r.get("error") or r.get("skipped") or ""
+        L.append(f"  {r['route']:<9} {r['items']:>2} item(s)  {r['ms']:>5} ms  {why}")
+        for t in r.get("titles", [])[:2]:
+            L.append(f"              - {t[:96]}")
+    L.append("")
+    if p["served"]:
+        L.append(f"answered by: {p['served']}")
+        if p["gaps"]:
+            L.append(f"cannot give: {p['gaps']}")
+    else:
+        L.append("no route answered from this machine. That is the honest answer, not an empty result: "
+                 "Reddit's own endpoints refuse datacenter IPs, and a home connection may not be refused. "
+                 "Run this same command there before concluding Reddit is broken.")
+    return "\n".join(L)

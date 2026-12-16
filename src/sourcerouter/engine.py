@@ -43,6 +43,7 @@ def gather(question: str, sources: list[str] | None = None, per_source: int = 6,
     skipped = {r.source: r.skipped for r in results if r.skipped}
     errors = {r.source: r.error for r in results if r.error}
     notes = {r.source: r.note for r in results if r.note}
+    gaps = {r.source: r.gaps for r in results if r.gaps}
     used_fallback = []
     if not sources and not routed:
         filled = 0
@@ -58,8 +59,10 @@ def gather(question: str, sources: list[str] | None = None, per_source: int = 6,
             if r.skipped: skipped[r.source] = r.skipped
             if r.error: errors[r.source] = r.error
             if r.note: notes[r.source] = r.note
+            if r.gaps: gaps[r.source] = r.gaps
     return {"qtype": qtype, "plan": plan, "results": results, "items": [it for r in results for it in r.items],
-            "skipped": skipped, "errors": errors, "notes": notes, "fallback": used_fallback}
+            "skipped": skipped, "errors": errors, "notes": notes, "gaps": gaps,
+            "fallback": used_fallback}
 
 
 def _needs_widening(results: list, filled: int) -> bool:
@@ -119,6 +122,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
     got = gather(question, sources, per_source, use_memory, routed)
     qtype, plan = got["qtype"], got["plan"]
     results, skipped, errors, notes = got["results"], got["skipped"], got["errors"], got["notes"]
+    gaps = got["gaps"]
     used_fallback = got["fallback"]
     ranked = rank(got["items"], question, top)
     if use_memory:
@@ -166,7 +170,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "plan_wrong": plan_wrong,
         "duplicates_collapsed": collapsed,
         "comments_folded": folded,
-        "verdict": evidence.verdict(shown, errors, skipped, question=question),
+        "verdict": evidence.verdict(shown, errors, skipped, question=question, gaps=gaps),
         "citation_instructions": evidence.HOW_TO_ANSWER,
         "evidence": [evidence.record(i) for i in shown],
         "disagreements": disagreements,
@@ -175,6 +179,7 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "could_not_read": errors,
         "skipped": skipped,
         "notes": notes,
+        "not_covered": gaps,
         "rerank": rerank_note or "off (no SOURCEROUTER_LLM_KEY)",
         "note": "Trust scores are heuristics (0-1) with reasons in trust_reason. Verify before acting on anything important.",
     }
