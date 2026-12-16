@@ -77,7 +77,9 @@ COMPARE_WORDS = re.compile(r"\b(vs\.?|versus|compared?|comparison|better|worse|b
 INTENT = (
     ("performance", re.compile(r"\b(faster|fastest|speed|speeds|slow|slower|slowest|performance|lag|optimi[sz]\w*)\b", re.I),
      re.compile(r"\b(faster|fast|speed|performance|optimi[sz]\w*|profil\w*|latency|benchmark)\b", re.I)),
-    ("size", re.compile(r"\b(smaller|small|size|bloat\w*|huge|heavy)\b", re.I),
+    # "small side project" is not a request to shrink anything, so a bare "small" or "size" is not the
+    # trigger: it has to be about a thing getting smaller.
+    ("size", re.compile(r"\b(smaller|reduce\b.*\bsize|image size|bundle size|bloat\w*|too (big|large)|huge)\b", re.I),
      re.compile(r"\b(size|smaller|reduce|slim|bloat\w*|lightweight)\b", re.I)),
     ("cost", re.compile(r"\b(cheaper|cheapest|cost|costs|expensive|price|pricing|bill|billing)\b", re.I),
      re.compile(r"\b(cost|costs|cheaper|price|pricing|expensive|free|bill|billing)\b", re.I)),
@@ -90,6 +92,23 @@ INTENT = (
 )
 
 
+# "Should I rewrite my side project in Rust" is a decision about the asker's situation. A page answers it
+# only by arguing about that decision - lessons, trade-offs, whether it is worth it - not by being a page
+# about Rust rewrites. Without this category such a question passes on nouns alone.
+ADVICE = re.compile(r"\b(should i|should we|is it worth|worth it|do i need|is it (a )?good idea|"
+                    r"would you recommend)\b", re.I)
+ADVICE_WORDS = re.compile(r"\b(should (i|you|we)|worth it|worth (the|doing)|recommend\w*|depends|"
+                          r"trade-?offs?|pros and cons|lessons? learned|advice|consider\w*|whether to)\b", re.I)
+
+
+def _takes_up(items: list, ask, label: str) -> list:
+    """The items that take up the ask. A comparison or a recommendation has to be in the title to count:
+    a page that happens to use the word "better" or "should" in a sentence is not comparing or advising."""
+    if label in ("comparison", "advice"):
+        return [i for i in items if ask.search(i.title or "")]
+    return [i for i in items if ask.search(f"{i.title} {i.text}")]
+
+
 def ask_of(question: str) -> tuple:
     """(label, pattern) for what the question asks for, or ("", None) when nothing can be named.
 
@@ -99,6 +118,8 @@ def ask_of(question: str) -> tuple:
     for label, trigger, pattern in INTENT:
         if trigger.search(question):
             return label, pattern
+    if ADVICE.search(question):
+        return "advice", ADVICE_WORDS
     if COMPARE.search(question):
         return "comparison", COMPARE_WORDS
     return "", None
@@ -135,13 +156,7 @@ def set_level(items: list, question: str, floor: float = 0.45) -> dict | None:
         qterms, " ".join(i.title or "" for i in items), " ".join(_trust._strip_boilerplate(i.text) for i in items))
     if coverage < floor:
         return None
-    # A comparison has to be in the title to count: a page that happens to use the word "better" in a
-    # sentence is not comparing anything, and that is the difference between his run (videos titled
-    # "X vs Y") and the junk run that must stay unanswered (posts about agents that never compare them).
-    def _takes_up_ask(it) -> bool:
-        return bool(ask.search(it.title or "")) if label == "comparison" else bool(ask.search(f"{it.title} {it.text}"))
-
-    asked = [i for i in items if _takes_up_ask(i)]
+    asked = _takes_up(items, ask, label)
     if not asked:
         return None
     sources = sorted({i.source for i in items})
@@ -177,6 +192,18 @@ def verdict(items: list, errors: dict | None = None, skipped: dict | None = None
 
     citeable = [i for i in items if i.trust >= CITE_FLOOR and not _capped(i)]
     sources = sorted({i.source for i in citeable}) or sorted({i.source for i in items})
+    # Only an intent or advice ask can refuse on its own. A comparison question's evidence is legitimately
+    # one side per page - "rust vs go" is answered by a page about Rust and a page about Go - so the
+    # comparison is judged by the set-level path instead, where a title that actually compares them counts.
+    label, ask = ask_of(question) if question else ("", None)
+    if label and label != "comparison" and ask is not None and not _takes_up(items, ask, label):
+        why = (f"{len(items)} results came back and not one of them takes up the {label} the question asks "
+               f"about, whatever they share with its words; they are context, not an answer")
+        if unread:
+            why += f". Not checked: {', '.join(unread)}"
+        return {"answerable": False, "confidence": "low", "reason": why, "best_id": items[0].id,
+                "evidence_count": len(items), "citeable": 0, "sources": sorted({i.source for i in items}),
+                "unread": unread}
     if not citeable:
         assembled = set_level(items, question) if question else None
         if assembled:

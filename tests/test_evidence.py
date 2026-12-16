@@ -188,3 +188,41 @@ def test_a_question_with_nothing_to_ask_for_does_not_get_a_set_answer():
              _partial("Docker daemon socket", "docker daemon socket permission")]
     evidence.assign_ids(items)
     assert evidence.verdict(items, question=q)["answerable"] is False
+
+
+def test_a_quality_the_evidence_never_mentions_is_not_answered():
+    """v02, 2026-12-16: "what is the best way to make my python script faster" came back ANSWERABLE with
+    five pages about python scripts, none of which mentioned speed."""
+    q = "what is the best way to make my python script faster"
+    items = [_partial("What was your most fun/clever personal script?", "python script ideas", trust_note=""),
+             _partial("How to Run a Python Script", "python script tutorial", source="web", trust_note="")]
+    for i in items:
+        i.trust = 0.7
+    evidence.assign_ids(items)
+    v = evidence.verdict(items, question=q)
+    assert v["answerable"] is False and "performance" in v["reason"]
+
+
+def test_a_decision_question_is_not_answered_by_pages_about_the_subject():
+    """v03, 2026-12-16: "should I rewrite my side project in Rust" came back ANSWERABLE on pages about
+    Rust rewrites. A decision about the asker's situation needs a page that argues about the decision."""
+    q = "should I rewrite my side project in Rust"
+    items = [_partial("Show HN: Han - a Korean programming language written in Rust", "rust language", trust_note=""),
+             _partial("Looking for a Rust side project", "rust project ideas", trust_note="")]
+    for i in items:
+        i.trust = 0.7
+    evidence.assign_ids(items)
+    v = evidence.verdict(items, question=q)
+    assert v["answerable"] is False and "advice" in v["reason"]
+
+
+def test_a_comparison_is_not_refused_by_the_ask_gate():
+    """One side per page is normal evidence for "X vs Y": the comparison is judged by the set-level path,
+    not by requiring the word "vs" in a title."""
+    q = "rust vs go for backend services"
+    items = [_partial("Building backend services with Rust", "rust backend services", trust_note=""),
+             _partial("Go for backend services: pros and cons", "go backend services", trust_note="")]
+    for i in items:
+        i.trust = 0.7
+    evidence.assign_ids(items)
+    assert evidence.verdict(items, question=q)["answerable"] is True
