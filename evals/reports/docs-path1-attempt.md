@@ -57,3 +57,54 @@ documentation page was added. Reverted; nothing of it is on main.
   terms, so the migration guide is reachable instead of the docs index.
 - Or a search provider that honours `site:`. Tavily is already wired behind `TAVILY_API_KEY` and has a
   free tier, but that is the user's decision, not this project's.
+
+## Attempt 2 (2026-12-17): the token, and a second hop
+
+Both of the things attempt 1 named were added: `GITHUB_TOKEN` (the vault's fine-grained token does
+authenticate for a global repository search - `GET /user` returns vivaanjv-lab and `search/repositories`
+returns eslint/eslint, 30 requests a minute), and a second hop from the documentation landing page, with
+its links scored against the question's terms.
+
+The lookup no longer starves the reader: it runs after every reader has finished, and it is skipped
+entirely when no token is set and the GitHub reader came back empty, which is the case where the search
+budget is the constraint.
+
+It reached the right site and still not the answer page. Twelve documentation pages were added across
+five questions, and none of them is the page the question is answered by:
+
+| question | pages added | the answer the instrument looks for |
+|---|---|---|
+| docker permission denied | docs.redpanda.com (wrong project) | the Stack Overflow accepted answer |
+| pandas SettingWithCopyWarning | pandas dev docs: docstring guide, typing aliases | SO 20625582 |
+| reduce Docker image size | thealgorithms-python (wrong project) | SO 57855557 |
+| eslint flat config error | eslint.org: CLI reference, plugin migration, donate | eslint.org/.../configure/migration-guide |
+| postgres query not using the index | postgresql.org docs index | SO 44436535 |
+
+Back to back, same session, 11 code and troubleshoot questions:
+
+| | before | after |
+|---|---|---|
+| answers in the pool | 9/11 | 9/11 |
+| shown at rank 1 | 2/11 | 2/11 |
+| shown in top 3 | 4/11 | 4/11 |
+| shown in top 5 | 5/11 | 5/11 |
+| MRR (gold in pool) | 0.361 | 0.361 |
+| nDCG@5 (gold in pool) | 0.340 | 0.340 |
+
+Not one number moved. Reverted; nothing of it on main.
+
+## What this says about the gap
+
+A documentation tree is deep and the only steering signal a crawl has is the question's terms in anchor
+text. That is enough to land on the right *site* (eslint.org, react.dev, postgresql.org, pandas.pydata.org)
+and not enough to land on the right *page* - the migration guide sits behind a section index, and the
+`use` hook's reference page behind a list of forty hooks. Two hops from a homepage is the wrong shape for
+this problem.
+
+The shapes that would fit, in order of how much they depend on the user:
+
+1. A search provider that honours `site:` (Tavily, already wired behind `TAVILY_API_KEY`, free tier).
+   This is the user's decision and the only path that finds a specific page inside a site reliably.
+2. Read the page the run already has and follow the one link on it that names the answer - i.e. deepen
+   an existing result rather than crawl from a homepage. `fetch.read_source` already exists for this.
+3. Leave it open and say so in the README, which it already does under "What this does not do".
