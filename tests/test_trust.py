@@ -119,3 +119,20 @@ def test_the_web_fallback_question_is_not_penalised_for_a_count_it_does_not_have
                          extra={"via": "web search on stackoverflow.com (API quota exhausted)"}),
                     "how to reduce Docker image size for Python apps", time.time())
     assert not any("no answers" in n for n in it.trust_notes)
+
+
+def test_a_documentation_page_outranks_a_thread_that_shares_the_question():
+    """Measured 2026-12-16: for the eslint, playwright-sandbox and kubernetes questions the docs page that
+    answers the question was in the pool and never shown, behind issues and threads that mention the same
+    words."""
+    from sourcerouter.trust import score_item
+    import time
+    q = "eslint flat config error on upgrade"
+    docs = score_item(Item("web", "Configuration Migration Guide - ESLint",
+                           "https://eslint.org/docs/latest/use/configure/migration-guide",
+                           text="eslint flat config migration guide for the new configuration", comments=0), q, time.time())
+    issue = score_item(Item("github", "Upgrade: ESLint v9 flat config",
+                            "https://github.com/some/repo/issues/1077",
+                            text="eslint flat config upgrade task in our repo", comments=0), q, time.time())
+    assert any("documentation page" in n for n in docs.trust_notes)
+    assert docs.trust > issue.trust

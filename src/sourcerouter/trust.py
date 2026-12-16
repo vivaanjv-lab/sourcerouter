@@ -100,6 +100,19 @@ def keywords(q: str) -> str:
     return " ".join(ws) or " ".join(tokens) or q
 
 
+DOCS_URL = re.compile(r"^https?://docs\.|/docs?/|/documentation/|/reference/|/api/", re.I)
+
+
+def _is_docs_url(url: str) -> bool:
+    """A page that is a project's own documentation rather than a thread about the project.
+
+    Measured 2026-12-16: for the eslint, playwright-sandbox and kubernetes questions the documentation
+    page that answers the question was in the pool and never shown, behind GitHub issues and Stack
+    Overflow threads that mention the same words. An issue is one person's anecdote; the docs page is
+    the answer. This is the signal that separates them, and it is the URL's own shape."""
+    return bool(DOCS_URL.search(url or ""))
+
+
 def score_item(it: Item, question: str, now: float | None = None) -> Item:
     now = now or time.time()
     s, notes = 0.35, []
@@ -168,6 +181,9 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
                      + (f", {in_title} in the title" if in_title else "")
                      + (f", {in_body} in the body" if in_body else "")
                      + (f": {', '.join(matched[:4])}" if matched else "") + ")")
+    # the project's own documentation outranks a thread about the same problem, when it covers the question
+    if coverage >= 0.4 and _is_docs_url(it.url):
+        s += 0.18; notes.append("+0.18 documentation page for the subject, not a thread about it")
     # comparison questions: reward items that mention both sides
     m = re.split(r"\s+(?:vs\.?|versus|or)\s+", re.sub(r"^(is|are|should i use|which is better[:,]?)\s+", "", question.lower()), maxsplit=1)
     if len(m) == 2 and re.search(r"\b(vs\.?|versus)\b", question.lower()):

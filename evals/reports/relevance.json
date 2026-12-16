@@ -19,11 +19,11 @@
   "hit_at_3_rate": 0.588,
   "hit_at_5_rate": 0.588,
   "mrr": 0.682,
-  "ndcg_at_5": 0.602
+  "ndcg_at_5": 0.592
  },
  "pool": "/tmp/sr/evals/pool",
  "missing_pools": [],
- "ran_at": "2026-12-16T04:08:01Z",
+ "ran_at": "2026-12-16T14:25:09Z",
  "rows": [
   {
    "id": "q01",
@@ -153,11 +153,27 @@
    "in_pool": true,
    "pool_size": 22,
    "pool_rank": 18,
-   "shown_rank": 2,
-   "ndcg": 0.24,
+   "shown_rank": 1,
+   "ndcg": 0.924,
    "shown": [
     {
      "rank": 1,
+     "source": "web",
+     "title": "uv - Astral",
+     "url": "https://docs.astral.sh/uv/",
+     "trust": 0.591,
+     "gold": true
+    },
+    {
+     "rank": 2,
+     "source": "web",
+     "title": "Using environments | uv - Astral",
+     "url": "https://docs.astral.sh/uv/pip/environments/",
+     "trust": 0.591,
+     "gold": false
+    },
+    {
+     "rank": 3,
      "source": "hn",
      "title": "Show HN: Pyscn \u2013 Python code quality analyzer for vibe coders",
      "url": "https://news.ycombinator.com/item?id=45481298",
@@ -165,7 +181,7 @@
      "gold": false
     },
     {
-     "rank": 2,
+     "rank": 4,
      "source": "web",
      "title": "uv vs pip: Managing Python Packages and Dependencies",
      "url": "https://realpython.com/uv-vs-pip/",
@@ -173,27 +189,11 @@
      "gold": true
     },
     {
-     "rank": 3,
+     "rank": 5,
      "source": "hn",
      "title": "Switching from Pip to Uv in Python: A Comprehensive Guide",
      "url": "https://news.ycombinator.com/item?id=45358780",
      "trust": 0.529,
-     "gold": false
-    },
-    {
-     "rank": 4,
-     "source": "reddit",
-     "title": "uv added experimental commands for `uv add/remove` : r/Python",
-     "url": "https://www.reddit.com/r/Python/comments/1desxf4/uv_added_experimental_commands_for_uv_addremove/",
-     "trust": 0.509,
-     "gold": false
-    },
-    {
-     "rank": 5,
-     "source": "reddit",
-     "title": "zpy can now use uv as a backend to replace Python's venv module and pip ...",
-     "url": "https://www.reddit.com/r/zsh/comments/1c2ezsw/zpy_can_now_use_uv_as_a_backend_to_replace/",
-     "trust": 0.5,
      "gold": false
     }
    ],
@@ -502,26 +502,34 @@
    "pool_size": 19,
    "pool_rank": 15,
    "shown_rank": 1,
-   "ndcg": 1.0,
+   "ndcg": 0.38,
    "shown": [
     {
      "rank": 1,
      "source": "web",
-     "title": "App Router vs Pages Router in Next.js \u2014 a deep, practical guide",
-     "url": "https://dev.to/shyam0118/app-router-vs-pages-router-in-nextjs-a-deep-practical-guide-341g",
-     "trust": 0.6,
+     "title": "Pages Router - Next.js",
+     "url": "https://nextjs.org/docs/pages",
+     "trust": 0.757,
      "gold": true
     },
     {
      "rank": 2,
      "source": "web",
-     "title": "Pages Router - Next.js",
-     "url": "https://nextjs.org/docs/pages",
-     "trust": 0.577,
-     "gold": true
+     "title": "Layouts and Pages - Next.js",
+     "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+     "trust": 0.69,
+     "gold": false
     },
     {
      "rank": 3,
+     "source": "web",
+     "title": "Routing - Next.js",
+     "url": "https://nextjs.org/docs/pages/building-your-application/routing",
+     "trust": 0.671,
+     "gold": false
+    },
+    {
+     "rank": 4,
      "source": "hn",
      "title": "Show HN: Pages CMS 1.0.0 \u2013 Open-Source CMS for Static Sites (Next.js, Astro...)",
      "url": "https://news.ycombinator.com/item?id=42339341",
@@ -529,19 +537,11 @@
      "gold": false
     },
     {
-     "rank": 4,
+     "rank": 5,
      "source": "hn",
      "title": "How to implement internationalization in a Next.js app using the Pages Router",
      "url": "https://news.ycombinator.com/item?id=36687625",
      "trust": 0.549,
-     "gold": false
-    },
-    {
-     "rank": 5,
-     "source": "hn",
-     "title": "Show HN: Next-Nexus \u2013 Optimize Next.js App Router SSR Costs with Smart Caching",
-     "url": "https://news.ycombinator.com/item?id=45547538",
-     "trust": 0.513,
      "gold": false
     }
    ],
@@ -791,11 +791,19 @@
    "in_pool": true,
    "pool_size": 18,
    "pool_rank": 3,
-   "shown_rank": 1,
-   "ndcg": 0.734,
+   "shown_rank": 2,
+   "ndcg": 0.551,
    "shown": [
     {
      "rank": 1,
+     "source": "web",
+     "title": "Git - git-rebase Documentation",
+     "url": "https://git-scm.com/docs/git-rebase",
+     "trust": 0.74,
+     "gold": false
+    },
+    {
+     "rank": 2,
      "source": "hn",
      "title": "Linus on git rebase and merge (2009)",
      "url": "https://news.ycombinator.com/item?id=6125838",
@@ -803,7 +811,7 @@
      "gold": true
     },
     {
-     "rank": 2,
+     "rank": 3,
      "source": "reddit",
      "title": "Git Merge vs Git Rebase : r/programming",
      "url": "https://www.reddit.com/r/programming/comments/11hoxkw/git_merge_vs_git_rebase/",
@@ -811,7 +819,7 @@
      "gold": false
     },
     {
-     "rank": 3,
+     "rank": 4,
      "source": "hn",
      "title": "Git-imerge - incremental merge and rebase for git",
      "url": "https://news.ycombinator.com/item?id=6040773",
@@ -819,20 +827,12 @@
      "gold": true
     },
     {
-     "rank": 4,
+     "rank": 5,
      "source": "hn",
      "title": "There Is No \u201cRight\u201d Way: Git Rebase vs. Merge",
      "url": "https://news.ycombinator.com/item?id=21700699",
      "trust": 0.571,
      "gold": true
-    },
-    {
-     "rank": 5,
-     "source": "web",
-     "title": "Git Rebase - GeeksforGeeks",
-     "url": "https://www.geeksforgeeks.org/git/rebasing-of-branches-in-git/",
-     "trust": 0.56,
-     "gold": false
     }
    ],
    "dropped": 8
