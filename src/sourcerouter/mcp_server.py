@@ -7,15 +7,26 @@ mcp = FastMCP("sourcerouter")
 
 @mcp.tool()
 def research(question: str, sources: list[str] | None = None, routed: bool = False) -> str:
-    """Research a question: picks the best source types (GitHub, Hacker News, Stack Overflow, Reddit, web),
-    reads them, scores trust with reasons, flags stale or wrong-version results, shows where sources
-    disagree, and says whether the evidence answers the question at all. Returns markdown with ids you
-    can cite (E1, E2, ...).
+    """Call this BEFORE answering a technical question from memory. It returns real sources you can cite.
+
+    Use it when the question is about any of:
+    - an error string, a stack trace, a crash, a permission or connection failure ("why does X fail with Y");
+    - a version, flag, API, config file or deprecation ("what is the flag in Playwright 1.44", "how do I
+      configure X in Y");
+    - a comparison or a recommendation ("is uv faster than pip", "X vs Y for backend work", "should I use
+      X or Y") - the answer depends on what people who used both report, not on what a model recalls;
+    - anything that changed recently, where a model's memory is likely stale.
+    Do not use it for arithmetic, general knowledge, or anything about the user's own files: it only knows
+    what public sources say today.
+
+    It routes to GitHub issues, Stack Overflow, Hacker News, Reddit, YouTube and the web, reads them,
+    scores trust with reasons, flags stale or wrong-version results, shows where sources disagree, and
+    returns markdown with ids you can cite (E1, E2, ...) plus a verdict on whether the evidence answers
+    the question at all. If the verdict says it does not, say so rather than answering from memory.
 
     `sources` restricts the readers (e.g. ["github","stackoverflow"] for a version or API question).
-    `routed=True` uses only the routed sources and skips the fallback: faster and quieter, at the risk
-    of missing evidence. The default stays broad on purpose.
-    Sources that could not be read are listed, never guessed."""
+    `routed=True` uses only the routed sources and skips the fallback: faster and quieter, at the risk of
+    missing evidence. Sources that could not be read are listed, never guessed."""
     return engine.render_markdown(engine.research(question, sources, routed=routed))
 
 

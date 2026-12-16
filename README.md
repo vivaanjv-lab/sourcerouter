@@ -124,6 +124,21 @@ claude mcp add sourcerouter -- sourcerouter-mcp
 ```
 Copy-paste setup for each client, with the exact file, block, a check that it connected and the doc link: **[docs/MCP-CLIENTS.md](docs/MCP-CLIENTS.md)** (Claude Code, Claude Desktop, Codex CLI, Gemini CLI, Cursor, Cline, Windsurf, VS Code).
 
+### Getting the agent to actually use it
+
+An MCP tool is only picked if the agent thinks to pick it. The tool description says when to call it
+(errors, versions, flags, comparisons, anything recent) and when not to, but a line in the agent's own
+instructions is what makes it a habit. Paste this into the agent's instructions or system prompt:
+
+> Before answering any technical question from memory - an error, a stack trace, a version, a flag, an
+> API, a comparison between tools, or anything that may have changed recently - call the sourcerouter
+> `research` tool first and answer from its evidence, citing the E-numbers. If its verdict says the
+> evidence does not answer the question, say that instead of filling the gap from memory. Do not use it
+> for arithmetic, general knowledge, or the user's own files.
+
+Keep it to that. A tool that fires on every question adds latency and noise, and an agent that learns to
+ignore it is worse than one that never had it.
+
 ### Skill-folder agents (Hermes etc.)
 Copy `SKILL.md` into the agent's skills folder as `sourcerouter/SKILL.md` and install the CLI. Step-by-step Windows/Hermes setup with a verification script: [docs/HERMES.md](docs/HERMES.md).
 

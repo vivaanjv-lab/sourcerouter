@@ -1,0 +1,1189 @@
+{
+ "summary": {
+  "cases": 17,
+  "vague_cases": 3,
+  "in_pool": 14,
+  "pool_rate": 0.824,
+  "precision_at_5": 0.133,
+  "precision_cases": 3,
+  "on_topic_pool": 6,
+  "on_topic_shown": 2,
+  "capped_items": 0,
+  "shown_items": 100,
+  "capped_share": 0.0,
+  "cases_half_capped": 0,
+  "hit_at_1": 4,
+  "hit_at_3": 9,
+  "hit_at_5": 11,
+  "hit_at_1_rate": 0.235,
+  "hit_at_3_rate": 0.529,
+  "hit_at_5_rate": 0.647,
+  "mrr": 0.488,
+  "ndcg_at_5": 0.477
+ },
+ "pool": "/tmp/pool-fresh",
+ "missing_pools": [],
+ "ran_at": "2026-12-16T14:25:08Z",
+ "rows": [
+  {
+   "id": "q01",
+   "question": "docker permission denied while trying to connect to the docker daemon socket",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 26,
+   "pool_rank": 9,
+   "shown_rank": 2,
+   "ndcg": 0.631,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "Docker: Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock",
+     "url": "https://stackoverflow.com/questions/47854463/docker-got-permission-denied-while-trying-to-connect-to-the-docker-daemon-socke",
+     "trust": 0.838,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "stackoverflow",
+     "title": "How to fix Docker: Permission denied",
+     "url": "https://stackoverflow.com/questions/48957195/how-to-fix-docker-permission-denied",
+     "trust": 0.801,
+     "gold": true
+    },
+    {
+     "rank": 3,
+     "source": "github",
+     "title": "test/media/kamailiocfg fails under rootful docker: the test cannot open Kamailio's ctl socket",
+     "url": "https://github.com/thc1006/dra-voip/issues/3303",
+     "trust": 0.538,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "github",
+     "title": "Codex Cloud: Docker Unix socket connection denied after environment reaches running state",
+     "url": "https://github.com/openai/codex/issues/59946",
+     "trust": 0.509,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "github",
+     "title": "Handle non-root Docker access and group membership during setup",
+     "url": "https://github.com/teggr/deploy4j/issues/104",
+     "trust": 0.509,
+     "gold": false
+    }
+   ],
+   "dropped": 13
+  },
+  {
+   "id": "q02",
+   "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 28,
+   "pool_rank": 13,
+   "shown_rank": 1,
+   "ndcg": 1.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "web",
+     "title": "Docker | Playwright",
+     "url": "https://playwright.dev/docs/docker",
+     "trust": 0.587,
+     "gold": true
+    },
+    {
+     "rank": 2,
+     "source": "github",
+     "title": "P0 security acceptance: isolated Chromium computer-use sandbox fails in Linux CI",
+     "url": "https://github.com/wests-cmd/Centipede-os/issues/177",
+     "trust": 0.519,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "github",
+     "title": "System-Chrome fallback fails in Docker/non-root containers: Chrome's \"No usable sandbox\" error is discarded, user only sees \"browser closed\"",
+     "url": "https://github.com/Panniantong/Agent-Reach/issues/1012",
+     "trust": 0.49,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "web",
+     "title": "Running Playwright in Docker in Production | Spectrae",
+     "url": "https://spectrae.dev/blog/playwright-docker-production",
+     "trust": 0.468,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "stackoverflow",
+     "title": "Running playwright in docker. Error:BrowserType.launch: Executable doesn't exist at /.cache/ms-playwright/chromium-1134/chrome-linux/chrome",
+     "url": "https://stackoverflow.com/questions/79023562/running-playwright-in-docker-errorbrowsertype-launch-executable-doesnt-exist",
+     "trust": 0.465,
+     "gold": false
+    }
+   ],
+   "dropped": 2
+  },
+  {
+   "id": "q03",
+   "question": "Is uv actually faster than pip for installing Python packages?",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 28,
+   "pool_rank": 24,
+   "shown_rank": 1,
+   "ndcg": 0.907,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "web",
+     "title": "uv - Astral",
+     "url": "https://docs.astral.sh/uv/",
+     "trust": 0.591,
+     "gold": true
+    },
+    {
+     "rank": 2,
+     "source": "web",
+     "title": "Using environments | uv - Astral",
+     "url": "https://docs.astral.sh/uv/pip/environments/",
+     "trust": 0.591,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "hn",
+     "title": "Show HN: Pyscn \u2013 Python code quality analyzer for vibe coders",
+     "url": "https://news.ycombinator.com/item?id=45481298",
+     "trust": 0.546,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "youtube",
+     "title": "uv vs pip: Python Packaging and Dependency Management: Comparing uv and pip & their Organizations",
+     "url": "https://www.youtube.com/watch?v=R9_gToHrfWo",
+     "trust": 0.54,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "web",
+     "title": "uv vs pip: Managing Python Packages and Dependencies",
+     "url": "https://realpython.com/uv-vs-pip/",
+     "trust": 0.54,
+     "gold": true
+    }
+   ],
+   "dropped": 4
+  },
+  {
+   "id": "q04",
+   "question": "pandas SettingWithCopyWarning how do I fix it",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 25,
+   "pool_rank": 11,
+   "shown_rank": 1,
+   "ndcg": 1.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "How to deal with SettingWithCopyWarning in Pandas",
+     "url": "https://stackoverflow.com/questions/20625582/how-to-deal-with-settingwithcopywarning-in-pandas",
+     "trust": 0.82,
+     "gold": true
+    },
+    {
+     "rank": 2,
+     "source": "stackoverflow",
+     "title": "Pandas: SettingWithCopyWarning:",
+     "url": "https://stackoverflow.com/questions/45170312/pandas-settingwithcopywarning",
+     "trust": 0.741,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "web",
+     "title": "pandas.errors.SettingWithCopyWarning",
+     "url": "https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.errors.SettingWithCopyWarning.html",
+     "trust": 0.68,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "stackoverflow",
+     "title": "Yet another Pandas SettingWithCopyWarning question",
+     "url": "https://stackoverflow.com/questions/55539868/yet-another-pandas-settingwithcopywarning-question",
+     "trust": 0.57,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "github",
+     "title": "import obsplus sets pandas' chained_assignment option globally",
+     "url": "https://github.com/niosh-mining/obsplus/issues/310",
+     "trust": 0.544,
+     "gold": false
+    }
+   ],
+   "dropped": 5
+  },
+  {
+   "id": "q05",
+   "question": "ModuleNotFoundError No module named torch after pip install",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 18,
+   "pool_rank": 7,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "ModuleNotFoundError: No module named 'tools.nnwrap'",
+     "url": "https://stackoverflow.com/questions/56859803/modulenotfounderror-no-module-named-tools-nnwrap",
+     "trust": 0.832,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "stackoverflow",
+     "title": "detectron2 installation - No module named 'torch'",
+     "url": "https://stackoverflow.com/questions/79095041/detectron2-installation-no-module-named-torch",
+     "trust": 0.684,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "stackoverflow",
+     "title": "ModuleNotFoundError: No module named 'sahi.model'",
+     "url": "https://stackoverflow.com/questions/77976560/modulenotfounderror-no-module-named-sahi-model",
+     "trust": 0.599,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "github",
+     "title": "# [README]\u6267\u884c\"pip install -e . \"\uff0c\u62a5\u9519\u4fe1\u606f\uff1aModuleNotFoundError: No module named 'setuptools.backends'",
+     "url": "https://github.com/RossiLH/Model-Viz/issues/1",
+     "trust": 0.569,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "github",
+     "title": "`import keras` fails with a raw ModuleNotFoundError when the backend is not installed",
+     "url": "https://github.com/keras-team/keras/issues/24537",
+     "trust": 0.538,
+     "gold": false
+    }
+   ],
+   "dropped": 2
+  },
+  {
+   "id": "q07",
+   "question": "how to reduce Docker image size for Python apps",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 23,
+   "pool_rank": 10,
+   "shown_rank": 4,
+   "ndcg": 0.431,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "Docker Image > 1GB in size from python:3.8.3-alpine",
+     "url": "https://stackoverflow.com/questions/68659216/docker-image-1gb-in-size-from-python3-8-3-alpine",
+     "trust": 0.59,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "web",
+     "title": "How to reduce python Docker image size - Stack Overflow",
+     "url": "https://stackoverflow.com/questions/78105348/how-to-reduce-python-docker-image-size",
+     "trust": 0.542,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "web",
+     "title": "Optimize Docker Image Size: Guide for Python Apps",
+     "url": "https://pythonskillset.com/articles/optimize-docker-image-size-python/",
+     "trust": 0.482,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "stackoverflow",
+     "title": "Optimizing docker image size",
+     "url": "https://stackoverflow.com/questions/57855557/optimizing-docker-image-size",
+     "trust": 0.478,
+     "gold": true
+    },
+    {
+     "rank": 5,
+     "source": "web",
+     "title": "How to Reduce Docker Image Size for Python Applications",
+     "url": "https://oneuptime.com/blog/post/2026-02-08-how-to-reduce-docker-image-size-for-python-applications/view",
+     "trust": 0.462,
+     "gold": false
+    }
+   ],
+   "dropped": 1
+  },
+  {
+   "id": "q08",
+   "question": "SQLite vs Postgres for a small side project",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 16,
+   "pool_rank": 11,
+   "shown_rank": 2,
+   "ndcg": 0.631,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "web",
+     "title": "SQLite vs Postgres for a Side Project That Might Grow",
+     "url": "https://aheadkit.hashnode.dev/sqlite-vs-postgres-for-a-side-project-that-might-grow",
+     "trust": 0.555,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "web",
+     "title": "SQLite for Side Projects: Why You Don't Always Need Postgres",
+     "url": "https://stephencollinstech.substack.com/p/sqlite-for-side-projects-why-you",
+     "trust": 0.53,
+     "gold": true
+    },
+    {
+     "rank": 3,
+     "source": "hn",
+     "title": "Show HN: Vaultbase \u2013 a self-hosted back end in a single binary",
+     "url": "https://news.ycombinator.com/item?id=50448562",
+     "trust": 0.509,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "web",
+     "title": "SQLite vs Postgres: Which Database Should a Small App Use?",
+     "url": "https://mojolayers.com/blog/sqlite-vs-postgres-small-app/",
+     "trust": 0.506,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "youtube",
+     "title": "I Overloaded Postgres and SQLite",
+     "url": "https://www.youtube.com/watch?v=ulycfdlJaNk",
+     "trust": 0.46,
+     "gold": false
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "q09",
+   "question": "rust vs go for backend services",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 24,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "hn",
+     "title": "Building scalable back end services with Rust and PostgreSQL",
+     "url": "https://news.ycombinator.com/item?id=49274892",
+     "trust": 0.611,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "youtube",
+     "title": "Build A Rust Backend (Really FAST Web Services with Actix Web)",
+     "url": "https://www.youtube.com/watch?v=L8tWKqSMKUI",
+     "trust": 0.6,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "web",
+     "title": "Building scalable backend services with Rust and PostgreSQL",
+     "url": "https://kerkour.com/rust-scalable-backend-services",
+     "trust": 0.6,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "reddit",
+     "title": "Rust for backend development? : r/rust",
+     "url": "https://www.reddit.com/r/rust/comments/nn2k6t/rust_for_backend_development/",
+     "trust": 0.555,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "web",
+     "title": "How I build a Rust backend service - World Without Eng",
+     "url": "https://worldwithouteng.com/articles/how-i-build-a-rust-backend-service/",
+     "trust": 0.555,
+     "gold": false
+    }
+   ],
+   "dropped": 2
+  },
+  {
+   "id": "q10",
+   "question": "Next.js app router vs pages router",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 25,
+   "pool_rank": 22,
+   "shown_rank": 4,
+   "ndcg": 0.327,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "web",
+     "title": "Layouts and Pages - Next.js",
+     "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+     "trust": 0.69,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "web",
+     "title": "Routing - Next.js",
+     "url": "https://nextjs.org/docs/pages/building-your-application/routing",
+     "trust": 0.671,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "youtube",
+     "title": "Next.js App vs. Pages Router - Which One is Better?",
+     "url": "https://www.youtube.com/watch?v=EYDOXzpTRvw",
+     "trust": 0.6,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "web",
+     "title": "App Router vs Pages Router in Next.js \u2014 a deep, practical guide",
+     "url": "https://dev.to/shyam0118/app-router-vs-pages-router-in-nextjs-a-deep-practical-guide-341g",
+     "trust": 0.6,
+     "gold": true
+    },
+    {
+     "rank": 5,
+     "source": "youtube",
+     "title": "Learn Next.js App Router by Creating a Multi-Page Navbar | Next.js Tutorial",
+     "url": "https://www.youtube.com/watch?v=DCGhRg0x5UA",
+     "trust": 0.578,
+     "gold": false
+    }
+   ],
+   "dropped": 4
+  },
+  {
+   "id": "q11",
+   "question": "how to test async code with pytest",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 31,
+   "pool_rank": 1,
+   "shown_rank": 1,
+   "ndcg": 0.76,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "Async fixtures with pytest",
+     "url": "https://stackoverflow.com/questions/49936724/async-fixtures-with-pytest",
+     "trust": 0.687,
+     "gold": true
+    },
+    {
+     "rank": 2,
+     "source": "stackoverflow",
+     "title": "pytest-asyncio has a closed event loop, but only when running all tests",
+     "url": "https://stackoverflow.com/questions/61022713/pytest-asyncio-has-a-closed-event-loop-but-only-when-running-all-tests",
+     "trust": 0.682,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "github",
+     "title": "dbfixtures/pytest-postgresql",
+     "url": "https://github.com/dbfixtures/pytest-postgresql",
+     "trust": 0.611,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "stackoverflow",
+     "title": "How can I test async click commands from an async pytest function?",
+     "url": "https://stackoverflow.com/questions/67558717/how-can-i-test-async-click-commands-from-an-async-pytest-function",
+     "trust": 0.586,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "github",
+     "title": "test: declare pytest-asyncio for the async tests",
+     "url": "https://github.com/elfensky/macos-apps-mcp/issues/656",
+     "trust": 0.552,
+     "gold": false
+    }
+   ],
+   "dropped": 1
+  },
+  {
+   "id": "q12",
+   "question": "FastAPI background tasks vs Celery for background jobs",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 26,
+   "pool_rank": 21,
+   "shown_rank": 3,
+   "ndcg": 0.517,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "youtube",
+     "title": "Part 8 Async LLM Tasks \u2014 Celery + Redis + FastAPI Queue Tutorial",
+     "url": "https://www.youtube.com/watch?v=YN3HASb7kmU",
+     "trust": 0.559,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "youtube",
+     "title": "Background Tasks with FastAPI Background Tasks and Celery + Redis - FastAPI Beyond CRUD (Part 20)",
+     "url": "https://www.youtube.com/watch?v=eAHAKowv6hk",
+     "trust": 0.559,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "web",
+     "title": "Asynchronous Tasks with FastAPI and Celery | TestDriven.io",
+     "url": "https://testdriven.io/blog/fastapi-and-celery/",
+     "trust": 0.559,
+     "gold": true
+    },
+    {
+     "rank": 4,
+     "source": "web",
+     "title": "What's the difference between FastAPI background tasks and Celery tasks?",
+     "url": "https://stackoverflow.com/questions/74508774/whats-the-difference-between-fastapi-background-tasks-and-celery-tasks",
+     "trust": 0.559,
+     "gold": true
+    },
+    {
+     "rank": 5,
+     "source": "web",
+     "title": "Background Tasks and Celery Integration in FastAPI",
+     "url": "https://codeloomdevv.co.in/blog/fastapi/fastapi-background-tasks-celery",
+     "trust": 0.559,
+     "gold": false
+    }
+   ],
+   "dropped": 1
+  },
+  {
+   "id": "q13",
+   "question": "eslint flat config error on upgrade",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 23,
+   "pool_rank": 17,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "web",
+     "title": "Plugin Migration to Flat Config - ESLint",
+     "url": "https://eslint.org/docs/latest/extend/plugin-migration-flat-config",
+     "trust": 0.638,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "github",
+     "title": "Upgrade: ESLint v9 flat config \u2192 latest",
+     "url": "https://github.com/SwiftChainn/SwiftChain_Frontend/issues/1077",
+     "trust": 0.62,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "web",
+     "title": "Migrate from .eslintrc to ESLint Flat Config | Nx",
+     "url": "https://nx.dev/docs/kb/flat-config",
+     "trust": 0.598,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "github",
+     "title": "Upgrade tooling: drop Lerna, ESLint 9 flat config, Node 22 types, plan @solana/kit",
+     "url": "https://github.com/cryptuon/switchboard/issues/9",
+     "trust": 0.58,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "github",
+     "title": "antfu/eslint-config",
+     "url": "https://github.com/antfu/eslint-config",
+     "trust": 0.553,
+     "gold": false
+    }
+   ],
+   "dropped": 3
+  },
+  {
+   "id": "q14",
+   "question": "postgres query not using the index",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 28,
+   "pool_rank": 12,
+   "shown_rank": 2,
+   "ndcg": 0.24,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "How do you find the disk size of a Postgres / PostgreSQL table and its indexes",
+     "url": "https://stackoverflow.com/questions/2596624/how-do-you-find-the-disk-size-of-a-postgres-postgresql-table-and-its-indexes",
+     "trust": 0.703,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "stackoverflow",
+     "title": "Postgres query optimization (forcing an index scan)",
+     "url": "https://stackoverflow.com/questions/14554302/postgres-query-optimization-forcing-an-index-scan",
+     "trust": 0.675,
+     "gold": true
+    },
+    {
+     "rank": 3,
+     "source": "github",
+     "title": "SeaQL/sea-query",
+     "url": "https://github.com/SeaQL/sea-query",
+     "trust": 0.637,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "stackoverflow",
+     "title": "Prevent usage of index for a particular query in Postgres",
+     "url": "https://stackoverflow.com/questions/34994081/prevent-usage-of-index-for-a-particular-query-in-postgres",
+     "trust": 0.624,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "github",
+     "title": "[ztd-query-postgres fuzz] behavior: ef943d3661c2",
+     "url": "https://github.com/k-kinzal/ztd-query-php/issues/1643",
+     "trust": 0.527,
+     "gold": false
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "q15",
+   "question": "git rebase vs merge",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 28,
+   "pool_rank": 7,
+   "shown_rank": 2,
+   "ndcg": 0.24,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "web",
+     "title": "Git - git-rebase Documentation",
+     "url": "https://git-scm.com/docs/git-rebase",
+     "trust": 0.74,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "hn",
+     "title": "Linus on git rebase and merge (2009)",
+     "url": "https://news.ycombinator.com/item?id=6125838",
+     "trust": 0.721,
+     "gold": true
+    },
+    {
+     "rank": 3,
+     "source": "youtube",
+     "title": "Git MERGE vs REBASE: Everything You Need to Know",
+     "url": "https://www.youtube.com/watch?v=0chZFIZLR_0",
+     "trust": 0.64,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "youtube",
+     "title": "Git Merge vs Rebase: When to Use Each",
+     "url": "https://www.youtube.com/watch?v=zOnwgxiC0OA",
+     "trust": 0.64,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "reddit",
+     "title": "Git Merge vs Git Rebase : r/programming",
+     "url": "https://www.reddit.com/r/programming/comments/11hoxkw/git_merge_vs_git_rebase/",
+     "trust": 0.6,
+     "gold": false
+    }
+   ],
+   "dropped": 12
+  },
+  {
+   "id": "q16",
+   "question": "kubernetes pod CrashLoopBackOff how to debug",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": true,
+   "pool_size": 29,
+   "pool_rank": 21,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "Getting \"CrashLoopBackOff\" as status of deployed pod",
+     "url": "https://stackoverflow.com/questions/56271232/getting-crashloopbackoff-as-status-of-deployed-pod",
+     "trust": 0.591,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "web",
+     "title": "How to Debug Kubernetes CrashLoopBackOff Pods | Buglyst",
+     "url": "https://buglyst.com/learn/guides/kubernetes-pod-crashloopbackoff-debug",
+     "trust": 0.559,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "stackoverflow",
+     "title": "CrashloopBackOff on Pod in Kubernetes(on GCP with Jenkins)",
+     "url": "https://stackoverflow.com/questions/53009045/crashloopbackoff-on-pod-in-kuberneteson-gcp-with-jenkins",
+     "trust": 0.552,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "github",
+     "title": "automountServiceAccountToken: false fatally crashes the pod despite being a documented option",
+     "url": "https://github.com/kubernetes-sigs/external-dns/issues/6704",
+     "trust": 0.487,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "github",
+     "title": "Remote Kubernetes pod listing has a limit",
+     "url": "https://github.com/shardulind/LogStation/issues/5",
+     "trust": 0.479,
+     "gold": false
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "q17",
+   "question": "how do I use the use hook in React 19",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 30,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "Cannot use React 19 new `use` hook",
+     "url": "https://stackoverflow.com/questions/79046729/cannot-use-react-19-new-use-hook",
+     "trust": 0.819,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "github",
+     "title": "akveo/react-native-ui-kitten",
+     "url": "https://github.com/akveo/react-native-ui-kitten",
+     "trust": 0.707,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "stackoverflow",
+     "title": "React 19 hook - useActionState with checkbox",
+     "url": "https://stackoverflow.com/questions/79531360/react-19-hook-useactionstate-with-checkbox",
+     "trust": 0.69,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "stackoverflow",
+     "title": "Will react-19's \"use\" hooks replaces tanstack query package?",
+     "url": "https://stackoverflow.com/questions/79293252/will-react-19s-use-hooks-replaces-tanstack-query-package",
+     "trust": 0.637,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "web",
+     "title": "\u269b\ufe0f React 19's `use()` Hook: A Practical Guide with Examples",
+     "url": "https://dev.to/hasunnilupul/react-19s-use-hook-a-practical-guide-with-examples-beb",
+     "trust": 0.54,
+     "gold": false
+    }
+   ],
+   "dropped": 5
+  },
+  {
+   "id": "q18",
+   "question": "how do I use the new REPL in Python 3.13",
+   "graded": true,
+   "on_topic_pool": 0,
+   "on_topic_shown": null,
+   "precision": null,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 24,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "stackoverflow",
+     "title": "Python 3.13 REPL key-binding ctrl+arrows not working",
+     "url": "https://stackoverflow.com/questions/79295848/python-3-13-repl-key-binding-ctrlarrows-not-working",
+     "trust": 0.788,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "stackoverflow",
+     "title": "How can I fix the Python REPL in VS Code with Python 3.13?",
+     "url": "https://stackoverflow.com/questions/79187234/how-can-i-fix-the-python-repl-in-vs-code-with-python-3-13",
+     "trust": 0.759,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "stackoverflow",
+     "title": "Python 3.13 REPL with vim or emacs key bindings?",
+     "url": "https://stackoverflow.com/questions/79149763/python-3-13-repl-with-vim-or-emacs-key-bindings",
+     "trust": 0.737,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "hn",
+     "title": "The new REPL in Python 3.13",
+     "url": "https://news.ycombinator.com/item?id=40309594",
+     "trust": 0.692,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "web",
+     "title": "What's New In Python 3.13 \u2014 Python 3.13.18 documentation",
+     "url": "https://docs.python.org/3.13/whatsnew/3.13.html",
+     "trust": 0.66,
+     "gold": false
+    }
+   ],
+   "dropped": 7
+  },
+  {
+   "id": "v01",
+   "question": "which AI coding agent is best for autonomous multi-step work: Claude Code, Grok, or something else",
+   "graded": false,
+   "on_topic_pool": 3,
+   "on_topic_shown": 2,
+   "precision": 0.4,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 32,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "hn",
+     "title": "AI Agents That Execute Business Workflows (Claude Code for ERP)",
+     "url": "https://news.ycombinator.com/item?id=46955034",
+     "trust": 0.434,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "hn",
+     "title": "Show HN: Decispher \u2013 persistent engineering context and memory for coding agents",
+     "url": "https://news.ycombinator.com/item?id=49509142",
+     "trust": 0.416,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "youtube",
+     "title": "How Coding Agents Work: SWE-agent & Claude Code | Stanford CS329Z Lecture 15 with John Yang",
+     "url": "https://www.youtube.com/watch?v=kx6314HoVPI",
+     "trust": 0.408,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "youtube",
+     "title": "AI Coding Tools for AI Engineers: Claude Code, Grok Build, Codex and Safe Code Review \u00b7 Module 10",
+     "url": "https://www.youtube.com/watch?v=nZQMbLglJHQ",
+     "trust": 0.399,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "youtube",
+     "title": "I Made Claude, Codex, and Grok Debate Each Other Traycer Multi Agent Review",
+     "url": "https://www.youtube.com/watch?v=H_1KNtyHx60",
+     "trust": 0.363,
+     "gold": false
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "v02",
+   "question": "what is the best way to make my python script faster",
+   "graded": false,
+   "on_topic_pool": 0,
+   "on_topic_shown": 0,
+   "precision": 0.0,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 28,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "hn",
+     "title": "Tinystatus: A tiny status page generated by a Python script",
+     "url": "https://news.ycombinator.com/item?id=41452339",
+     "trust": 0.699,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "hn",
+     "title": "Streamlit: Turn a Python script into an interactive data analysis tool",
+     "url": "https://news.ycombinator.com/item?id=21158487",
+     "trust": 0.64,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "hn",
+     "title": "Show HN: My Single-File Python Script I Used to Replace Splunk in My Startup",
+     "url": "https://news.ycombinator.com/item?id=37600019",
+     "trust": 0.63,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "reddit",
+     "title": "What was your most fun/clever personal script? : r/Python",
+     "url": "https://www.reddit.com/r/Python/comments/zxebe2/what_was_your_most_funclever_personal_script/",
+     "trust": 0.5,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "youtube",
+     "title": "Three Minutes to Your First Python Script",
+     "url": "https://www.youtube.com/watch?v=sCkVI4VHdXo",
+     "trust": 0.5,
+     "gold": false
+    }
+   ],
+   "dropped": 8
+  },
+  {
+   "id": "v03",
+   "question": "should I rewrite my side project in Rust",
+   "graded": false,
+   "on_topic_pool": 3,
+   "on_topic_shown": 0,
+   "precision": 0.0,
+   "capped": 0,
+   "capped_share": 0.0,
+   "in_pool": false,
+   "pool_size": 23,
+   "pool_rank": 0,
+   "shown_rank": 0,
+   "ndcg": 0.0,
+   "shown": [
+    {
+     "rank": 1,
+     "source": "hn",
+     "title": "Show HN: Han \u2013 A Korean programming language written in Rust",
+     "url": "https://news.ycombinator.com/item?id=47381382",
+     "trust": 0.538,
+     "gold": false
+    },
+    {
+     "rank": 2,
+     "source": "hn",
+     "title": "Show HN: Snaketron \u2013 Competitive multiplayer Snake. Back after 14 years",
+     "url": "https://news.ycombinator.com/item?id=49499499",
+     "trust": 0.507,
+     "gold": false
+    },
+    {
+     "rank": 3,
+     "source": "reddit",
+     "title": "Looking for a Rust side project : r/rust",
+     "url": "https://www.reddit.com/r/rust/comments/17b51d3/looking_for_a_rust_side_project/",
+     "trust": 0.427,
+     "gold": false
+    },
+    {
+     "rank": 4,
+     "source": "youtube",
+     "title": "Rust: From Pre-1.0 to Side-Project Go-To",
+     "url": "https://www.youtube.com/watch?v=QbdVencw0TY",
+     "trust": 0.427,
+     "gold": false
+    },
+    {
+     "rank": 5,
+     "source": "hn",
+     "title": "Show HN: Slate, a C to Rust Transpiler for multiple targets",
+     "url": "https://news.ycombinator.com/item?id=50655536",
+     "trust": 0.411,
+     "gold": false
+    }
+   ],
+   "dropped": 2
+  }
+ ]
+}
