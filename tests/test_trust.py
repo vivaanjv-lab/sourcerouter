@@ -90,3 +90,32 @@ def test_the_reason_separates_title_matches_from_body_matches():
                          text="docker root chromium sandbox explained"), SB_Q, NOW)
     note = next(n for n in it.trust_notes if "relevance" in n)
     assert "in the title" in note and "in the body" in note
+
+
+def test_a_stack_overflow_question_with_no_answers_is_not_evidence():
+    """Measured 2026-12-16: the shown list for "how to reduce Docker image size for Python apps" carried
+    "Reducing docker image size: multistage build or other suggestions" at rank 3 - a question with no
+    answers at all - above the accepted answer that does exist."""
+    from sourcerouter.trust import score_item
+    import time
+    q = "how to reduce Docker image size for Python apps"
+    unanswered = score_item(Item("stackoverflow", "Reducing docker image size: multistage build or other suggestions",
+                                 "https://stackoverflow.com/questions/1/x",
+                                 text="how to reduce docker image size for python apps multistage", comments=0,
+                                 extra={"accepted": False}), q, time.time())
+    answered = score_item(Item("stackoverflow", "Optimizing docker image size",
+                               "https://stackoverflow.com/questions/2/y",
+                               text="how to reduce docker image size for python apps multistage", comments=2,
+                               extra={"accepted": True}), q, time.time())
+    assert any("no answers" in n for n in unanswered.trust_notes)
+    assert unanswered.trust < answered.trust
+
+
+def test_the_web_fallback_question_is_not_penalised_for_a_count_it_does_not_have():
+    from sourcerouter.trust import score_item
+    import time
+    it = score_item(Item("stackoverflow", "Optimizing docker image size", "https://stackoverflow.com/questions/3/z",
+                         text="how to reduce docker image size for python apps multistage", comments=0,
+                         extra={"via": "web search on stackoverflow.com (API quota exhausted)"}),
+                    "how to reduce Docker image size for Python apps", time.time())
+    assert not any("no answers" in n for n in it.trust_notes)

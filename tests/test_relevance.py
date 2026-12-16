@@ -13,9 +13,10 @@ import relevance  # noqa: E402
 from sourcerouter import engine  # noqa: E402
 
 
-def item(source, title, url, text="", score=0):
+def item(source, title, url, text="", score=0, comments=1):
+    # comments is the answer count for Stack Overflow: a question with none is not evidence (trust.py)
     return {"source": source, "title": title, "url": url, "text": text, "score": score,
-            "comments": 0, "created_ts": None, "extra": {}}
+            "comments": comments, "created_ts": None, "extra": {}}
 
 
 def test_url_key_treats_the_same_page_as_one():

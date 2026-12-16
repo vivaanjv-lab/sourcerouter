@@ -130,6 +130,15 @@ def score_item(it: Item, question: str, now: float | None = None) -> Item:
             s += 0.05; notes.append("+0.05 closed issue (likely resolved)")
     if it.source == "stackoverflow" and it.extra.get("accepted"):
         s += 0.15; notes.append("+0.15 has accepted answer")
+    # A question nobody answered is the question, not the answer. Measured 2026-12-16: the shown list for
+    # "how to reduce Docker image size for Python apps" carried "Reducing docker image size: multistage
+    # build or other suggestions" at rank 3 - a Stack Overflow question with no answers at all, which
+    # outranked the accepted answer that does exist. The API reports the answer count, and the reader
+    # stores it in `comments`; the web-search fallback has no such count, so it is exempt rather than
+    # penalised for a number it does not have.
+    if it.source == "stackoverflow" and "via" not in it.extra and it.comments == 0:
+        s -= 0.25; notes.append("-0.25 no answers on this question yet: it asks the question, it does "
+                                "not answer it")
     text = f"{it.title} {it.text}"
     if EXPERIENCE.search(text): s += 0.08; notes.append("+0.08 first-hand experience language")
     if EVIDENCE.search(text): s += 0.04; notes.append("+0.04 cites evidence (link/code/version)")

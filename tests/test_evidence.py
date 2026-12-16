@@ -60,7 +60,7 @@ def test_an_answer_is_answerable_and_points_at_the_best_id():
     good = _item("Playwright Chromium sandbox error in Docker as root",
                  "no usable sandbox: run Chromium with --no-sandbox inside docker as root")
     other = score_item(Item("stackoverflow", "Playwright sandbox in Docker as root: no usable sandbox error",
-                            "https://example.com/so", text="chromium sandbox docker root fix"),
+                            "https://example.com/so", text="chromium sandbox docker root fix", comments=3),
                        Q, NOW)
     evidence.assign_ids([good, other])
     v = evidence.verdict([good, other])
