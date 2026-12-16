@@ -8,22 +8,22 @@
   "precision_cases": 3,
   "on_topic_pool": 6,
   "on_topic_shown": 4,
-  "capped_items": 2,
+  "capped_items": 3,
   "shown_items": 100,
-  "capped_share": 0.02,
+  "capped_share": 0.03,
   "cases_half_capped": 0,
   "hit_at_1": 5,
-  "hit_at_3": 9,
-  "hit_at_5": 9,
+  "hit_at_3": 10,
+  "hit_at_5": 10,
   "hit_at_1_rate": 0.294,
-  "hit_at_3_rate": 0.529,
-  "hit_at_5_rate": 0.529,
-  "mrr": 0.636,
-  "ndcg_at_5": 0.545
+  "hit_at_3_rate": 0.588,
+  "hit_at_5_rate": 0.588,
+  "mrr": 0.682,
+  "ndcg_at_5": 0.602
  },
  "pool": "/tmp/sr/evals/pool",
  "missing_pools": [],
- "ran_at": "2026-12-15T19:00:24Z",
+ "ran_at": "2026-12-16T04:08:01Z",
  "rows": [
   {
    "id": "q01",
@@ -90,8 +90,8 @@
    "on_topic_pool": 0,
    "on_topic_shown": null,
    "precision": null,
-   "capped": 0,
-   "capped_share": 0.0,
+   "capped": 1,
+   "capped_share": 0.2,
    "in_pool": false,
    "pool_size": 22,
    "pool_rank": 0,
@@ -132,10 +132,10 @@
     },
     {
      "rank": 5,
-     "source": "stackoverflow",
-     "title": "Dockerfile in Python for Playwright Chromium, installing error",
-     "url": "https://stackoverflow.com/questions/76723568/dockerfile-in-python-for-playwright-chromium-installing-error",
-     "trust": 0.354,
+     "source": "github",
+     "title": "bug(sandbox): namespace hardening prevents Chromium's guest sandbox from starting",
+     "url": "https://github.com/ai-openshell/openshell/issues/4098",
+     "trust": 0.3,
      "gold": false
     }
    ],
@@ -327,8 +327,8 @@
    "in_pool": true,
    "pool_size": 16,
    "pool_rank": 9,
-   "shown_rank": 0,
-   "ndcg": 0.0,
+   "shown_rank": 2,
+   "ndcg": 0.631,
    "shown": [
     {
      "rank": 1,
@@ -341,17 +341,17 @@
     {
      "rank": 2,
      "source": "stackoverflow",
-     "title": "How to reduce my Tensorflow docker image?",
-     "url": "https://stackoverflow.com/questions/78346868/how-to-reduce-my-tensorflow-docker-image",
-     "trust": 0.539,
-     "gold": false
+     "title": "Optimizing docker image size",
+     "url": "https://stackoverflow.com/questions/57855557/optimizing-docker-image-size",
+     "trust": 0.478,
+     "gold": true
     },
     {
      "rank": 3,
      "source": "stackoverflow",
-     "title": "Reducing docker image size: multistage build or other suggestions",
-     "url": "https://stackoverflow.com/questions/78010583/reducing-docker-image-size-multistage-build-or-other-suggestions",
-     "trust": 0.485,
+     "title": "Python Package and Docker's image Huge size",
+     "url": "https://stackoverflow.com/questions/78816545/python-package-and-dockers-image-huge-size",
+     "trust": 0.418,
      "gold": false
     },
     {

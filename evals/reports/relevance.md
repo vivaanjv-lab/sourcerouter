@@ -6,11 +6,11 @@ Frozen pool: `/tmp/sr/evals/pool`. 17 questions with the page that answers each 
 |---|---|---|
 | answer in the pool | 11/17 (65%) | the readers and the query they were sent |
 | answer in the shown top 1 | 5/17 | the ranker |
-| answer in the shown top 3 | 9/17 | the ranker |
-| answer in the shown top 5 | 9/17 | the ranker |
-| MRR (gold in pool) | 0.636 | ordering, among cases the readers found |
-| nDCG@5 (gold in pool) | 0.545 | ordering with graded labels |
-| shown items the tool itself capped as too thin | 2/100 (2%), and 0 case(s) where that is half the list or more | the noise floor, over every case including the vague ones |
+| answer in the shown top 3 | 10/17 | the ranker |
+| answer in the shown top 5 | 10/17 | the ranker |
+| MRR (gold in pool) | 0.682 | ordering, among cases the readers found |
+| nDCG@5 (gold in pool) | 0.602 | ordering with graded labels |
+| shown items the tool itself capped as too thin | 3/100 (3%), and 0 case(s) where that is half the list or more | the noise floor, over every case including the vague ones |
 | top-5 results that are on the question's subject | 4/15 (precision 0.267) over 3 vague questions | whether the list is about the question, with no answer page needed |
 
 A case whose answer never reached the pool counts as a miss in the top-k rows: a ranker cannot show what the readers did not bring back. Read the two rows together, not the top-k row alone.
@@ -18,11 +18,11 @@ A case whose answer never reached the pool counts as a miss in the top-k rows: a
 | id | answer in pool | rank shown | nDCG | capped | top of the shown list |
 |---|---|---|---|---|---|
 | q01 | yes | #2 | 0.63 | 0/5 | [stackoverflow] Docker: Got permission denied while trying to connect to the Doc |
-| q02 | **no** | not in pool | 0.00 | 0/5 | [github] P0 security acceptance: isolated Chromium computer-use sandbox f |
+| q02 | **no** | not in pool | 0.00 | 1/5 | [github] P0 security acceptance: isolated Chromium computer-use sandbox f |
 | q03 | yes | #2 | 0.24 | 0/5 | [hn] Show HN: Pyscn – Python code quality analyzer for vibe coders |
 | q04 | yes | #1 | 1.00 | 0/5 | [stackoverflow] How to deal with SettingWithCopyWarning in Pandas |
 | q05 | yes | in pool, not shown | 0.00 | 0/5 | [stackoverflow] ModuleNotFoundError: No module named 'tools.nnwrap' |
-| q07 | yes | in pool, not shown | 0.00 | 0/5 | [stackoverflow] Docker Image > 1GB in size from python:3.8.3-alpine |
+| q07 | yes | #2 | 0.63 | 0/5 | [stackoverflow] Docker Image > 1GB in size from python:3.8.3-alpine |
 | q08 | yes | #2 | 0.63 | 0/5 | [web] SQLite vs Postgres for a Side Project That Might Grow |
 | q09 | **no** | not in pool | 0.00 | 0/5 | [hn] Building scalable back end services with Rust and PostgreSQL |
 | q10 | yes | #1 | 1.00 | 0/5 | [web] App Router vs Pages Router in Next.js — a deep, practical guide |

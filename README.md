@@ -493,10 +493,10 @@ come out of it and they fail in different places:
 |---|---|---|
 | answer in the pool | **11/17** | the readers, and the query they were sent |
 | answer in the shown top 1 | 5/17 | the ranker |
-| answer in the shown top 3 | 9/17 | the ranker |
-| answer in the shown top 5 | 9/17 | the ranker |
-| MRR (gold in pool) | 0.636 | ordering, among the cases the readers found |
-| nDCG@5 (gold in pool) | 0.545 | ordering with graded labels |
+| answer in the shown top 3 | 10/17 | the ranker |
+| answer in the shown top 5 | 10/17 | the ranker |
+| MRR (gold in pool) | 0.682 | ordering, among the cases the readers found |
+| nDCG@5 (gold in pool) | 0.602 | ordering with graded labels |
 
 Read them together. Six of the seventeen answers never reach the pool at all, and no ranker can show
 what the readers did not bring back: that is a routing and query problem, not a scoring one. Two more
