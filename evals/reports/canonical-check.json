@@ -1,0 +1,953 @@
+{
+ "summary": {
+  "tag": "canonical-check",
+  "cases": 20,
+  "passed": 19,
+  "skipped": 0,
+  "pass_rate": 0.95,
+  "per_check": {
+   "type": "20/20",
+   "answerable": "18/18",
+   "source": "17/18",
+   "terms": "18/18",
+   "refuses": "2/2",
+   "says_why": "2/2"
+  },
+  "model": "off (heuristic only)",
+  "ran_at": "2026-12-16T18:13:37Z"
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "question": "docker permission denied while trying to connect to the docker daemon socket",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "troubleshoot (wanted troubleshoot)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow,web (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "docker+permission"
+    }
+   ],
+   "evidence": 7,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "5 of 7 results cover the question (from github, stackoverflow, web). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 7,
+    "citeable": 5,
+    "sources": [
+     "github",
+     "stackoverflow",
+     "web"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 8.6,
+   "error": ""
+  },
+  {
+   "id": "q02",
+   "question": "how to fix the No usable sandbox error when running Playwright Chromium in Docker as root",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,web (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "sandbox+playwright"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "4 of 8 results cover the question (from github, web). Not checked: stackoverflow",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 4,
+    "sources": [
+     "github",
+     "web"
+    ],
+    "unread": [
+     "stackoverflow"
+    ]
+   },
+   "secs": 4.4,
+   "error": ""
+  },
+  {
+   "id": "q03",
+   "question": "Is uv actually faster than pip for installing Python packages?",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,web,youtube (wanted one of web,hn,reddit,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "uv+pip"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, web, youtube). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 7.0,
+   "error": ""
+  },
+  {
+   "id": "q04",
+   "question": "pandas SettingWithCopyWarning how do I fix it",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,web,youtube (wanted one of stackoverflow,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "settingwithcopywarning"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, web, youtube). Not checked: stackoverflow",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "stackoverflow"
+    ]
+   },
+   "secs": 3.8,
+   "error": ""
+  },
+  {
+   "id": "q05",
+   "question": "ModuleNotFoundError No module named torch after pip install",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,web (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "torch"
+    }
+   ],
+   "evidence": 6,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "6 of 6 results cover the question (from github, web)",
+    "best_id": "E1",
+    "evidence_count": 6,
+    "citeable": 6,
+    "sources": [
+     "github",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 3.8,
+   "error": ""
+  },
+  {
+   "id": "q06",
+   "question": "how to parse tables out of PDFs in Python",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,hn,stackoverflow,web (wanted one of stackoverflow,github,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "pdf+table"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "2 of 8 results cover the question (from github, stackoverflow)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 2,
+    "sources": [
+     "github",
+     "stackoverflow"
+    ],
+    "unread": []
+   },
+   "secs": 3.4,
+   "error": ""
+  },
+  {
+   "id": "q07",
+   "question": "how to reduce Docker image size for Python apps",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow,web (wanted one of stackoverflow,web,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "docker+image"
+    }
+   ],
+   "evidence": 7,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "3 of 7 results cover the question (from stackoverflow, web)",
+    "best_id": "E1",
+    "evidence_count": 7,
+    "citeable": 3,
+    "sources": [
+     "stackoverflow",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 3.1,
+   "error": ""
+  },
+  {
+   "id": "q08",
+   "question": "SQLite vs Postgres for a small side project",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,reddit,web (wanted one of hn,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "sqlite+postgres"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web, youtube). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "reddit",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 3.1,
+   "error": ""
+  },
+  {
+   "id": "q09",
+   "question": "rust vs go for backend services",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,web,youtube (wanted one of hn,reddit,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "rust+go"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, reddit, web, youtube). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "reddit",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 5.9,
+   "error": ""
+  },
+  {
+   "id": "q10",
+   "question": "Next.js app router vs pages router",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "web,youtube (wanted one of web,hn,reddit)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "router"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, web, youtube). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 4.8,
+   "error": ""
+  },
+  {
+   "id": "q11",
+   "question": "how to test async code with pytest",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow (wanted one of stackoverflow,web,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "pytest+async"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "moderate",
+    "reason": "3 of 8 results cover the question (from github); one source type only, so treat agreement as weak",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 3,
+    "sources": [
+     "github"
+    ],
+    "unread": []
+   },
+   "secs": 3.8,
+   "error": ""
+  },
+  {
+   "id": "q12",
+   "question": "FastAPI background tasks vs Celery for background jobs",
+   "status": "fail",
+   "skipped_because": [],
+   "passed": false,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": false,
+     "detail": "web,youtube (wanted one of stackoverflow,github,hn,reddit)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "fastapi+celery"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from reddit, web, youtube). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "reddit",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 5.6,
+   "error": ""
+  },
+  {
+   "id": "q13",
+   "question": "eslint flat config error on upgrade",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,web (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "eslint+config"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "7 of 8 results cover the question (from github, web, youtube). Not checked: stackoverflow",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 7,
+    "sources": [
+     "github",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "stackoverflow"
+    ]
+   },
+   "secs": 3.2,
+   "error": ""
+  },
+  {
+   "id": "q14",
+   "question": "postgres query not using the index",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "troubleshoot (wanted troubleshoot)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow,web (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "postgres+index"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "4 of 8 results cover the question (from github, web). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 4,
+    "sources": [
+     "github",
+     "web"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 6.3,
+   "error": ""
+  },
+  {
+   "id": "q15",
+   "question": "git rebase vs merge",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "opinion (wanted opinion)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "hn,web,youtube (wanted one of stackoverflow,hn,web)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "rebase+merge"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from hn, web, youtube). Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "hn",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 5.1,
+   "error": ""
+  },
+  {
+   "id": "q16",
+   "question": "kubernetes pod CrashLoopBackOff how to debug",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow,web (wanted one of stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "crashloopbackoff"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, stackoverflow, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "stackoverflow",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 3.5,
+   "error": ""
+  },
+  {
+   "id": "q17",
+   "question": "how do I use the use hook in React 19",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,stackoverflow,web (wanted one of web,stackoverflow,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "react+use"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, hn, stackoverflow, web)",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "hn",
+     "stackoverflow",
+     "web"
+    ],
+    "unread": []
+   },
+   "secs": 3.1,
+   "error": ""
+  },
+  {
+   "id": "q18",
+   "question": "how do I use the new REPL in Python 3.13",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "code (wanted code)"
+    },
+    {
+     "check": "answerable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "source",
+     "ok": true,
+     "detail": "github,hn,web (wanted one of stackoverflow,web,hn,github)"
+    },
+    {
+     "check": "terms",
+     "ok": true,
+     "detail": "python+3.13"
+    }
+   ],
+   "evidence": 8,
+   "verdict": {
+    "answerable": true,
+    "confidence": "high",
+    "reason": "8 of 8 results cover the question (from github, hn, web, youtube). Not checked: stackoverflow",
+    "best_id": "E1",
+    "evidence_count": 8,
+    "citeable": 8,
+    "sources": [
+     "github",
+     "hn",
+     "web",
+     "youtube"
+    ],
+    "unread": [
+     "stackoverflow"
+    ]
+   },
+   "secs": 4.0,
+   "error": ""
+  },
+  {
+   "id": "q19",
+   "question": "what is the exact --frobnicate flag in Playwright 12.4",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "general (wanted general)"
+    },
+    {
+     "check": "refuses",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "check": "says_why",
+     "ok": true,
+     "detail": "no source returned a result"
+    }
+   ],
+   "evidence": 0,
+   "verdict": {
+    "answerable": false,
+    "confidence": "none",
+    "reason": "no source returned a result",
+    "best_id": "",
+    "evidence_count": 0,
+    "citeable": 0,
+    "sources": [],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only"
+    ]
+   },
+   "secs": 3.4,
+   "error": ""
+  },
+  {
+   "id": "q20",
+   "question": "zorbatrix deploy pipeline retry policy",
+   "status": "pass",
+   "skipped_because": [],
+   "passed": true,
+   "checks": [
+    {
+     "check": "type",
+     "ok": true,
+     "detail": "general (wanted general)"
+    },
+    {
+     "check": "refuses",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "check": "says_why",
+     "ok": true,
+     "detail": "2 results came back and none of them covers the question's terms well "
+    }
+   ],
+   "evidence": 2,
+   "verdict": {
+    "answerable": false,
+    "confidence": "low",
+    "reason": "2 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer. Not checked: Reddit vote counts and comment bodies: web search returns titles and snippets only, github, hn, stackoverflow",
+    "best_id": "E1",
+    "evidence_count": 2,
+    "citeable": 0,
+    "sources": [
+     "web"
+    ],
+    "unread": [
+     "Reddit vote counts and comment bodies: web search returns titles and snippets only",
+     "github",
+     "hn",
+     "stackoverflow"
+    ]
+   },
+   "secs": 3.7,
+   "error": ""
+  }
+ ]
+}

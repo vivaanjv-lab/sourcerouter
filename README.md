@@ -479,13 +479,15 @@ make eval-rerank              # the same cases with your key configured
 SRC=/path/to/old/src make eval-baseline   # score another checkout
 ```
 
-Reports land in `evals/reports/`. Measured 2026-12-15 on this machine:
+Reports land in `evals/reports/`, and the report named here is the one in the repo. Every row carries
+the date it was taken, because a pass rate without a date is a claim about a network, not about the code:
 
-| build | pass rate | notes |
-|---|---|---|
-| `a63c40a` (before this work) | **13/20 (65%)** | answered both unanswerable questions, and missed the terms or source on four more |
-| this build, heuristic | **20/20 (100%)** | after the routing commit fixed the two classifier misses (fresh source quotas) |
-| this build, heuristic, second run | **17/17 graded (100%), 3 skipped** | Stack Overflow answered 429 (its anonymous quota, spent by this project's own testing) and DuckDuckGo challenged the web reader; a case whose expected source is unavailable is reported as skipped, never counted as a pass |
+| build | pass rate | when | notes |
+|---|---|---|---|
+| this build, heuristic | **19/20 (95%)** | 2026-12-16 23:43 IST (`evals/reports/canonical-check.json`, `ran_at` 18:13:37Z) | per check: type 20/20, answerable 18/18, source 17/18, terms 18/18, refuses 2/2, says_why 2/2. The one failure is q12's source check: Reddit and Hacker News returned nothing that hour and YouTube took three of the five slots |
+| `a63c40a` (before this work) | **13/20 (65%)** | 2026-12-15 | answered both unanswerable questions, and missed the terms or source on four more |
+| this build, heuristic | **20/20 (100%)** | 2026-12-15 | after the routing commit fixed the two classifier misses (fresh source quotas) |
+| this build, heuristic, second run | **17/17 graded (100%), 3 skipped** | 2026-12-15 | Stack Overflow answered 429 (its anonymous quota, spent by this project's own testing) and DuckDuckGo challenged the web reader; a case whose expected source is unavailable is reported as skipped, never counted as a pass |
 | this build, reranker on (8 of the 20 cases, same cases both ways) | **8/8** vs heuristic **8/8** | the model changed no pass/fail result, and cost 16.3 s per question against 2.4 s |
 
 ### Does the model actually answer better?
@@ -522,17 +524,19 @@ actually answers it, with a phrase from the answer and a note on how that phrase
 (`evals/relevance.jsonl`), and the pool of results for every question is frozen on disk (`evals/pool/`).
 The instrument then re-ranks that frozen pool with the checkout's own `engine.rank`.
 
-It is offline, takes about a second, needs no key, and returns the same number every time. Two numbers
-come out of it and they fail in different places:
+It is offline, takes about a second, needs no key, and returns the same number every time. The table
+below is that committed pool (`evals/pool`, frozen 2026-12-16 00:24) and reproduces with one command,
+`make relevance`; a fresh capture into a different directory gives different numbers, which is why the
+pool is named rather than implied. Two numbers come out of it and they fail in different places:
 
-| measure | this build, pool frozen 2026-12-16 | what it grades |
+| measure | committed pool, frozen 2026-12-16 00:24 | what it grades |
 |---|---|---|
 | answer in the pool | **11/17** | the readers, and the query they were sent |
 | answer in the shown top 1 | 5/17 | the ranker |
 | answer in the shown top 3 | 10/17 | the ranker |
 | answer in the shown top 5 | 10/17 | the ranker |
 | MRR (gold in pool) | 0.682 | ordering, among the cases the readers found |
-| nDCG@5 (gold in pool) | 0.602 | ordering with graded labels |
+| nDCG@5 (gold in pool) | 0.592 | ordering with graded labels |
 
 Read them together. Six of the seventeen answers never reach the pool at all, and no ranker can show
 what the readers did not bring back: that is a routing and query problem, not a scoring one. Two more
