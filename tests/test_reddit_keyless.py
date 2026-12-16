@@ -99,13 +99,17 @@ def test_the_web_route_says_it_has_no_votes_or_comments(monkeypatch):
     assert "vote counts" in res.gaps and "comment bodies" in res.gaps
 
 
-def test_a_gap_reaches_the_verdict_as_something_not_checked():
+def test_a_gap_is_said_in_its_own_clause_not_as_an_unread_source():
+    """A source that was not read and a route that cannot see part of the question are different facts.
+    Listing both under "not checked" made a gap look like a broken source, so the gap has its own
+    sentence and `unread` stays a list of sources."""
     items = [Item("reddit", "permission denied on docker.sock",
                   "https://www.reddit.com/r/docker/comments/aaa/x/",
                   text="add your user to the docker group", score=12, comments=4)]
     v = evidence.verdict(items, gaps={"reddit": "Reddit comment bodies: the archive returns posts only"})
-    assert "Not checked: Reddit comment bodies" in v["reason"]
-    assert "Reddit comment bodies: the archive returns posts only" in v["unread"]
+    assert "The route that served could not give: Reddit comment bodies" in v["reason"]
+    assert "Not checked:" not in v["reason"]
+    assert v["unread"] == []
 
 
 def test_a_gap_does_not_change_an_answer_that_has_no_gaps():

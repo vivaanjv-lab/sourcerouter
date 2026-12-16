@@ -38,6 +38,13 @@ def gather(question: str, sources: list[str] | None = None, per_source: int = 6,
         if s not in planned and s not in fallback:
             fallback.append(s)
     names = [p[0] for p in plan]
+    # Reddit is asked when the router planned it for this question, or when a Reddit route has already
+    # returned something in this process. It is not added as an extra fallback otherwise, and the routes
+    # it does try are cheap after the first question because a refusal is remembered (see readers/reddit):
+    # measured 2026-12-16, Reddit was 10.5 s of an 11.8 s run before that memory existed and 1.0 s of a
+    # 5.2 s run after.
+    from .readers import reddit as _reddit
+    reddit_worth = "reddit" in names or _reddit.known_good()
     with ThreadPoolExecutor(max_workers=4) as ex:
         results = list(ex.map(lambda n: READERS[n](keywords(question), per_source), names))
     skipped = {r.source: r.skipped for r in results if r.skipped}
@@ -51,6 +58,8 @@ def gather(question: str, sources: list[str] | None = None, per_source: int = 6,
             if not _needs_widening(results, filled):
                 break
             if fb in names or fb == "social":
+                continue
+            if fb == "reddit" and not reddit_worth:
                 continue
             r = READERS[fb](keywords(question), per_source)
             names.append(fb); used_fallback.append(fb); results.append(r)
@@ -170,7 +179,8 @@ def research(question: str, sources: list[str] | None = None, per_source: int = 
         "plan_wrong": plan_wrong,
         "duplicates_collapsed": collapsed,
         "comments_folded": folded,
-        "verdict": evidence.verdict(shown, errors, skipped, question=question, gaps=gaps),
+        "verdict": evidence.verdict(shown, errors, skipped, question=question, gaps=gaps,
+                                    tried=[r.source for r in results]),
         "citation_instructions": evidence.HOW_TO_ANSWER,
         "evidence": [evidence.record(i) for i in shown],
         "disagreements": disagreements,

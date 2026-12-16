@@ -214,8 +214,13 @@ def human(res: dict, version: str = "") -> str:
              + (f"  {ink.dim('·')}  best {ink.accent(best)}" if best else ""))
     if v.get("reason"):
         L += ["  " + ln for ln in _wrap(v["reason"], body - 2, "  ")]
-    if v.get("unread") and "not checked" not in str(v.get("reason", "")).lower():
-        L.append("  " + ink.dim("not checked: " + ", ".join(v["unread"])))
+    # Name a source once. The reason already carries each source's fate in most cases, so only the ones
+    # the sentence did not mention get their own line.
+    if v.get("unread"):
+        already = str(v.get("reason", "")).lower()
+        missing = [u for u in v["unread"] if str(u).lower() not in already]
+        if missing:
+            L.append("  " + ink.dim("not checked: " + ", ".join(missing)))
     L.append("")
 
     # ---- evidence, grouped by source ----------------------------------------------------

@@ -44,35 +44,72 @@ from ..models import Item, ReaderResult
 from ..query import build, keep_relevant, note
 
 
+# What each route did in this process. A route that refused is not asked again, because the cost of
+# asking is a timeout every question pays for (measured 2026-12-16: Reddit was 10.5 s of an 11.8 s run
+# on a question that had nothing to do with Reddit). A route that served is remembered too: that is what
+# makes Reddit worth asking when the router did not plan for it.
+_REFUSED: dict[str, str] = {}
+_WORKED: dict[str, str] = {}
+
+
+def reset_session() -> None:
+    """Forget what the routes did. A new process starts empty anyway; this is for tests and for a caller
+    that knows the network changed (a VPN, a different machine)."""
+    _REFUSED.clear()
+    _WORKED.clear()
+
+
+def known_good() -> bool:
+    """Whether any Reddit route has returned something in this process."""
+    return bool(_WORKED)
+
+
+def refused() -> dict:
+    """Route -> the reason it was refused, for a caller that wants to say why Reddit was not asked."""
+    return dict(_REFUSED)
+
+
+def _remember(route: str, res: ReaderResult) -> ReaderResult:
+    if res.items:
+        _WORKED[route] = res.note or route
+        _REFUSED.pop(route, None)
+    elif res.error:                     # a refusal or a failure, not "nothing matched"
+        _REFUSED[route] = res.error
+    return res
+
+
+def _route(route: str, fn, query: str, limit: int) -> ReaderResult:
+    """Run one route unless it already refused in this process, and remember what it did."""
+    why = _REFUSED.get(route)
+    if why:
+        return ReaderResult("reddit", [], skipped=f"{route} refused earlier in this run ({why})")
+    return _remember(route, fn(query, limit))
+
+
 def _read(query: str, limit: int = 8) -> ReaderResult:
     cid, sec = os.environ.get("REDDIT_CLIENT_ID"), os.environ.get("REDDIT_CLIENT_SECRET")
     if not (cid and sec):
-        if creds():
-            oauth = _via_oauth(query, limit)
-            if oauth.items:
-                return oauth
-            res = _via_json(query, limit)
-            if res.items:
-                res.note = f"reddit oauth failed ({oauth.error}); used public JSON instead"
-                return res
-        else:
-            oauth = ReaderResult("reddit", [], skipped="no app credentials")
-            res = _via_json(query, limit)
+        oauth = (_route("oauth", _via_oauth, query, limit) if creds()
+                 else ReaderResult("reddit", [], skipped="no app credentials"))
+        if oauth.items:
+            return oauth
+        res = _route("json", _via_json, query, limit)
         if res.items:
-            res.note = "reddit's public JSON (no key, no login)"
+            res.note = ("reddit oauth failed (" + oauth.error + "); used public JSON instead"
+                        if oauth.error else "reddit's public JSON (no key, no login)")
             return res
         arch = _via_archive(query, limit)
         if arch.items:
-            arch.note += f" (reddit's own JSON refused: {res.error})"
+            arch.note += f" (reddit's own JSON refused: {res.error or res.skipped})"
             return arch
-        web = _via_web(query, limit)
+        web = _route("web", _via_web, query, limit)
         if web.items:
             hint = ("" if creds() else
                     f"; no Reddit app credentials at {CREDS}, so no vote counts or comments, and Reddit "
                     "no longer issues new ones (`sourcerouter reddit` prints the state of it)")
-            web.note = (f"reddit JSON refused ({res.error}) and the archives did not answer "
-                        f"({arch.error}); web search restricted to reddit.com instead, so titles and "
-                        f"links but no vote counts{hint}")
+            web.note = (f"reddit JSON refused ({res.error or res.skipped}) and the archives did not answer "
+                        f"({arch.error or arch.skipped}); web search restricted to reddit.com instead, so "
+                        f"titles and links but no vote counts{hint}")
             return web
         from . import monid
         if monid.enabled():
@@ -104,9 +141,12 @@ ARCHIVES = {
     "pullpush": "https://api.pullpush.io/reddit/search/submission",
     "arctic": "https://arctic-shift.photon-reddit.com/api/posts/search",
 }
-ARCHIVE_TIMEOUT = 3.5     # a blocked archive must not stall the whole reader; measured: both refuse in under 2s
+ARCHIVE_TIMEOUT = 3.0     # a blocked archive must not stall the whole reader; measured: both refuse in under 2s
+JSON_TIMEOUT = 4.0        # per host, two hosts. Reddit answers 403 in about 0.3 s when it answers at all,
+                          # and a route that hangs must not cost a question 15 s per host (was 15.0)
+THREAD_TIMEOUT = 5.0      # reading one thread for the disagreement check, same reasoning
 ARCTIC_WINDOW_DAYS = 90   # its docs: a keyword search over everything times out, a narrow window answers
-ARCTIC_BACKOFF_S = 2.0    # one pause on a 429, then the narrowed retry; not a retry loop
+ARCTIC_BACKOFF_S = 1.5    # one pause on a 429, then the narrowed retry; not a retry loop
 
 
 def _archive_json(host: str, params: dict, timeout: float = ARCHIVE_TIMEOUT):
@@ -206,8 +246,8 @@ def _via_arctic(query: str, limit: int) -> ReaderResult:
 def _via_archive(query: str, limit: int) -> ReaderResult:
     """Try the archives in order and return the first that answers with threads."""
     reasons = []
-    for fn in (_via_pullpush, _via_arctic):
-        res = fn(query, limit)
+    for name, fn in (("pullpush", _via_pullpush), ("arctic", _via_arctic)):
+        res = _route(name, fn, query, limit)
         if res.items:
             if reasons:
                 res.note += f" (tried first: {'; '.join(reasons)})"
@@ -418,13 +458,13 @@ def parse_thread_json(payload, max_comments: int = 8) -> dict:
     return out
 
 
-def _json_get(path: str, params: dict | None = None):
+def _json_get(path: str, params: dict | None = None, timeout: float = JSON_TIMEOUT):
     """First host that answers 200 with JSON. Reddit refuses some networks outright, so a
     non-200 is a normal outcome here, not an error to raise."""
     last = ""
     for host in JSON_HOSTS:
         try:
-            with client(timeout=15.0) as c:
+            with client(timeout=timeout) as c:
                 r = c.get(host + path, params=params)
                 if r.status_code == 200:
                     return r.json(), ""
@@ -445,16 +485,25 @@ def _via_json(query: str, limit: int) -> ReaderResult:
 
 
 def thread(url: str) -> dict:
-    """A post plus its top comments through the public JSON. {} when Reddit refuses."""
+    """A post plus its top comments through the public JSON. {} when Reddit refuses.
+
+    Skips a route that already refused in this process: the disagreement check reads up to four results
+    per question, and paying the same refusal four times is how a blocked network turns into a slow one."""
     u = url.split("?")[0].rstrip("/")
     if not THREAD.match(u):
         return {}
-    payload, _ = _json_get(u + ".json", {"raw_json": 1, "limit": 50})
+    if "json" not in _REFUSED:
+        payload, why = _json_get(u + ".json", {"raw_json": 1, "limit": 50}, THREAD_TIMEOUT)
+        if isinstance(payload, list):
+            return parse_thread_json(payload)
+        _REFUSED["json"] = why or "thread JSON refused"
+    if "oauth" in _REFUSED:
+        return {}
+    payload, why = _oauth_get(urlparse(u).path, {"raw_json": 1, "limit": 50})
     if isinstance(payload, list):
         return parse_thread_json(payload)
-    payload, _ = _oauth_get(urlparse(u).path, {"raw_json": 1, "limit": 50})
-    if isinstance(payload, list):
-        return parse_thread_json(payload)
+    if why:
+        _REFUSED["oauth"] = why
     return {}
 
 

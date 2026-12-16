@@ -172,7 +172,7 @@ def set_level(items: list, question: str, floor: float = 0.45) -> dict | None:
 
 
 def verdict(items: list, errors: dict | None = None, skipped: dict | None = None, question: str = "",
-            gaps: dict | None = None) -> dict:
+            gaps: dict | None = None, tried: list | None = None) -> dict:
     """Whether the evidence answers the question, and why. Heuristic, and says so.
 
     The three outcomes a caller has to be able to tell apart:
@@ -181,16 +181,37 @@ def verdict(items: list, errors: dict | None = None, skipped: dict | None = None
       - at least one result is actually about the question: answerable True.
     """
     errors, skipped, gaps = errors or {}, skipped or {}, gaps or {}
-    # A route that answered can still be blind to part of the question: an archive returns posts but not
-    # their comment threads, web search returns a title but not the votes. Those go in the same "not
-    # checked" list as an unread source, because a thin answer must not look like a full one.
-    unread = sorted(set(errors) | set(skipped) | {v for v in gaps.values() if v})
+    # Two different facts, said in two different clauses: a source that was not read, and a route that
+    # answered but cannot see part of the question (an archive returns posts, not their comment threads;
+    # web search returns a title, not the votes). Mixing them into one list made a gap read like a source.
+    unread = sorted(set(errors) | set(skipped))
+    gap_note = "; ".join(g for _, g in sorted(gaps.items()) if g)
+
+    def _tail(reason: str) -> str:
+        if unread:
+            reason += f". Not checked: {', '.join(unread)}"
+        if gap_note:
+            reason += f". The route that served could not give: {gap_note}"
+        return reason
     if not items:
+        # One line, each source named once with what actually happened to it. The old text listed the
+        # same sources twice under different headings ("returned nothing: github, reddit" and then the
+        # renderer's "not checked: github, reddit"), which reads like a bug rather than a report.
         why = "no source returned a result"
-        if errors:
-            why += f"; could not read: {', '.join(sorted(errors))}"
-        if skipped:
-            why += f"; returned nothing: {', '.join(sorted(skipped))}"
+        # Every source the run actually asked, so a source that came back empty is named too - it has no
+        # error and no skip reason, and leaving it out made the line read as if it was never tried.
+        said = []
+        for s in sorted(set(errors) | set(skipped) | set(tried or [])):
+            if s in errors:
+                said.append(f"{s} could not be read")
+            elif s in skipped:
+                said.append(f"{s} returned nothing usable")
+            else:
+                said.append(f"{s} returned nothing")
+        if said:
+            why += ": " + ", ".join(said)
+        # The per-source detail stays in `could_not_read` and `skipped`, and the terminal view prints it
+        # under "No results from". A verdict line that repeats every reason is a paragraph, not a verdict.
         return {"answerable": False, "confidence": "none", "reason": why, "best_id": "",
                 "evidence_count": 0, "citeable": 0, "sources": [], "unread": unread}
 
@@ -203,22 +224,19 @@ def verdict(items: list, errors: dict | None = None, skipped: dict | None = None
     if label and label != "comparison" and ask is not None and not _takes_up(items, ask, label):
         why = (f"{len(items)} results came back and not one of them takes up the {label} the question asks "
                f"about, whatever they share with its words; they are context, not an answer")
-        if unread:
-            why += f". Not checked: {', '.join(unread)}"
+        why = _tail(why)
         return {"answerable": False, "confidence": "low", "reason": why, "best_id": items[0].id,
                 "evidence_count": len(items), "citeable": 0, "sources": sorted({i.source for i in items}),
                 "unread": unread}
     if not citeable:
         assembled = set_level(items, question) if question else None
         if assembled:
-            if unread:
-                assembled["reason"] += f". Not checked: {', '.join(unread)}"
+            assembled["reason"] = _tail(assembled["reason"])
             assembled["unread"] = unread
             return assembled
         why = (f"{len(items)} results came back and none of them covers the question's "
                "terms well enough to cite; they are context, not an answer")
-        if unread:
-            why += f". Not checked: {', '.join(unread)}"
+        why = _tail(why)
         return {"answerable": False, "confidence": "low",
                 "reason": why,
                 "best_id": items[0].id, "evidence_count": len(items), "citeable": 0,
@@ -230,8 +248,7 @@ def verdict(items: list, errors: dict | None = None, skipped: dict | None = None
     if confidence == "moderate":
         reason += "; one source type only, so treat agreement as weak" if len(sources) < 2 else \
                   "; a single result carries it"
-    if unread:
-        reason += f". Not checked: {', '.join(unread)}"
+    reason = _tail(reason)
     return {"answerable": True, "confidence": confidence, "reason": reason,
             "best_id": citeable[0].id, "evidence_count": len(items), "citeable": len(citeable),
             "sources": sources, "unread": unread}
