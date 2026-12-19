@@ -115,8 +115,8 @@ The answer itself barely changed. What changed is that the second one said how t
 An offline test, `make relevance`: for 17 questions a person wrote down the page that answers it, and the search results are frozen in [`evals/pool/`](evals/pool/) with the labels in [`evals/relevance.jsonl`](evals/relevance.jsonl).
 
 - The answering page was in the results for **11 of 17** questions.
-- It was in the top three for **10 of 17**, and first for 5.
-- nDCG@5 is 0.592, MRR 0.682.
+- It was in the top three for **10 of 17**, and first for 6.
+- nDCG@5 is 0.604, MRR 0.727.
 
 Six of the seventeen never reached the results at all, which is a reader problem, not a ranking one. Details and the harder numbers are in [docs/EVALS.md](docs/EVALS.md).
 

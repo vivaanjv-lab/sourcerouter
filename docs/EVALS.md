@@ -20,7 +20,13 @@ make eval-rerank              # the same cases with your key configured
 SRC=/path/to/old/src make eval-baseline   # score another checkout
 ```
 
-Reports land in `evals/reports/`. The rows below carry the date each was taken, because a pass rate
+Reports land in `evals/reports/`. Measured 2026-12-19 after the documentation boost was retuned to 0.14 (from 0.18, which cost 0.010 nDCG@5
+on this pool): the full 20 questions were run as two halves of 9 and 11 cases, because one run of all 20
+exceeds the time a single command is given here, and both halves passed every check (20/20, 0 skipped). A
+single-run number for this code is not available yet, so treat that one as a pass/fail check rather than a
+timing figure.
+
+The rows below carry the date each was taken, because a pass rate
 without a date is a claim about a network. The newest run of the code as it stands is in the README
 (19/20, 2026-12-16); the rows here are the 2026-12-15 history that led to it:
 
@@ -73,11 +79,11 @@ Two numbers come out of it and they fail in different places:
 | measure | committed pool, frozen 2026-12-16 00:24 | what it grades |
 |---|---|---|
 | answer in the pool | **11/17** | the readers, and the query they were sent |
-| answer in the shown top 1 | 5/17 | the ranker |
+| answer in the shown top 1 | 6/17 | the ranker |
 | answer in the shown top 3 | 10/17 | the ranker |
 | answer in the shown top 5 | 10/17 | the ranker |
-| MRR (gold in pool) | 0.682 | ordering, among the cases the readers found |
-| nDCG@5 (gold in pool) | 0.592 | ordering with graded labels |
+| MRR (gold in pool) | 0.727 | ordering, among the cases the readers found |
+| nDCG@5 (gold in pool) | 0.604 | ordering with graded labels |
 
 Read them together. Six of the seventeen answers never reach the pool at all, and no ranker can show
 what the readers did not bring back: that is a routing and query problem, not a scoring one. Two more

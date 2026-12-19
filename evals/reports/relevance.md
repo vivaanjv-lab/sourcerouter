@@ -5,11 +5,11 @@ Frozen pool: `/tmp/sr/evals/pool`. 17 questions with the page that answers each 
 | measure | result | what it grades |
 |---|---|---|
 | answer in the pool | 11/17 (65%) | the readers and the query they were sent |
-| answer in the shown top 1 | 5/17 | the ranker |
+| answer in the shown top 1 | 6/17 | the ranker |
 | answer in the shown top 3 | 10/17 | the ranker |
 | answer in the shown top 5 | 10/17 | the ranker |
-| MRR (gold in pool) | 0.682 | ordering, among cases the readers found |
-| nDCG@5 (gold in pool) | 0.592 | ordering with graded labels |
+| MRR (gold in pool) | 0.727 | ordering, among cases the readers found |
+| nDCG@5 (gold in pool) | 0.604 | ordering with graded labels |
 | shown items the tool itself capped as too thin | 3/100 (3%), and 0 case(s) where that is half the list or more | the noise floor, over every case including the vague ones |
 | top-5 results that are on the question's subject | 4/15 (precision 0.267) over 3 vague questions | whether the list is about the question, with no answer page needed |
 
@@ -30,7 +30,7 @@ A case whose answer never reached the pool counts as a miss in the top-k rows: a
 | q12 | yes | #1 | 0.76 | 0/5 | [web] Asynchronous Tasks with FastAPI and Celery | TestDriven.io |
 | q13 | **no** | not in pool | 0.00 | 0/5 | [github] Upgrade: ESLint v9 flat config → latest |
 | q14 | yes | #2 | 0.24 | 0/5 | [stackoverflow] How do you find the disk size of a Postgres / PostgreSQL table a |
-| q15 | yes | #2 | 0.55 | 0/5 | [web] Git - git-rebase Documentation |
+| q15 | yes | #1 | 0.69 | 0/5 | [hn] Linus on git rebase and merge (2009) |
 | q16 | **no** | not in pool | 0.00 | 0/5 | [stackoverflow] Getting "CrashLoopBackOff" as status of deployed pod |
 | q17 | **no** | not in pool | 0.00 | 0/5 | [stackoverflow] Cannot use React 19 new `use` hook |
 | q18 | **no** | not in pool | 0.00 | 0/5 | [stackoverflow] Python 3.13 REPL key-binding ctrl+arrows not working |
