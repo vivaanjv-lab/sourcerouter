@@ -24,6 +24,7 @@
 <link rel="entitymap" type="application/json" href="https://vivaanvora.tech/entitymap.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <style>
   :root{
     --bg:#0c0c11; --bg-2:#0f0f15; --panel:#13131b; --panel-2:#171720;
@@ -80,8 +81,22 @@
   .cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
        border-radius:12px;padding:13px 14px;font-family:var(--mono);font-size:12.6px;overflow:hidden}
   .cmd .sig{color:var(--accent);user-select:none}
-  .cmd code{white-space:nowrap;overflow-x:auto;flex:1;scrollbar-width:none;color:#dcdce8}
+  .cmd code{white-space:nowrap;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;color:#dcdce8}
   .cmd code::-webkit-scrollbar{display:none}
+  .cmd code.scrollable{-webkit-mask-image:linear-gradient(90deg,#000 82%,rgba(0,0,0,.18));
+    mask-image:linear-gradient(90deg,#000 82%,rgba(0,0,0,.18))}
+  .cmd code .cont{display:none}
+  @media (max-width:640px){
+    .cmd{flex-wrap:wrap;row-gap:10px;padding:12px 13px}
+    .cmd code{white-space:normal;overflow:visible;font-size:11.5px;line-height:1.6;flex:1 1 auto;display:block}
+    .cmd code .cont{display:inline}
+    .cmd code .br{display:block;padding-left:2ch;white-space:nowrap}
+    .cmd code .br .br{padding-left:0}
+    .cmd .copy{margin-left:auto}
+  }
+  @media (max-width:380px){
+    .cmd code{font-size:10.8px}
+  }
   .copy{border:1px solid var(--line);background:transparent;color:var(--dim);font-family:var(--mono);
         font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;cursor:pointer;
         transition:.2s;flex:none}
@@ -204,7 +219,8 @@
 
   /* ---------- install ---------- */
   .install-grid{display:grid;gap:14px;margin-top:38px;max-width:760px}
-  .step-i{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start}
+  .step-i{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+  .step-i > div{min-width:0}
   .step-i .num{font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:14px}
   .step-i .cap{font-size:12.5px;color:var(--dim-2);margin-bottom:8px;font-family:var(--mono)}
   .foot{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--dim-2);font-size:13px}
@@ -228,7 +244,6 @@
     .pad{padding:80px 0}
     .hero{padding:118px 0 20px}
     .term pre{font-size:10.6px;padding:14px 14px 16px;-webkit-overflow-scrolling:touch}
-    .cmd code{white-space:pre-wrap;word-break:break-word}
     h1{font-size:clamp(30px,8vw,38px)}
   }
   @media (prefers-reduced-motion:reduce){
@@ -660,7 +675,7 @@
 @media (max-width:700px){
   .copy{min-height:44px;min-width:48px;padding:0 12px;font-size:11.5px}
   .cmd{min-height:52px}
-  .cmd code{font-size:12px;line-height:1.55}
+  .cmd code{font-size:11.5px;line-height:1.6}
   .v3ask input{min-height:44px}
   .cell .links a{padding:0 8px;margin:0 -8px}
   .lede a,.lede div a,.step a,.limit a,.step-i a,.foot a,.honest a,.term-cap a{
@@ -741,9 +756,13 @@ html.navopen,html.navopen body{overflow:hidden}
   .row .name em{font-size:12px}
   .hero-note{font-size:13px}
   .card .foot{font-size:12.5px}
-  .install .cmd code{font-size:12.5px}
+  .install .cmd code{font-size:11.5px}
+  .install .cmd code .br{padding-left:2ch}
   .verdict p.why,.ev .t{font-size:13.5px}
   .sources .row .body p,.limits .row .body p{font-size:14.5px}
+}
+@media (max-width:380px){
+  .cmd code,.install .cmd code{font-size:10.6px}
 }
 </style>
 </head>
@@ -795,7 +814,7 @@ html.navopen,html.navopen body{overflow:hidden}
     <div class="install">
       <div class="cmd">
         <span class="sig">$</span>
-        <code id="pip">pip install git+https://github.com/vivaanjv-lab/sourcerouter.git</code>
+        <code id="pip" data-full="pip install git+https://github.com/vivaanjv-lab/sourcerouter.git">pip install <span class="cont">\</span><span class="br">git+https://github.com/<span class="cont">\</span><span class="br">vivaanjv-lab/sourcerouter.git</span></span></code>
         <button class="copy" data-copy="#pip">Copy</button>
       </div>
       <p class="hero-note">No model inside. No API key required. Free sources only.</p>
@@ -1035,7 +1054,7 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
         <span class="num">01</span>
         <div>
           <p class="cap">install the CLI and the MCP server</p>
-          <div class="cmd"><span class="sig">$</span><code id="c1">pip install git+https://github.com/vivaanjv-lab/sourcerouter.git</code><button class="copy" data-copy="#c1">Copy</button></div>
+          <div class="cmd"><span class="sig">$</span><code id="c1" data-full="pip install git+https://github.com/vivaanjv-lab/sourcerouter.git">pip install <span class="cont">\</span><span class="br">git+https://github.com/<span class="cont">\</span><span class="br">vivaanjv-lab/sourcerouter.git</span></span></code><button class="copy" data-copy="#c1">Copy</button></div>
         </div>
       </div>
       <div class="step-i">
@@ -1085,6 +1104,13 @@ for (const b of document.querySelectorAll('.copy')) {
     b.classList.add('done');
     setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400);
   });
+}
+
+/* a command scrolls inside its own box rather than breaking mid-token; fade the edge when it does */
+for (const c of document.querySelectorAll('.cmd code')) {
+  const chk = () => c.classList.toggle('scrollable', c.scrollWidth > c.clientWidth + 1);
+  chk(); addEventListener('resize', chk, {passive:true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(chk);
 }
 
 /* ---------- reveal on scroll (adapted from Motion Lab #07 Text Reveal) ---------- */
