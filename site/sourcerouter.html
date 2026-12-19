@@ -809,6 +809,14 @@ html.navopen,html.navopen body{overflow:hidden}
       evidence. When nothing answers, it says so.
     </p>
     <div class="install">
+      <!-- install command, deliberately plain text: on narrow screens it wraps at the hyphen inside
+     the URL (390: "...github.com/vivaanjv-" / "lab/sourcerouter.git"; 320: "pip install" / the URL
+     over two lines). Nothing is hidden and the copy button copies the single-line form from
+     data-full, so a paste still works. Three other approaches were tried and none rendered: per-line
+     <span>s with display:block, backslash continuations, and real <br> elements inside the code
+     block (the <br>s are in the DOM, compute to display:inline with the 640px media query matching,
+     and still do not break the line). Do not go back to horizontal scroll: clipped text read as a
+     truncated URL, which is worse than a wrap. -->
       <div class="cmd">
         <span class="sig">$</span>
         <code id="pip" data-full="pip install git+https://github.com/vivaanjv-lab/sourcerouter.git">pip install git+https://github.com/vivaanjv-lab/sourcerouter.git</code>
