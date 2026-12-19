@@ -31,6 +31,9 @@ def test_no_credentials_means_no_oauth_attempt(monkeypatch, tmp_path):
     assert reddit.creds() == {}
     monkeypatch.setattr(reddit, "_via_oauth", lambda q, n: pytest.fail("oauth must not run without credentials"))
     monkeypatch.setattr(reddit, "_via_json", lambda q, n: ReaderResult("reddit", [], error="403"))
+    # The archives are faked too: this file says it touches no network, and when PullPush happened to answer
+    # from this machine the test failed on real posts it had never mocked.
+    monkeypatch.setattr(reddit, "_via_archive", lambda q, n: ReaderResult("reddit", [], error="no archive"))
     monkeypatch.setattr(reddit, "_via_web", lambda q, n: ReaderResult("reddit", [], error="nothing"))
     res = reddit.read("pdf tables")
     assert res.items == []

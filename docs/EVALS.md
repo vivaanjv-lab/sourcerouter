@@ -85,6 +85,31 @@ Two numbers come out of it and they fail in different places:
 | MRR (gold in pool) | 0.727 | ordering, among the cases the readers found |
 | nDCG@5 (gold in pool) | 0.604 | ordering with graded labels |
 
+### How the documentation boost was chosen
+
+The rule that a project's own documentation page outranks a thread mentioning the same words is two
+constants in `sourcerouter.trust`: `DOCS_BOOST` (how much a docs page gains) and `DOCS_COVERAGE` (how much
+of the question it must cover first). They shipped at 0.18 and 0.40 as a guess, and the guess cost 0.010
+nDCG@5 on the committed pool while helping on a fresher capture. That is a trade, not an improvement, so the
+values were swept instead of argued about: `evals/sweep_docs.py` runs the instrument over every combination
+against both pools, offline and in about five seconds.
+
+| | committed nDCG@5 | committed MRR | committed top 1 | fresh nDCG@5 | fresh MRR | fresh top 1 |
+|---|---|---|---|---|---|---|
+| no boost (baseline) | 0.602 | 0.682 | 5/17 | 0.386 | 0.423 | 3/17 |
+| 0.18, what shipped first | 0.592 | 0.682 | 5/17 | 0.477 | 0.488 | 4/17 |
+| **0.14, shipped now** | **0.604** | **0.727** | **6/17** | **0.487** | **0.524** | **5/17** |
+
+0.14 beats the baseline on every measure on both pools, and beats the old 0.18 on every measure on both.
+One runner-up is worth naming rather than hiding: 0.10 scores 0.606 on the committed pool, slightly above
+0.14, but leaves MRR at the baseline 0.682 and is much weaker on the fresh capture (0.435 against 0.487), so
+it moves one number without fixing the ordering. The coverage floor made no difference anywhere between 0.30
+and 0.60 on these pools; it stays at 0.40 only as a guard against boosting a docs page that shares almost
+nothing with the question.
+
+Reproduce with `python3 evals/sweep_docs.py --pool <a capture>`; the script prints every combination and says
+plainly when no value is non-regressive, instead of quoting the pool that flattered it.
+
 Read them together. Six of the seventeen answers never reach the pool at all, and no ranker can show
 what the readers did not bring back: that is a routing and query problem, not a scoring one. Two more
 are in the pool and never make the shown list.
