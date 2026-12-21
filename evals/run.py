@@ -27,10 +27,10 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-try:                                   # a bare clone, not an install: grade the checkout's own code
-    import sourcerouter  # noqa: F401
-except ModuleNotFoundError:
-    sys.path.insert(0, str(HERE.parent / "src"))
+if str(HERE) not in sys.path:          # the shared loader sits next to this script
+    sys.path.insert(0, str(HERE))
+from _checkout import load, loaded  # noqa: E402
+
 CASES = HERE / "questions.jsonl"
 TOP_N = 5
 
@@ -85,9 +85,7 @@ def main(argv=None) -> int:
     ap.add_argument("--cases", default=str(CASES))
     ap.add_argument("--out", default=str(HERE / "reports"))
     args = ap.parse_args(argv)
-    if args.src:
-        sys.path.insert(0, args.src)
-    from sourcerouter import engine, rerank
+    engine, rerank = load(args.src)     # --src decides the code, and it is applied before the import
 
     cases = load_cases(pathlib.Path(args.cases))
     if args.limit:
@@ -126,13 +124,14 @@ def main(argv=None) -> int:
                "pass_rate": round(passed / len(graded), 3) if graded else 0.0,
                "per_check": {k: f"{p}/{t}" for k, (t, p) in by_check.items()},
                "model": rerank.model_name() if rerank.enabled() else "off (heuristic only)",
-               "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+               "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **loaded()}
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{args.tag}.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
     lines = [f"# eval: {args.tag}", "", f"{passed}/{len(graded)} graded questions passed "
              f"({summary['pass_rate']:.0%}); {len(skipped)} skipped because a source was unavailable; "
              f"model: {summary['model']}", "",
+             f"graded code: `{summary['src']}` (sourcerouter {summary['version']})", "",
              f"Per check: " + ", ".join(f"{k} {v}" for k, v in summary["per_check"].items()), "",
              "| id | result | type | evidence | failed checks |", "|---|---|---|---|---|"]
     for r in rows:
@@ -147,6 +146,7 @@ def main(argv=None) -> int:
               "not a pass and not a failure; the report says which.")
     print(f"\n{passed}/{len(graded)} graded passed ({summary['pass_rate']:.0%}), {len(skipped)} skipped | "
           + ", ".join(f"{k} {v}" for k, v in summary["per_check"].items()))
+    print(f"code: {summary['src']} (sourcerouter {summary['version']})")
     print(f"report: {out / (args.tag + '.md')}")
     return 0 if passed == len(graded) else 1
 

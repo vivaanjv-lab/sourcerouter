@@ -31,11 +31,7 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-try:                                   # a bare clone, not an install: grade the checkout's own code
-    import sourcerouter  # noqa: F401
-except ModuleNotFoundError:
-    sys.path.insert(0, str(HERE.parent / "src"))
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE))          # the shared loader and `run` sit next to this script
 
 import run as evalrun  # noqa: E402
 
@@ -116,6 +112,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--tag", default="quality")
+    ap.add_argument("--src", default="", help="path to a different checkout's src/ (for a baseline run)")
     ap.add_argument("--judge-model", default=JUDGE_DEFAULT)
     ap.add_argument("--cases", default=str(HERE / "questions.jsonl"))
     ap.add_argument("--out", default=str(HERE / "reports"))
@@ -123,7 +120,7 @@ def main(argv=None) -> int:
                     help="comma list: heuristic, model (default both)")
     args = ap.parse_args(argv)
 
-    from sourcerouter import engine, rerank
+    engine, rerank = evalrun.load(args.src)   # --src decides the code, before anything imports it
     if not rerank.enabled():
         print("no model configured: set SOURCEROUTER_LLM_KEY (and provider) to compare the two paths")
         return 2
@@ -174,7 +171,7 @@ def main(argv=None) -> int:
               f"{summary['model']['mean_secs'] - summary['heuristic']['mean_secs']:+.1f}s per question")
     (out / f"{args.tag}-summary.json").write_text(json.dumps(
         {"judge": args.judge_model, "reranker": rerank.model_name(), "summary": summary,
-         "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1))
+         "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **evalrun.loaded()}, indent=1))
     return 0
 
 
