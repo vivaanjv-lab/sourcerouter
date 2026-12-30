@@ -800,7 +800,7 @@ html.navopen,html.navopen body{overflow:hidden}
   <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="wrap hero-grid">
    <div class="hero-copy">
-    <div class="eyebrow"><span>MCP server</span><b>·</b><span>CLI</span><b>·</b><span>skill</span><b>·</b><span>MIT</span><b>·</b><span>v0.3.0</span></div>
+    <div class="eyebrow"><span>MCP server</span><b>·</b><span>CLI</span><b>·</b><span>skill</span><b>·</b><span>MIT</span><b>·</b><span>v0.6.3</span></div>
     <h1>Your agent reads the sources<br class="br-desk"> <em>before</em> it answers.</h1>
     <p class="sub">
       A plain model answers from training data. An agent with web search answers from the first few
@@ -828,7 +828,7 @@ html.navopen,html.navopen body{overflow:hidden}
    <aside class="verdict">
      <div class="lab">the verdict, from a real run</div>
      <div class="chip"><i></i>ANSWERABLE</div>
-     <p class="why">4 of 8 results cover the question, from github and stackoverflow. high confidence.</p>
+     <p class="why">7 of 8 results cover the question, from github, stackoverflow and web. high confidence.</p>
      <div class="ev">
        <div class="top"><span class="id">E1</span><span>stackoverflow</span><span class="sc">0.74</span></div>
        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
@@ -848,17 +848,19 @@ html.navopen,html.navopen body{overflow:hidden}
         <span class="term-title">sourcerouter — zsh</span>
       </div>
       <pre id="term"><span class="acc">$</span> <span class="cmd-line">sourcerouter ask "Why does Playwright fail with Target closed inside Docker?"</span>
-<span class="cmd-line">sourcerouter 0.3.0</span><span class="dim">   MIT · github.com/vivaanjv-lab/sourcerouter</span>
+<span class="cmd-line">sourcerouter 0.6.3</span><span class="dim">   MIT · github.com/vivaanjv-lab/sourcerouter</span>
 
 <span class="dim">Question  </span>Why does Playwright fail with Target closed inside Docker?
-Type      troubleshoot  ·  routed to github, stackoverflow, reddit
+Type      troubleshoot  ·  routed to github, stackoverflow, web, reddit
 
   ANSWERABLE  <span class="dim">·</span>  high confidence  <span class="dim">·</span>  best <span class="acc">E1</span>
-    4 of 8 results cover the question (from github, stackoverflow)
+    7 of 8 results cover the question (from github, stackoverflow, web). The route that served
+    could not give: Reddit vote counts and comment bodies: web search returns titles and snippets
+    only
 
-<span class="cmd-line">Evidence by source</span><span class="dim">   8 results · trust 0.30–0.74</span>
+<span class="cmd-line">Evidence by source</span><span class="dim">   8 results · trust 0.38–0.74</span>
 
-  <span class="acc">stackoverflow</span>  <span class="dim">4 results</span>
+  <span class="acc">stackoverflow</span>  <span class="dim">3 results</span>
   <span class="dim">──────────────────────────────────────────────────────────────────────────────────────────────────</span>
   <span class="acc">E1</span>  0.74  <span class="dim">######..</span>  Playwright test with file uploading says : Target is closed
                         <span class="dim">stackoverflow · 2024-04-16 · matched Playwright, Target, closed, Docker</span>
@@ -866,14 +868,13 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
                         <span class="dim">accepted answer · first-hand experience · cites evidence</span>
                         https://stackoverflow.com/questions/78333672/playwright-test-with-file-uploading-says-target-is-closed
 
-  <span class="acc">E3</span>  0.48  <span class="dim">####....</span>  Why does Playwright browserContext.newPage fail in a docker container but
-                        succeed if not containerized?
-                        <span class="dim">stackoverflow · 2025-01-28 · matched Playwright, Target, closed, Docker</span>
-                        <span class="dim">why: relevance 82% of the question&#x27;s terms, 2 in the title</span>
-                        <span class="dim">community score 2</span>
-                        https://stackoverflow.com/questions/79395192/why-does-playwright-browsercontext-newpage-fail-in-a-docker-container-but-succee</pre>
+  <span class="acc">E7</span>  0.46  <span class="dim">####....</span>  Playwright Browser Launch issue
+                        <span class="dim">stackoverflow · 2024-07-26 · matched Playwright, Target, closed, Docker</span>
+                        <span class="dim">why: relevance 72% of the question&#x27;s terms, 1 in the title</span>
+                        <span class="dim">cites evidence</span>
+                        https://stackoverflow.com/questions/78796910/playwright-browser-launch-issue</pre>
     </div>
-    <p class="term-cap">Real output, not a mockup: one command, three sources read, nothing edited by hand.</p>
+    <p class="term-cap">Real output, not a mockup: one command, four sources tried, three answered, nothing edited by hand.</p>
   </div>
 </header>
 
@@ -949,7 +950,7 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
         <div class="card-tag"><i></i> sourcerouter</div>
         <div class="verdict">
           <span class="pill">ANSWERABLE · high</span>
-          <span class="pill plain">4 of 8 citeable</span>
+          <span class="pill plain">7 of 8 citeable</span>
           <span class="pill plain">3 sources</span>
         </div>
 
@@ -963,12 +964,12 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
         </div>
 
         <div class="ev">
-          <div class="ev-top"><b>E3</b><span>stackoverflow</span>
-            <span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
-            <span class="t" data-count="0.48">0.48</span></div>
-          <div class="ev-title">Why does Playwright browserContext.newPage fail in a docker container but succeed if not containerized?</div>
-          <div class="ev-why">relevance 82% of the question's terms, 2 in the title · community score 2</div>
-          <div class="ev-url">stackoverflow.com/questions/79395192</div>
+          <div class="ev-top"><b>E3</b><span>github</span>
+            <span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+            <span class="t" data-count="0.51">0.51</span></div>
+          <div class="ev-title">error job finished playwright: target closed: Target page, context or browser has been closed gosom</div>
+          <div class="ev-why">relevance 73% of the question's terms, 3 in the title · community score 2 · 11 comments</div>
+          <div class="ev-url">github.com/gosom/google-maps-scraper/issues/137</div>
         </div>
 
         <div class="honest">
@@ -1004,9 +1005,9 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
     <div class="reveal" style="--d:.05s"><h2>Five steps, no model in the loop.</h2></div>
     <div class="lede reveal" style="--d:.1s">
       Everything below is rule based and runs on your machine. Nothing is sent to a model unless you
-      bring a key for the optional re-ranker. Measured 2026-12-15 against the twenty graded questions in
+      bring a key for the optional re-ranker. Measured against the twenty graded questions in
       <a href="https://github.com/vivaanjv-lab/sourcerouter/tree/main/evals" style="border-bottom:1px solid var(--line-2)">evals/</a>:
-      20 of 20, including two questions that are unanswerable on purpose, where answering is the failure.
+      19 of 20, including two questions that are unanswerable on purpose, where answering is the failure.
       A second run passed 17 of 17 and skipped 3 whose source was out of quota; a skip is never
       counted as a pass.
     </div>
@@ -1021,7 +1022,7 @@ Type      troubleshoot  ·  routed to github, stackoverflow, reddit
       </svg>
       <div class="step-list">
         <div class="step"><h3>Classify</h3><p>A rule set decides code, troubleshoot, opinion, news, research or general.</p></div>
-        <div class="step"><h3>Route</h3><p>Two or three sources, each with the reason it was chosen. Past runs nudge it, and a caller who knows where the answer lives can name the sources instead.</p></div>
+        <div class="step"><h3>Route</h3><p>Two to four sources, each with the reason it was chosen. Past runs nudge it, and a caller who knows where the answer lives can name the sources instead.</p></div>
         <div class="step"><h3>Read</h3><p>Free APIs. A source that fails is reported as unread, never filled in.</p></div>
         <div class="step"><h3>Score</h3><p>0 to 1 with every point explained. Relevance caps a popular loose match at 0.30, and a result about the wrong version of the thing asked about is flagged and moved down.</p></div>
         <div class="step"><h3>Verdict</h3><p>Answerable or not, and why. E1 to En for citations. Where two sources contradict each other, both sides come back with their ids.</p></div>
@@ -1368,7 +1369,7 @@ for (const h of document.querySelectorAll('.pad h2')) {
   io2.observe(el);
 })();
 </script>
-<script>window.RUNS={"docker":{"q":"Why does Playwright fail with Target closed inside Docker?","type":"troubleshoot","routing":[{"source":"github","why":"open/closed issues often hold the exact fix"},{"source":"stackoverflow","why":"accepted answers for the same error"},{"source":"reddit","why":"people who hit the same problem report workarounds"}],"fallback":[],"dupes":1,"verdict":{"answerable":true,"confidence":"high","reason":"4 of 8 results cover the question (from github, stackoverflow)","best_id":"E1","evidence_count":8,"citeable":4,"sources":["github","stackoverflow"]},"evidence":[{"id":"E1","source":"stackoverflow","title":"Playwright test with file uploading says : Target is closed","url":"https://stackoverflow.com/questions/78333672/playwright-test-with-file-uploading-says-target-is-closed","trust":0.738,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.12 relevance (89% of the question's terms, 3 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E2","source":"github","title":"Migrate development, CI, and Docker from Node 24 to Node 26 LTS","url":"https://github.com/timunrau/rum1n8/issues/216","trust":0.532,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.06 relevance (71% of the question's terms, 1 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E3","source":"stackoverflow","title":"Why does Playwright browserContext.newPage fail in a docker container but succeed if not containerized?","url":"https://stackoverflow.com/questions/79395192/why-does-playwright-browsercontext-newpage-fail-in-a-docker-container-but-succee","trust":0.476,"trust_reason":["+0.10 relevance (82% of the question's terms, 2 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E4","source":"stackoverflow","title":"Playwright Browser Launch issue","url":"https://stackoverflow.com/questions/78796910/playwright-browser-launch-issue","trust":0.455,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.07 relevance (72% of the question's terms, 1 in the title: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E5","source":"stackoverflow","title":"Generate image snapshots using Docker with Playwright","url":"https://stackoverflow.com/questions/70006395/generate-image-snapshots-using-docker-with-playwright","trust":0.382,"trust_reason":["-0.08 old (>3 years), may be stale","+0.04 cites evidence (link/code/version)","+0.02 relevance (56% of the question's terms, 2 in the title: Playwright, Docker)"],"matched_terms":["Playwright","Docker"]},{"id":"E6","source":"github","title":"browserless/browserless","url":"https://github.com/browserless/browserless","trust":0.3,"trust_reason":["-0.08 old (>3 years), may be stale","-0.05 relevance (34% of the question's terms: Playwright, Docker)","capped at 0.30: it covers 34% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["Playwright","Docker"]},{"id":"E7","source":"github","title":"Add visual regression testing (component & Playwright E2E) for high-leverage UI surfaces","url":"https://github.com/soodoh/openbudget/issues/381","trust":0.3,"trust_reason":["-0.01 relevance (45% of the question's terms, 1 in the title: Playwright, Target)","capped at 0.30: it covers 45% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["Playwright","Target"]},{"id":"E8","source":"reddit","title":"Hardening against \"Target page, context or browser has been closed\"","url":"https://www.reddit.com/r/QualityAssurance/comments/130vxyc/hardening_against_target_page_context_or_browser/","trust":0.3,"trust_reason":["-0.02 relevance (44% of the question's terms, 2 in the title: Target, closed)","capped at 0.30: it covers 44% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["Target","closed"]}],"notes":{"reddit":"reddit JSON refused (https://old.reddit.com answered 403) and the archives did not answer (pullpush answered 403; arctic answered 422); web search restricted to reddit.com instead, so titles and links but no vote counts; no Reddit app credentials at ~/.config/sourcerouter/reddit.json, so no vote counts or comments (README: Reddit app setup)","disagreement":"read the text behind 4 result(s) to check whether the sources actually disagree; snippets alone are headlines"},"cross":{"sources_used":["github","reddit","stackoverflow"],"positive":3,"negative":0,"disagreement":false,"notes":[]},"unread":[],"rerank":"off (no SOURCEROUTER_LLM_KEY)"},"frob":{"q":"what is the exact --frobnicate flag in Playwright 12.4","type":"general","routing":[{"source":"web","why":"broad coverage"},{"source":"reddit","why":"experience"},{"source":"hn","why":"technical discussion"}],"fallback":[],"dupes":0,"verdict":{"answerable":false,"confidence":"low","reason":"3 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer","best_id":"E1","evidence_count":3,"citeable":0,"sources":["reddit","web"]},"evidence":[{"id":"E1","source":"web","title":"--exact flag not forwarded to Playwright on find role #402","url":"https://github.com/vercel-labs/agent-browser/issues/402","trust":0.382,"trust_reason":["+0.01 relevance (54% of the question's terms, 3 in the title: exact, flag, Playwright)"],"matched_terms":["exact","flag","Playwright"]},{"id":"E2","source":"web","title":"Playwright selecting element with text= or hastext with exact match","url":"https://stackoverflow.com/questions/72006542/playwright-selecting-element-with-text-or-hastext-with-exact-match","trust":0.3,"trust_reason":["-0.03 relevance (41% of the question's terms, 2 in the title: exact, Playwright)","capped at 0.30: it covers 41% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["exact","Playwright"]},{"id":"E3","source":"reddit","title":"Does Playwright's UI mode make Debug mode obsolete?","url":"https://www.reddit.com/r/webdev/comments/164i4kf/does_playwrights_ui_mode_make_debug_mode_obsolete/","trust":0.3,"trust_reason":["-0.05 relevance (34% of the question's terms, 1 in the title: flag, Playwright)","capped at 0.30: it covers 34% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["flag","Playwright"]}],"notes":{"reddit":"reddit JSON refused (https://old.reddit.com answered 403) and the archives did not answer (pullpush answered 403; arctic answered 422); web search restricted to reddit.com instead, so titles and links but no vote counts; no Reddit app credentials at ~/.config/sourcerouter/reddit.json, so no vote counts or comments (README: Reddit app setup)","hn":"Hacker News answered only the shortened query 'Playwright exact'; these are the closest threads on that, not necessarily on the whole question"},"cross":{"sources_used":["reddit","web"],"positive":0,"negative":1,"disagreement":false,"notes":[]},"unread":[],"rerank":"off (no SOURCEROUTER_LLM_KEY)"}};</script>
+<script>window.RUNS={"docker":{"q":"Why does Playwright fail with Target closed inside Docker?","type":"troubleshoot","routing":[{"source":"github","why":"open/closed issues often hold the exact fix"},{"source":"stackoverflow","why":"accepted answers for the same error"},{"source":"web","why":"the project's own troubleshooting page and its migration notes"},{"source":"reddit","why":"people who hit the same problem report workarounds"}],"fallback":[],"dupes":0,"verdict":{"answerable":true,"confidence":"high","reason":"7 of 8 results cover the question (from github, stackoverflow, web). The route that served could not give: Reddit vote counts and comment bodies: web search returns titles and snippets only","best_id":"E1","evidence_count":8,"citeable":7,"sources":["github","stackoverflow","web"],"unread":[]},"evidence":[{"id":"E1","source":"stackoverflow","title":"Playwright test with file uploading says : Target is closed","url":"https://stackoverflow.com/questions/78333672/playwright-test-with-file-uploading-says-target-is-closed","trust":0.738,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.12 relevance (89% of the question's terms, 3 in the title, 1 in the body: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E2","source":"web","title":"Playwright Target Closed Error: 5 Real Fixes","url":"https://software-testing-tutorials-automation.com/2026/08/playwright-target-closed-error.html","trust":0.54,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.07 relevance (73% of the question's terms, 3 in the title: Playwright, Target, closed)"],"matched_terms":["Playwright","Target","closed"]},{"id":"E3","source":"github","title":"error job finished playwright: target closed: Target page, context or browser has been closed gosom","url":"https://github.com/gosom/google-maps-scraper/issues/137","trust":0.508,"trust_reason":["+0.07 relevance (73% of the question's terms, 3 in the title: Playwright, Target, closed)"],"matched_terms":["Playwright","Target","closed"]},{"id":"E4","source":"web","title":"Docker | Playwright","url":"https://playwright.dev/docs/docker","trust":0.508,"trust_reason":["+0.02 relevance (56% of the question's terms, 2 in the title: Playwright, Docker)"],"matched_terms":["Playwright","Docker"]},{"id":"E5","source":"github","title":"Open a new page target for window.open() and target=\"_blank\" links","url":"https://github.com/cloudflare/kitesurf/issues/461","trust":0.501,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.03 relevance (60% of the question's terms, 1 in the title, 2 in the body: Playwright, Target, Docker)"],"matched_terms":["Playwright","Target","Docker"]},{"id":"E6","source":"web","title":"How to Fix Playwright \"Target page, context or browser has been closed ...","url":"https://aimmme.com/en/guides/playwright-target-page-context-browser-closed-fix","trust":0.468,"trust_reason":["+0.12 relevance (89% of the question's terms, 3 in the title, 1 in the body: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E7","source":"stackoverflow","title":"Playwright Browser Launch issue","url":"https://stackoverflow.com/questions/78796910/playwright-browser-launch-issue","trust":0.455,"trust_reason":["+0.04 cites evidence (link/code/version)","+0.07 relevance (72% of the question's terms, 1 in the title, 3 in the body: Playwright, Target, closed, Docker)"],"matched_terms":["Playwright","Target","closed","Docker"]},{"id":"E8","source":"stackoverflow","title":"Generate image snapshots using Docker with Playwright","url":"https://stackoverflow.com/questions/70006395/generate-image-snapshots-using-docker-with-playwright","trust":0.382,"trust_reason":["-0.08 old (>3 years), may be stale","+0.04 cites evidence (link/code/version)","+0.02 relevance (56% of the question's terms, 2 in the title: Playwright, Docker)"],"matched_terms":["Playwright","Docker"]}],"notes":{"reddit":"reddit JSON refused (https://old.reddit.com answered 403) and the archives did not answer (pullpush answered 403; Arctic Shift needs a subreddit to narrow a keyword search and the question names none (its docs: keyword search only works with a subreddit or an author)); web search restricted to reddit.com instead, so titles and links but no vote counts; no Reddit app credentials at /home/sandbox/.config/sourcerouter/reddit.json, so no vote counts or comments, and Reddit no longer issues new ones (`sourcerouter reddit` prints the state of it)","disagreement":"read the text behind 4 result(s) to check whether the sources actually disagree; snippets alone are headlines"},"cross":{"sources_used":["github","stackoverflow","web"],"positive":2,"negative":0,"disagreement":true,"notes":["2 topic(s) where sources take opposite positions; both sides are listed under disagreements."]},"unread":{},"rerank":"off (no SOURCEROUTER_LLM_KEY)"},"frob":{"q":"what is the exact --frobnicate flag in Playwright 12.4","type":"general","routing":[{"source":"web","why":"broad coverage"},{"source":"reddit","why":"experience"},{"source":"hn","why":"technical discussion"}],"fallback":["github","stackoverflow"],"dupes":0,"verdict":{"answerable":false,"confidence":"low","reason":"3 results came back and none of them covers the question's terms well enough to cite; they are context, not an answer. Not checked: github, reddit","best_id":"E1","evidence_count":3,"citeable":0,"sources":["web"],"unread":["github","reddit"]},"evidence":[{"id":"E1","source":"web","title":"--exact flag not forwarded to Playwright on find role #402","url":"https://github.com/vercel-labs/agent-browser/issues/402","trust":0.362,"trust_reason":["+0.01 relevance (54% of the question's terms, 3 in the title: exact, flag, Playwright)"],"matched_terms":["exact","flag","Playwright"]},{"id":"E2","source":"web","title":"Playwright selecting element with text= or hastext with exact match","url":"https://stackoverflow.com/questions/72006542/playwright-selecting-element-with-text-or-hastext-with-exact-match","trust":0.3,"trust_reason":["-0.03 relevance (41% of the question's terms, 2 in the title: exact, Playwright)","capped at 0.30: it covers 41% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["exact","Playwright"]},{"id":"E3","source":"web","title":"How to use playwright expect to do an exact match of one of two ...","url":"https://stackoverflow.com/questions/75570005/how-to-use-playwright-expect-to-do-an-exact-match-of-one-of-two-possible-values","trust":0.3,"trust_reason":["-0.03 relevance (41% of the question's terms, 2 in the title: exact, Playwright)","capped at 0.30: it covers 41% of the question's terms, so popularity and recency cannot make it evidence for this question"],"matched_terms":["exact","Playwright"]}],"notes":{"hn":"Hacker News answered only the shortened query 'Playwright exact'; these are the closest threads on that, not necessarily on the whole question"},"cross":{"sources_used":["web"],"positive":0,"negative":0,"disagreement":false,"notes":["Only one source type returned results; treat as weak evidence."]},"unread":{},"rerank":"off (no SOURCEROUTER_LLM_KEY)"}};</script>
 <script>
 (function(){
   var RUNS = window.RUNS || {};
