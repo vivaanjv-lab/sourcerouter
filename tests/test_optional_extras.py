@@ -25,14 +25,19 @@ def test_scrapling_reports_missing_package(monkeypatch):
 
 
 def _fake_scrapling(body=b"<html><body><p>hard page</p></body></html>", status=200):
+    """Models the real Fetcher.get signature: hard_page needs follow_redirects to exist so it can
+    turn redirect following off and check each hop itself."""
     mod = types.ModuleType("scrapling.fetchers")
+    seen = {}
 
     class Fetcher:
         @staticmethod
-        def get(url, timeout=30):
-            return types.SimpleNamespace(status=status, body=body)
+        def get(url, timeout=30, follow_redirects=True):
+            seen["url"], seen["follow_redirects"] = url, follow_redirects
+            return types.SimpleNamespace(status=status, body=body, url=url)
 
     mod.Fetcher = Fetcher
+    mod.seen = seen
     pkg = types.ModuleType("scrapling")
     pkg.fetchers = mod
     return pkg, mod
@@ -46,6 +51,7 @@ def test_scrapling_fetches_when_enabled(monkeypatch):
     monkeypatch.setitem(sys.modules, "scrapling.fetchers", mod)
     out = fetch.hard_page("https://example.com")
     assert out["status"] == 200 and "hard page" in out["html"]
+    assert mod.seen["follow_redirects"] is False, "hard_page must walk the redirect chain itself"
 
 
 def test_hard_page_rejects_a_blocked_body(monkeypatch):

@@ -165,7 +165,7 @@ Run on 2026-12-16 from a clean venv, Python 3.10, sourcerouter 0.6.0.
 
 ## Reference
 
-CLI: `sourcerouter ask|route|read|sandbox|reddit|login`, with `ask --md` and `ask --json`. MCP tools: `research`, `read_source` (refuses private and local addresses; output is untrusted text), `route_question`, `test_repo`.
+CLI: `sourcerouter ask|route|read|sandbox|reddit|login`, with `ask --md` and `ask --json`. MCP tools: `research`, `read_source` (refuses private, loopback and cloud metadata addresses on every redirect hop, in both the plain and Scrapling fetch paths; output is untrusted text), `route_question`, `test_repo`.
 
 Upgrading, optional model re-ranking, Scrapling, Monid, the frozen social readers and a known OpenFang issue: [docs/](docs/). Check `sourcerouter --version` after upgrading; a plain `pip install` of a git URL may keep the old commit, so use `pip install -U --force-reinstall --no-deps ...`.
 
