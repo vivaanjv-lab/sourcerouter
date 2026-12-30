@@ -23,10 +23,9 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-try:                                   # a bare clone, not an install: capture from this checkout
-    import sourcerouter  # noqa: F401
-except ModuleNotFoundError:
-    sys.path.insert(0, str(HERE.parent / "src"))
+if str(HERE) not in sys.path:          # the shared loader sits next to this script
+    sys.path.insert(0, str(HERE))
+from _checkout import load, loaded  # noqa: E402
 
 POOL = HERE / "pool"
 
@@ -42,11 +41,13 @@ def dump_item(it) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", default=str(HERE / "relevance.jsonl"))
+    ap.add_argument("--src", default="", help="path to a different checkout's src/ (capture with its readers)")
     ap.add_argument("--ids", default="")
     ap.add_argument("--per-source", type=int, default=6)
     ap.add_argument("--out", default=str(POOL))
     args = ap.parse_args(argv)
-    from sourcerouter import engine
+    engine, _ = load(args.src)          # --src decides the code, and it is applied before the import
+    print(f"code: {loaded()['src']}")
 
     wanted = {x.strip() for x in args.ids.split(",") if x.strip()}
     cases = [json.loads(line) for line in pathlib.Path(args.cases).read_text().splitlines() if line.strip()]

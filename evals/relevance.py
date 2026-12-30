@@ -55,10 +55,9 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-try:                                   # a bare clone, not an install: grade the checkout's own code
-    import sourcerouter  # noqa: F401
-except ModuleNotFoundError:
-    sys.path.insert(0, str(HERE.parent / "src"))
+if str(HERE) not in sys.path:          # the shared loader sits next to this script
+    sys.path.insert(0, str(HERE))
+from _checkout import load, loaded  # noqa: E402
 
 TOP = 5
 
@@ -180,9 +179,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(HERE / "reports"))
     ap.add_argument("--top", type=int, default=TOP)
     args = ap.parse_args(argv)
-    if args.src:
-        sys.path.insert(0, args.src)
-    from sourcerouter import engine
+    engine, _ = load(args.src)          # --src decides the code, and it is applied before the import
 
     cases = load_cases(pathlib.Path(args.cases))
     pool_dir = pathlib.Path(args.pool)
@@ -197,13 +194,14 @@ def main(argv=None) -> int:
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     payload = {"summary": summary, "pool": str(pool_dir), "missing_pools": missing,
-               "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": rows}
+               "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **loaded(), "rows": rows}
     (out / f"{args.tag}.json").write_text(json.dumps(payload, indent=1))
 
     L = [f"# relevance: {args.tag}", "",
          f"Frozen pool: `{pool_dir}`. {summary['cases']} questions with the page that answers each one "
          f"labelled by hand in `evals/relevance.jsonl`, and {summary['vague_cases']} vague ones with no such "
          f"page, graded on noise only.", "",
+         f"Graded code: `{payload['src']}` (sourcerouter {payload['version']}).", "",
          "| measure | result | what it grades |", "|---|---|---|",
          f"| answer in the pool | {summary['in_pool']}/{summary['cases']} ({summary['pool_rate']:.0%}) | the readers and the query they were sent |",
          f"| answer in the shown top 1 | {summary['hit_at_1']}/{summary['cases']} | the ranker |",
@@ -242,6 +240,7 @@ def main(argv=None) -> int:
     for r in rows:
         where = "-" if not r["graded"] else (f"#{r['shown_rank']}" if r["shown_rank"] else ("pool-only" if r["in_pool"] else "NOT IN POOL"))
         print(f"  {r['id']} {where:<12} nDCG {r['ndcg']:.2f}")
+    print(f"code: {payload['src']} (sourcerouter {payload['version']})")
     print(f"report: {out / (args.tag + '.md')}")
     return 0
 
